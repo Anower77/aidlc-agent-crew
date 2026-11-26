@@ -1,6 +1,6 @@
 ---
 name: task-breakdown
-description: Format and status rules for docs/tasks.md. Product-owner creates tasks from requirements; architect assigns agents.
+description: Format and status rules for docs/tasks.md. Architect creates and assigns tasks from approved requirements.
 ---
 
 # task-breakdown
@@ -17,25 +17,22 @@ Output file: `docs/tasks.md`.
 ```
 
 ## Rules
+- Create tasks only from requirements with Status `APPROVED`, skipping `[DEPRECATED]` ones.
 - ID format: `T-` + two digits. Never renumber.
-- Each task maps to one or more R-IDs, and has exactly one owner.
+- Each task maps to one or more R-IDs and has exactly one owner: `backend-engineer` or `frontend-engineer`.
 - Task size: one agent can finish it in one session. Split if larger.
-- Split every feature that spans UI and API into two tasks: one backend, one frontend. Backend task comes first, frontend depends on it.
-- Every R-ID must be covered by at least one task.
-
-## Who writes what
-- product-owner: creates rows with ID, Title, R-IDs, Status `todo`. Leaves Owner empty.
-- architect: fills Owner and Depends on. Allowed owners: `backend-engineer`, `frontend-engineer`. No other column edits.
-- Task statuses are updated by agents as listed below.
+- A feature that spans UI and API gets two tasks. The frontend task depends on the backend task.
+- Every approved requirement is covered by at least one task.
+- For later requirements (such as production), append new rows. Do not reopen `done` tasks for new requirements.
 
 ## Status values and who sets them
 | Status | Set by |
 |--------|--------|
-| `todo` | product-owner |
-| `in-progress` | the owner agent |
+| `todo` | architect |
+| `in-progress` | the owner agent (also when reopening a task to fix a handoff) |
 | `done-backend` | backend-engineer |
 | `done-frontend` | frontend-engineer |
-| `blocked` | the owner agent (add handoff ID in Title suffix, e.g. `[H-003]`) |
+| `blocked` | the owner agent (add handoff ID as Title suffix, e.g. `[H-003]`) |
 | `done` | qa-tester (after all tests for its R-IDs pass) |
 
-A feature is ready for QA when its backend task is `done-backend` and its frontend task is `done-frontend`.
+A task is finished when it is `done-backend`, `done-frontend`, or `done`. A feature is ready for QA when all its tasks are finished.

@@ -20,7 +20,9 @@ Output: `docs/architecture.md` plus skeleton folders. Keep the whole document un
 | Auth | | |
 
 ## 2. Repo layout
-<tree>
+- Backend root: <folder>
+- Frontend root: <folder, or none>
+<tree and layout rules>
 
 ## 3. Data model
 | Entity | Fields (name: type) | Notes |
@@ -45,16 +47,18 @@ Output: `docs/architecture.md` plus skeleton folders. Keep the whole document un
 - Never log: passwords, tokens, secrets, full PII
 
 ## 7. Config
-- Source: environment variables, loaded once in internal/config
+- Source: environment variables, loaded and validated once at startup in internal/config; fail fast if a required var is missing
 - Required vars: <list in .env.example>
 - Secrets: never committed
 
 ## 8. Conventions
-- Naming, lint/format tools, branch/commit rules (brief)
+- Naming, lint/format tools, test tools (including e2e), branch/commit rules (brief)
 
 ## 9. Deployment (minimal)
 - How to run locally, how to run in prod (one paragraph)
 ```
+
+Engineers do not read this skill. Copy the layouts and layout rules below into section 2.
 
 ## Backend layout (fixed convention)
 Each project or service gets one root folder. All other code lives under `internal/`.
@@ -84,12 +88,12 @@ Rules:
 ```
 <app-root>/
   src/
-    screens/             # one per design screen
+    screens/             # one per design screen, named like the design file
     components/          # shared UI pieces
     navigation/
-    api/                 # one client, one function per contract endpoint
-    config/              # centralized config (API base URL etc.)
-    logger/              # centralized client logging
+    api/                 # one client, one function per contract endpoint, named after it
+    config/              # centralized config (API base URL etc.), read from env once
+    logger/              # centralized client logging, no stray console.log
     auth/                # token storage, auth state
     utils/
   .env.example
@@ -108,7 +112,7 @@ docs/  design/  contracts/  handoffs/  tests/e2e/  <backend-root>/  <frontend-ro
 - [ ] Logging format
 - [ ] Config and secrets rule
 - [ ] Folder structure
-- [ ] Lint/format tool
+- [ ] Lint/format and test tools
 - [ ] How to run locally
 
 ## Keep it simple
@@ -117,4 +121,4 @@ docs/  design/  contracts/  handoffs/  tests/e2e/  <backend-root>/  <frontend-ro
 - Prefer boring, well-known tools.
 
 ## Skeleton step
-Create folders, config stubs, `.env.example`, `internal/config` and `internal/logger` stubs that load and log correctly, and README stubs. No feature code.
+First design only: create folders, config stubs, `.env.example`, `internal/config` and `internal/logger` stubs that load and log correctly, and README stubs. No feature code. Later designs add only what new requirements need.

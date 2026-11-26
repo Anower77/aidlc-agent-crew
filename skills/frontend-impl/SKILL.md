@@ -6,21 +6,17 @@ description: Implementation rules for frontend tasks, including the no-mock rule
 # frontend-impl
 
 ## Before coding
+If `docs/architecture.md` or `contracts/api.md` is missing, stop. Do not create a frontend root or invent screens. Follow Wrong turn in `flow`.
+
 1. Read the assigned task in `docs/tasks.md`; set status `in-progress`.
 2. Read `docs/architecture.md` (stack, folders), the matching `design/screens/*.html`, and the endpoints in `contracts/api.md`.
 3. Check backend readiness for every endpoint you will call:
-   - Backend task for it is `done-backend` in `docs/tasks.md`, AND
+   - Backend task for it is `done-backend` or `done` in `docs/tasks.md`, AND
    - The route exists in backend code (grep).
    If not ready: follow "Backend not ready" below.
 
 ## Structure
-Follow the frontend layout in `docs/architecture.md`. Defaults:
-- `screens/` one per design screen, named like the design file
-- `components/` shared UI
-- `api/` one client; one function per contract endpoint, named after the endpoint
-- `config/` base URL and constants, read from env once
-- `logger/` single client logger; use it, no stray `console.log`
-- `auth/` token storage and auth state
+Follow the layout in section 2 of `docs/architecture.md`.
 
 ## Rules
 - Match the design layout and states (default, empty, error, plus loading).
@@ -37,7 +33,7 @@ Do not mock, stub, or hardcode responses. Instead:
 1. Create `handoffs/H-NNN.md` to `backend-engineer` (see `handoff-report`).
 2. Set the task to `blocked` and add `[H-NNN]` to its Title.
 3. Build non-API parts (layout, navigation, local state, form validation per contract rules).
-4. Resume when the backend task is `done-backend`.
+4. Resume when the backend task is `done-backend` or `done`, and remove `[H-NNN]`.
 
 ## Backend wrong
 If the real response or validation differs from `contracts/api.md`:

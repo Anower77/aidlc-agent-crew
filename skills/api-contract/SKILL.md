@@ -13,6 +13,7 @@ Output: `contracts/api.md`.
 - Base URL: <from architecture>
 - Auth: <e.g. Bearer token in Authorization header>
 - Content type: application/json
+- Naming: <snake_case | camelCase>
 - Version: v1
 
 ## Error format (all errors)
@@ -48,10 +49,10 @@ Output: `contracts/api.md`.
 ```
 
 ## Rules
-- Every endpoint lists R-IDs. Every MUST requirement that needs an API has at least one endpoint.
+- Every endpoint lists R-IDs. Every `APPROVED` requirement that needs an API has at least one endpoint.
+- No endpoint without an approved requirement. Skip `[DEPRECATED]` ones.
 - Specify for each field: type, required, rules. For each response: exact JSON shape and status code.
 - List error cases per endpoint using the common error format.
-- Use consistent naming (e.g. `snake_case` or `camelCase`, one choice, stated in the header).
-- No endpoint without a requirement.
-- Contract changes: only architect edits. Changing an existing endpoint requires noting `Changed: <date> <reason>` under it and creating handoffs to affected agents.
+- Use the naming style stated in the header everywhere.
+- Contract changes: only architect edits. When changing an existing endpoint, note `Changed: <date> <reason>` under it. If it is already being built or is built, create a handoff to each affected engineer.
 - Keep it as plain markdown. No OpenAPI unless architecture explicitly chooses it.

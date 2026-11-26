@@ -1,14 +1,14 @@
 ---
 name: write-prd
-description: PRD template and rules for numbering requirements (R-01, R-02...) with acceptance criteria. Used by product-owner only.
+description: PRD template and rules for numbered requirements (R-01, R-02...) with acceptance criteria, for MVP and production stages. Used by product-owner only.
 ---
 
 # write-prd
 
 Two outputs:
 
-- `docs/prd.md` — product brief and requirement index.
-- `docs/prd/R-NN.md` — one file per requirement. Status is `TODO` or `DONE`.
+- `docs/prd.md`: product brief and requirement index.
+- `docs/prd/R-NN.md`: one file per requirement. Create the folder if missing.
 
 ## Product brief: `docs/prd.md`
 
@@ -18,7 +18,7 @@ Two outputs:
 ## 1. Overview
 - Problem: <1-2 sentences>
 - Target user: <who>
-- Platform: <android | ios | web | api-only>
+- Platform: <one or more of: android, ios, web, api-only>
 - Pitch: <one line>
 
 ## 2. Goals / Non-Goals
@@ -31,9 +31,9 @@ Two outputs:
 | <role> | <who they are> |
 
 ## 4. Requirements
-| ID | File | Title | Priority | Status |
-|----|------|-------|----------|--------|
-| R-01 | docs/prd/R-01.md | ... | MUST | TODO |
+| ID | Title | Stage | Priority | Status |
+|----|-------|-------|----------|--------|
+| R-01 | ... | MVP | MUST | DRAFT |
 
 ## 5. Key Journeys
 | ID | Name | Requirements in order |
@@ -47,31 +47,41 @@ Two outputs:
 - <items, or "None">
 ```
 
-## Requirement file: `docs/prd/R-01.md`
-
-Filename is the ID only (`R-01.md`). Create the `docs/prd/` folder if missing.
+## Requirement file: `docs/prd/R-NN.md`
 
 ```markdown
 # R-01 <title>
 
-- Status: TODO
+- Status: DRAFT
+- Stage: MVP
 - Priority: MUST
 - Role: rider
+- Source: notes
+- Extends: -
 
 <one sentence: what the user can do>
 
 Acceptance:
 - Given <state>, When <action>, Then <observable result>
-- (max 3 criteria)
 ```
 
+## Field values
+| Field | Values |
+|-------|--------|
+| Status | `DRAFT` (new), `APPROVED` (only after the user approves it) |
+| Stage | `MVP`, `PROD` |
+| Priority | `MUST`, `SHOULD` |
+| Source | `notes` (from notes or the user), `proposed` (suggested by product-owner, `PROD` only) |
+| Extends | `-`, or the R-ID this one adds to or replaces |
+
 ## Rules
-- ID format: `R-` + two digits. Sequential. Never renumber or reuse.
-- One requirement = one file = one testable behavior. If it has "and", split it.
-- Status is only `TODO` or `DONE`. New files start `TODO`. Set `DONE` only after the user approves that requirement. The Status line and the index row must match.
-- Priority: `MUST` or `SHOULD` only.
-- Max 10 requirements for an MVP. Excess goes to Out of Scope.
+- ID format: `R-` + two digits. Sequential across both stages. Never renumber or reuse.
+- One requirement = one testable behavior. If it joins two behaviors with "and", split it.
+- 1 to 3 acceptance criteria, each observable by a user.
 - No tech terms: no endpoints, database tables, frameworks, or screen names.
-- Acceptance criteria must be observable by a user.
+- MVP: max 10 requirements. Excess goes to Out of Scope.
+- Production: do not rewrite MVP requirements. Add a new one and set `Extends`.
 - Every MUST requirement appears in at least one Key Journey.
-- Deprecated requirement: keep the file and the index row, set Title to `[DEPRECATED] <title>`. Do not add a third status.
+- Status, Stage, Priority, and Title must match between the file and the index.
+- Deprecated requirement: keep the file and index row, prefix the title with `[DEPRECATED]`.
+- When an item moves from Out of Scope or Open Questions into a requirement, remove it from that list.

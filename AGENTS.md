@@ -6,7 +6,7 @@ Rules for every agent in this repo. Read this first, then your own agent file.
 | Topic | File | Owner |
 |-------|------|-------|
 | Requirements | `docs/prd.md`, `docs/prd/R-NN.md` | product-owner |
-| Tasks | `docs/tasks.md` | product-owner creates rows; architect sets Owner and Depends on; the owner sets status; qa-tester sets `done` |
+| Tasks | `docs/tasks.md` | architect creates rows and sets Owner and Depends on; the owner sets status; qa-tester sets `done` |
 | Screens | `design/` | ui-ux-designer |
 | Architecture | `docs/architecture.md` | architect |
 | API contract | `contracts/api.md` | architect |
@@ -26,16 +26,17 @@ If code and spec disagree, the spec wins. Report the code. Only change a spec th
 7. Never commit secrets. Never log passwords, tokens, or PII.
 8. Do not change decisions in `docs/architecture.md`. Ask architect.
 9. Keep scope small. If it is not required by an R-ID, do not build it.
+10. When your run finishes, name the next agent from the orchestrator's Next step table and ask before invoking them. `Always` turns Auto-continue on for later runs. See `skills/flow`.
 
 ## Agents and skills
 | Agent | File | Skills |
 |-------|------|--------|
-| Product Owner | `agents/product-owner.agent.md` | write-prd, task-breakdown, handoff-report |
-| UI/UX Designer | `agents/ui-ux-designer.agent.md` | wireframe-html, handoff-report |
-| Architect | `agents/architect.agent.md` | architecture-spec, api-contract, security-review, task-breakdown, handoff-report |
-| Frontend Engineer | `agents/frontend-engineer.agent.md` | frontend-impl, handoff-report |
-| Backend Engineer | `agents/backend-engineer.agent.md` | backend-impl, handoff-report |
-| QA / Tester | `agents/qa-tester.agent.md` | e2e-test, handoff-report |
+| Product Owner | `agents/product-owner.agent.md` | flow, write-prd, handoff-report |
+| UI/UX Designer | `agents/ui-ux-designer.agent.md` | flow, wireframe-html, handoff-report |
+| Architect | `agents/architect.agent.md` | flow, architecture-spec, api-contract, security-review, task-breakdown, handoff-report |
+| Frontend Engineer | `agents/frontend-engineer.agent.md` | flow, frontend-impl, handoff-report |
+| Backend Engineer | `agents/backend-engineer.agent.md` | flow, backend-impl, handoff-report |
+| QA / Tester | `agents/qa-tester.agent.md` | flow, e2e-test, handoff-report |
 
 ## Task status
 `todo` -> `in-progress` -> `done-backend` / `done-frontend` -> `done` (QA only). `blocked` when waiting on a handoff.

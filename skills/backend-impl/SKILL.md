@@ -1,22 +1,18 @@
 ---
 name: backend-impl
-description: Implementation rules for backend tasks following the internal/ layout, centralized config and logging, and the API contract. Used by backend-engineer only.
+description: Implementation rules for backend tasks following the architecture layout and the API contract. Used by backend-engineer only.
 ---
 
 # backend-impl
 
 ## Before coding
-1. Read the assigned task in `docs/tasks.md`; set status `in-progress`.
-2. Read `docs/architecture.md` and the endpoints for this task in `contracts/api.md`.
+If `docs/architecture.md` or `contracts/api.md` is missing, stop. Do not create folders, stack, config, or endpoints. Follow Wrong turn in `flow`.
 
-## Structure (fixed convention)
-- One root folder per service. Everything except entrypoint, tests, and config files lives in `internal/`.
-- `internal/config/`: the only place that reads env vars. Load and validate once at startup; fail fast if a required var is missing.
-- `internal/logger/`: the only place that creates a logger. Everyone imports it.
-- `internal/httpx/`: error response helper, request_id middleware, request validation helper.
-- `internal/auth/`: token/session logic and auth middleware.
-- `internal/db/`: connection and migrations.
-- `internal/<feature>/`: handler (HTTP), service (logic), repository (DB), model. Features do not import each other.
+1. Read the assigned task in `docs/tasks.md`; set status `in-progress`.
+2. Read `docs/architecture.md` and the endpoints for this task in `contracts/api.md`. The layout and the contract come from those files only.
+
+## Structure
+Follow the layout and layout rules in section 2 of `docs/architecture.md`.
 
 ## Endpoint rules
 - Path, method, request fields, response shape, and status codes must match the contract exactly.
@@ -28,9 +24,8 @@ description: Implementation rules for backend tasks following the internal/ layo
 - Never return password hashes, internal IDs not in the contract, or stack traces.
 
 ## Logging
-- Use `internal/logger` only. Structured JSON.
-- Log every request: request_id, method, path, status, duration_ms.
-- Log errors with context at `error` level. Never log passwords, tokens, secrets, or full PII.
+- Follow section 6 of `docs/architecture.md`.
+- Log every request, and log errors with context at `error` level.
 
 ## Config
 - All settings come from env through `internal/config`. Update `.env.example` when adding a var.
@@ -44,7 +39,7 @@ description: Implementation rules for backend tasks following the internal/ layo
 Return the contract's validation error. Do not loosen validation. Create a handoff to `frontend-engineer` (see `handoff-report`).
 
 ## Contract wrong or incomplete
-Do not change the contract or invent behavior. Handoff to `architect`.
+Do not change the contract or invent behavior. Handoff to `architect`. If this stops the task, set it `blocked` (see `flow`).
 
 ## Done checklist
 - [ ] Endpoints match contract
