@@ -56,6 +56,8 @@ For an MVP demo, take the **first** level that meets every approved requirement 
 | 5. External DB, cache, queue | Production target, or a requirement that levels 1 to 4 cannot meet | Only what that requirement needs |
 
 Rules:
+
+- When a mvp requires multple devices, if client agrees visualizing it from multiple tabs in a single device assuming multiple devices, level 2 is enough. If the demo must work from multiple devices, level 3 or higher is needed. **ASK**.
 - `localStorage` is never shared between devices. Do not use it to combine input from different people on their own devices.
 - No database, Redis, queue, containers, microservices, or real auth in an MVP unless a requirement forces it. Name the requirement.
 - Fake external services with stubs unless the demo must call them.
