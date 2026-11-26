@@ -6,7 +6,7 @@ description: How to pick end-to-end journeys, write minimal tests, and report re
 # e2e-test
 
 ## Entry condition
-Run only when every task of the features under test is finished: `done-backend`, `done-frontend`, or `done`. An api-only product has no frontend tasks.
+Run only when every task of the features under test is finished: `done-backend`, `done-frontend`, or `done`. An api-only product has no frontend tasks. A frontend-only product has no backend tasks.
 
 ## Choosing tests
 1. Take the Key Journeys (J-xx) from `docs/prd.md`. Acceptance criteria are in `docs/prd/R-NN.md`. Test only `APPROVED`, non-deprecated requirements. One happy-path test per journey.

@@ -49,7 +49,7 @@ Use when your work is blocked by, or reveals a problem in, another agent's area.
 ## Routing guide
 | Problem | To |
 |---------|----|
-| Backend missing endpoint or wrong behavior | backend-engineer |
+| Backend response or validation disagrees with the contract | backend-engineer |
 | Frontend sends data violating contract, or UI differs from design | frontend-engineer |
 | Contract wrong, incomplete, or architecture issue | architect |
 | Requirement unclear, missing, contradictory | product-owner |

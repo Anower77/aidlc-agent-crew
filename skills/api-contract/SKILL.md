@@ -50,6 +50,7 @@ Output: `contracts/api.md`.
 
 ## Rules
 - Every endpoint lists R-IDs. Every `APPROVED` requirement that needs an API has at least one endpoint.
+- If none need an API, do not write this file. The architecture sets the backend root to none.
 - No endpoint without an approved requirement. Skip `[DEPRECATED]` ones.
 - Specify for each field: type, required, rules. For each response: exact JSON shape and status code.
 - List error cases per endpoint using the common error format.

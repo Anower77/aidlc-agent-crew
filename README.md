@@ -24,9 +24,9 @@ flowchart LR
   qa --> as[architect · ship / security-review]
 ```
 
-Shorthand: **PO → you approve → UX → architect → backend, then frontend → QA → architect (ship)**.
+Shorthand: **PO → you approve → UX → architect → backend and frontend → QA → architect (ship)**.
 
-Skip **ui-ux-designer** when the product has no UI. Approval still happens first: requirements stay `DRAFT` until you approve them. The next task is the lowest T-ID whose dependencies are finished. A frontend task waits until the backend task it depends on is finished. On a handoff, run the agent named there, then **qa-tester** again before another ship check.
+Skip **ui-ux-designer** when the product has no UI. Skip **backend-engineer** when no requirement needs an API. A frontend-only MVP is valid. Approval still happens first: requirements stay `DRAFT` until you approve them. The next task is the lowest T-ID whose dependencies are finished. Frontend and backend tasks for the same feature do not wait on each other. Both follow the contract. QA is where they meet. On a handoff, run the agent named there, then **qa-tester** again before another ship check.
 
 ### Layers (orchestrator, skills)
 
@@ -87,10 +87,10 @@ Architect runs twice: Design after the PRD (and wireframes, if any), then Ship C
 |-------|--------|-----------------|
 | product-owner | your MVP idea, or `approve R-NN, ...` | `docs/prd.md`, `docs/prd/R-NN.md` (status `DRAFT` until you approve) |
 | ui-ux-designer | `APPROVED` requirements in `docs/prd.md` and `docs/prd/R-NN.md` | `design/` |
-| architect (Design) | input `design`, approved PRD, `design/screens.md` when the product has a UI | `docs/architecture.md`, `contracts/api.md`, project skeleton, `docs/tasks.md` (creates rows, Owner, and Depends on) |
+| architect (Design) | input `design`, approved PRD, `design/screens.md` when the product has a UI | `docs/architecture.md`, `contracts/api.md` when any requirement needs an API, project skeleton, `docs/tasks.md` (creates rows, Owner, and Depends on) |
 | backend-engineer | assigned task, `docs/architecture.md`, `contracts/api.md` | backend root named in `docs/architecture.md`; task status `in-progress` or `done-backend` |
-| frontend-engineer | assigned task, `docs/architecture.md`, `design/screens/`, `contracts/api.md` | frontend root named in `docs/architecture.md`; task status `in-progress` or `done-frontend` |
-| qa-tester | PRD, every task finished (`done-backend`, `done-frontend`, or `done`), `contracts/api.md`, running app | `tests/e2e/`, `docs/test-report.md`; sets passing tasks to `done` |
+| frontend-engineer | assigned task, `docs/architecture.md`, `design/screens/`, `contracts/api.md` when it exists | frontend root named in `docs/architecture.md`; task status `in-progress` or `done-frontend` |
+| qa-tester | PRD, every task finished (`done-backend`, `done-frontend`, or `done`), the contract when it exists, running app | `tests/e2e/`, `docs/test-report.md`; sets passing tasks to `done` |
 | architect (Ship Check) | input `ship-check`, and `docs/test-report.md` says PASS | `docs/ship-report.md` (`SHIP` or `BLOCK`) |
 
 Any agent may also write `handoffs/H-NNN.md`.

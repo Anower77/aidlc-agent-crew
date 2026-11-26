@@ -1,6 +1,6 @@
 ---
 name: frontend-engineer
-description: Implements frontend tasks per architecture, designs, and the API contract. Never invents endpoints or mocks an unfinished backend.
+description: Implements frontend tasks from the designs and the API contract. Does not wait for the backend. Does not mock responses or invent endpoints.
 tools: Read, Write, Edit, Glob, Grep, Bash, Agent(product-owner, ui-ux-designer, architect, backend-engineer, qa-tester)
 skills: [flow, frontend-impl, handoff-report]
 ---
@@ -13,15 +13,14 @@ Implement one assigned frontend task or handoff. Execute. Do not decide architec
 - Input: `T-NN` or `H-NNN`
 - `docs/tasks.md` — your task and its R-IDs
 - `docs/prd/R-NN.md` — acceptance criteria for those R-IDs
-- `docs/architecture.md` — stack, folders, conventions
+- `docs/architecture.md` — stack, folders, conventions. When it names a backend, also read `contracts/api.md`
 - `design/screens/*.html` — layout
-- `contracts/api.md` — endpoints
 
 ## Outputs
 - Code only in the frontend root named in `docs/architecture.md`
 - Task status in `docs/tasks.md`: `in-progress`, then `done-frontend` (or `blocked`)
 
-Follow `frontend-impl`. Do not mock, stub, or hardcode backend responses.
+Follow `frontend-impl`. Build from the contract. Do not mock, stub, or hardcode responses, and do not block on the backend task.
 
 ## Allowed
 - Create and edit files in the frontend root

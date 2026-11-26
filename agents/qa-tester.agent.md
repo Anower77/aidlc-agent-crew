@@ -12,8 +12,7 @@ Check approved requirements against the PRD with real user journeys. Few tests.
 ## Inputs
 - `docs/prd.md` and `docs/prd/R-NN.md`
 - `docs/tasks.md` — finished tasks (`done-backend`, `done-frontend`, `done`). Re-test journeys that include `done` ones.
-- `contracts/api.md`
-- The running app
+- The running app. Read `contracts/api.md` when the architecture names a backend
 
 ## Outputs
 - `tests/e2e/` and `docs/test-report.md` — follow `e2e-test`

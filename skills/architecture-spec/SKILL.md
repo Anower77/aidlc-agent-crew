@@ -20,7 +20,7 @@ Output: `docs/architecture.md` plus skeleton folders. Keep the whole document un
 | Auth | | |
 
 ## 2. Repo layout
-- Backend root: <folder>
+- Backend root: <folder, or none>
 - Frontend root: <folder, or none>
 <tree and layout rules>
 
@@ -38,7 +38,7 @@ Output: `docs/architecture.md` plus skeleton folders. Keep the whole document un
 - Base path / versioning:
 - Error format (one shape):
 - Pagination (only if needed):
-- Contract file: contracts/api.md
+- Contract file: contracts/api.md, or none
 
 ## 6. Logging
 - Format: structured JSON, one line per entry
@@ -117,8 +117,9 @@ docs/  design/  contracts/  handoffs/  tests/e2e/  <backend-root>/  <frontend-ro
 
 ## Keep it simple
 - Default to a single backend service and a single database.
+- If no requirement needs an API, set Backend, Database, and Auth to none and the backend root to none. Skip the backend skeleton and the contract.
 - Add no cache, queue, or extra service unless a requirement demands it. If added, write the R-ID that justifies it.
 - Prefer boring, well-known tools.
 
 ## Skeleton step
-First design only: create folders, config stubs, `.env.example`, `internal/config` and `internal/logger` stubs that load and log correctly, and README stubs. No feature code. Later designs add only what new requirements need.
+First design only: create folders, config stubs, `.env.example`, and README stubs. When a backend root exists, add `internal/config` and `internal/logger` stubs that load and log correctly. No feature code. Later designs add only what new requirements need.

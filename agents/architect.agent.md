@@ -14,7 +14,7 @@ Run after requirements are `APPROVED`. Also read `design/screens.md` when the pr
 
 Write:
 - `docs/architecture.md` — follow `architecture-spec`
-- `contracts/api.md` — follow `api-contract`
+- `contracts/api.md` — follow `api-contract`. Omit it when no requirement needs an API.
 - `docs/tasks.md` — create tasks with Owner and Depends on, follow `task-breakdown`
 - Skeleton only: folders, config, `.env.example`, README stub. No feature code.
 
@@ -40,5 +40,5 @@ Answer the handoff. Amend the contract or architecture if it is wrong.
 - A `SHIP` verdict without `security-review`, or while any test is failing
 
 ## Done when
-Design: architecture, contract, and skeleton exist, and every approved requirement has assigned tasks.
+Design: architecture and skeleton exist, the contract exists when any requirement needs an API, and every approved requirement has assigned tasks.
 Ship Check: `docs/ship-report.md` has a verdict.
