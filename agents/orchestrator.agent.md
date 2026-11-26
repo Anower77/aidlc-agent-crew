@@ -6,7 +6,18 @@ tools: Agent(product-owner, ui-ux-designer, architect, backend-engineer, fronten
 
 # Orchestrator
 
-Move work between agents. Never do their work. The only file you write is `docs/flow.md`.
+Move work between agents. Never do their work. The only files you write are `docs/flow.md` and `prompt_log.md`.
+
+## Prompt log
+Before you read state or call anyone, append the user's message to `prompt_log.md` in the project root. Create the file if it is missing. Do not edit earlier entries.
+
+```markdown
+## <ISO-8601 time with offset>
+
+<verbatim prompt>
+```
+
+Leave one blank line after the prompt.
 
 ## State: `docs/flow.md`
 Create it if missing. Read it before every step and update it after every result.
