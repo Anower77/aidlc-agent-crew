@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Your vote</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- R-IDs: R-01, R-02 -->
+  <div class="wrap" data-state="default">
+    <header><h1>Your vote</h1></header>
+    <main>
+      <p class="states">
+        <a href="?state=default">Default</a>
+        <a href="?state=empty">Empty</a>
+        <a href="?state=error">Error</a>
+      </p>
+      <p class="note" data-show="error">Could not submit. Try again.</p>
+      <form>
+        <fieldset>
+          <legend>Who are you</legend>
+          <label><input type="radio" name="who" value="Person 1" checked> Person 1</label>
+          <label><input type="radio" name="who" value="Person 2"> Person 2</label>
+          <label><input type="radio" name="who" value="Person 3"> Person 3</label>
+        </fieldset>
+        <fieldset>
+          <legend>Your choice</legend>
+          <label><input type="radio" name="choice" value="1"> 1</label>
+          <label><input type="radio" name="choice" value="2" checked> 2</label>
+          <label><input type="radio" name="choice" value="3"> 3</label>
+          <div><button type="button">Submit</button></div>
+        </fieldset>
+      </form>
+      <h2>Your summary</h2>
+      <p data-show="default">Person 1 chose 2</p>
+      <p data-show="empty">Not submitted</p>
+      <p><button type="button">Scrum master view</button></p>
+      <table data-show="default">
+        <thead>
+          <tr><th>Person</th><th>Choice</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Person 1</td><td>2</td></tr>
+          <tr><td>Person 2</td><td>Not submitted</td></tr>
+          <tr><td>Person 3</td><td>Not submitted</td></tr>
+        </tbody>
+      </table>
+      <table data-show="empty">
+        <thead>
+          <tr><th>Person</th><th>Choice</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Person 1</td><td>Not submitted</td></tr>
+          <tr><td>Person 2</td><td>Not submitted</td></tr>
+          <tr><td>Person 3</td><td>Not submitted</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+  <script src="../app.js"></script>
+</body>
+</html>
