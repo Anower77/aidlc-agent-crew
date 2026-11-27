@@ -94,13 +94,13 @@ flowchart TD
 - Reads: approved requirements
 - Writes: `design/`
 ### architect (design)
-- Reads: approved PRD, `design/screens.md`
+- Reads: approved PRD, `design/index.html`
 - Writes: `docs/architecture.md`, `contracts/api.md`, `docs/tasks.md`, the project skeleton
 ### backend-engineer
 - Reads: your task, `docs/architecture.md`, `contracts/api.md`
 - Writes: the backend root (`api/`)
 ### frontend-engineer
-- Reads: your task, `docs/architecture.md`, `design/screens/`, `contracts/api.md`
+- Reads: your task, `docs/architecture.md`, the screen HTML files under `design/`, `contracts/api.md`
 - Writes: `web/` or `mobile/`
 ### devops-engineer
 - Reads: your task, `docs/architecture.md`, each root's `.env.example`
@@ -132,9 +132,10 @@ docs/
   decisions.md
   flow.md
 design/
-  index.html
-  screens.md
-  screens/login.html
+  index.html              gallery; each card opens one screen
+  styles.css              phone frame, colors, and controls used on more than one screen
+  app/01-sign-in.html     one file per screen; Continue links to the next file
+  app/02-home.html
 contracts/api.md
 handoffs/H-001.md
 tests/e2e/                Playwright tests

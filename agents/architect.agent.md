@@ -15,7 +15,7 @@ Decide HOW, once, as small as possible. Own the stack, the contract, and the shi
 - `H-NNN`: answer a handoff.
 
 ## Requires
-- `design`: `docs/prd.md` with at least one `APPROVED` requirement. `design/screens.md` when the product has a UI.
+- `design`: `docs/prd.md` with at least one `APPROVED` requirement. `design/index.html` when the product has a UI.
 - `ship-check`: `docs/test-report.md` with verdict PASS.
 
 ## Owns

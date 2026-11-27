@@ -1,61 +1,104 @@
 ---
 name: wireframe-html
-description: Conventions for low-fidelity clickable wireframes in plain HTML, CSS, and JS. Used by ui-ux-designer only.
+description: One HTML file per screen, with shared design/styles.css. A click on a screen opens the next screen. Used by ui-ux-designer only.
 ---
 
 # wireframe-html
 
+Clickable HTML mock-ups. No build step. Each screen opens alone in a browser.
+
 ## Steps
 ### 1. Create the folder
+- One folder per surface. A surface is one app, role, or area named in the PRD.
+- Folder name: lowercase kebab-case, taken from that surface (`app`, `admin`, `shopper`).
+- One surface still gets one folder, so links between its screens stay in that folder.
+
 ```
 design/
-  index.html        # screen map, links to every screen
-  styles.css        # shared styles
-  app.js            # optional, tiny helpers (toggle states, fake navigation)
-  screens.md        # screen list
-  screens/
-    <screen-name>.html
+  index.html
+  styles.css
+  <surface>/
+    01-<screen-name>.html
+    02-<screen-name>.html
 ```
 
-### 2. Write each screen file
-- Filename: lowercase kebab-case, for example `ride-request.html`.
+### 2. Write `design/styles.css`
+- Put the phone frame, type, colors, and any control used on more than one screen here.
+- Set product colors once, as `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--danger` on `:root`.
+- `.screen` is 390px wide and 844px tall. On a viewport at least 500px wide, center it on `#DDE1E8` with a 36px radius and shadow.
+- Below 900px tall, zoom `.screen` to 0.85. Below 760px tall, zoom it to 0.72.
+- Font: `system-ui, sans-serif`, or one Google Fonts family named in this file. No other external file.
+- Do not add `app.js`.
+
+### 3. Write one HTML file per screen
+- Filename: `NN-<screen-name>.html`. `NN` is `01`, `02`, `03`, in the order the user moves through that surface.
+- Link the shared file: `<link rel="stylesheet" href="../styles.css">`.
+- A rule used on only this screen goes in a `<style>` block in this file.
 - First line inside `<body>`: `<!-- R-IDs: R-02, R-03 -->`.
-- Link `../styles.css`. No external fonts, CDNs, or libraries.
-- Container width 360px, centered. Grayscale only.
-- Images are a gray box with a label: `<div class="ph">Map</div>`.
-- Data is fake and hardcoded.
-- Layout: header with title, main content, optional bottom navigation.
-- Every form field has a visible label. Buttons are real `<button>` or `<a>`.
+- Sample text and numbers are fake and hardcoded.
+- Every form field has a visible label.
+- Draw icons and pictures with inline SVG or CSS. No remote image URL.
 
-### 3. Add three states to each key screen
-- `default`, `empty` (no data), and `error` (a failed action).
-- Same file. Switch with a `data-state` attribute on a wrapper, toggled by `app.js`.
-- Keep the JS under 20 lines.
+### 4. Link each click to the next screen
+- A control that changes screens is an `<a href="NN-other.html">` in the same folder. Not a `<button>`. Not script.
+- The forward action links to the next file in that flow.
+- Back links to the previous file.
+- A second action (cancel, skip, another choice) links to the file that action opens.
+- Several choices that continue the same way all link to that same next file.
+- The last screen's closing action links to the file the PRD returns to.
+- `href="tel:..."` and `href="https://..."` are only for a control that leaves the product, such as call or map. The flow itself stays on local files.
+- An empty or error view the PRD requires is its own file, linked from the action that leads there.
 
-### 4. Write `design/screens.md`
-- One block per screen, then the flows.
+### 5. Write `design/index.html`
+- Title: the product name, then `mock-ups`.
+- One `<h2>` per surface. Under it, one `.grid` of cards, in file order.
+- Each card is an `<a class="card" href="<surface>/NN-<screen-name>.html">`.
+- Inside the card: a `.thumb` with an `<iframe>` of that file, then `<b>N. Screen name</b>`.
+- The iframe is 390px by 844px, scaled to 0.6, with `pointer-events: none` and `tabindex="-1"`, so the card link receives the click.
+- Use this style:
 
-### 5. Check
-- Every UI-related R-ID is on at least one screen.
-- Every screen is reachable from `index.html`.
-
-## Format: screens.md
+```html
+<style>
+body{margin:0;padding:32px 24px;background:#DDE1E8;color:#141821;font-family:system-ui,sans-serif}
+.grid{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:40px}
+.card{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.thumb{display:block;width:234px;height:506px;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(20,24,33,.18)}
+iframe{width:390px;height:844px;border:0;transform:scale(.6);transform-origin:0 0;pointer-events:none}
+</style>
 ```
-## Login
-- File: screens/login.html
-- Purpose: sign in
-- R-IDs: R-01
-- Key elements: email, password, submit, link to sign up
 
-## Flows
-- J-01: login -> home -> ride-request -> ride-status
+### 6. Check
+- Every UI requirement is on at least one screen.
+- Every screen file links `../styles.css` and is a card in `design/index.html`.
+- Every local `href` in a screen file is a file that exists.
+- From the first file of a flow, the forward action reaches the last file of that flow.
+
+## Format: screen file
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Surface: Screen name</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<!-- R-IDs: R-01 -->
+<div class="screen">
+  <a href="02-home.html">Continue</a>
+</div>
+</body>
+</html>
 ```
 
 ## MUST
 - Keep one screen per file.
-- Give every R-ID a screen.
+- Put a repeated rule in `design/styles.css`. Put a one-screen rule in that screen file.
+- Make every control that changes screens a link to that screen's file.
+- Give every UI requirement a screen.
 
 ## NEVER
 - Add a feature that is not in the PRD.
-- Add persistence or real requests.
-- Use color, external assets, or libraries.
+- Add persistence, real requests, or script that changes screens.
+- Use a framework, a build tool, or an npm package.

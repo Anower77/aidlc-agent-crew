@@ -16,7 +16,7 @@ Implement one assigned frontend task or handoff. Execute. Do not decide architec
 - `docs/tasks.md` with your task
 - `docs/prd/R-NN.md` for the task's R-IDs
 - `docs/architecture.md`
-- `design/screens/*.html` (when the product has a UI)
+- The screen HTML files under `design/` (when the product has a UI)
 - `contracts/api.md` (only when the architecture names a backend)
 
 ## Owns

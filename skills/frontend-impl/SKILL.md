@@ -11,7 +11,7 @@ Examples use the default stack (Next.js for `web/`, Expo for `mobile/`). If `doc
 ### 1. Read
 - Set your task `in-progress`.
 - Read `docs/architecture.md`: layout, commands, auth storage.
-- Read the matching `design/screens/*.html`.
+- Read the matching screen HTML file under `design/`. `design/index.html` lists them.
 - Read your task's endpoints in `contracts/api.md`, if the contract exists.
 
 ### 2. Plan the files
