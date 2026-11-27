@@ -1,42 +1,58 @@
 ---
 name: frontend-impl
-description: Implementation rules for frontend tasks. Build from the designs and the contract. Do not wait for the backend, and do not mock it. Used by frontend-engineer only.
+description: Step-by-step rules for web (Next.js) and mobile (Expo) frontend tasks. Build from the designs and the contract. Do not wait for the backend and do not mock it. Used by frontend-engineer only.
 ---
 
 # frontend-impl
 
-## Before coding
-If `docs/architecture.md` is missing, stop. If it names a backend and `contracts/api.md` is missing, stop. Do not create a frontend root or invent screens. Follow Wrong turn in `flow`.
+Examples use the default stack (Next.js for `web/`, Expo for `mobile/`). If `docs/architecture.md` names another stack, use its folders and commands and keep the same rules.
 
-1. Read the assigned task in `docs/tasks.md`; set status `in-progress`.
-2. Read `docs/architecture.md` (stack, folders), the matching `design/screens/*.html`, and, when the contract exists, the endpoints in `contracts/api.md`.
+## Steps
+### 1. Read
+- Set your task `in-progress`.
+- Read `docs/architecture.md`: layout, commands, auth storage.
+- Read the matching `design/screens/*.html`.
+- Read your task's endpoints in `contracts/api.md`, if the contract exists.
 
-## Structure
-Follow the layout in section 2 of `docs/architecture.md`.
+### 2. Plan the files
+- Task title has `Foundation`: build `lib/config.ts`, `lib/logger.ts`, `lib/api/` client, and `lib/auth/`.
+- One route per design screen. Web: `src/app/<route>/page.tsx`. Mobile: `app/<route>.tsx`.
 
-## Rules
-- Match the design layout and states (default, empty, error, plus loading).
-- API client, when the contract has endpoints: one place for base URL, auth header, error parsing into the contract error format.
-- Types for request/response mirror the contract exactly.
-- Handle loading, error, and empty states on every screen with data.
-- Store tokens in the secure storage the architecture specifies.
-- Run lint and any frontend tests before setting `done-frontend`.
-- Keep components small; no premature abstractions.
+### 3. Build
+- API client: one place for the base URL, the auth header, and error parsing into the contract error format.
+- `lib/api/types.ts` mirrors the contract request and response shapes exactly.
+- One client function per contract endpoint, named after it.
+- Match the design layout. Every screen with data handles loading, empty, and error states.
+- Store tokens where the architecture says. Mobile: `expo-secure-store`.
+- Keep components small.
 
-## Contract
-- Write the API client from the contract. Do not wait for the backend task, and do not wait for the route to exist in backend code.
-- Do not mock, stub, or hardcode responses.
-- No backend in the architecture: there is no API client. The screens and local behavior are the whole task.
+### 4. Check
+- Run lint and types (`pnpm lint`, `pnpm exec tsc --noEmit`). Web: also `pnpm build`.
+- Tick the Done checklist.
 
-## Backend wrong
-If you run against the real backend and its response or validation differs from `contracts/api.md`:
-1. Do not adapt the frontend to it.
-2. Handoff to `backend-engineer` with expected vs actual and reproduction steps.
-3. If the contract itself seems wrong, handoff to `architect` instead.
+## No backend in the architecture
+- There is no API client. The screens and local behavior are the whole task.
+
+## When the backend is wrong
+- You ran against the real backend and its response differs from `contracts/api.md`:
+  - Do not adapt the frontend to it.
+  - Send a handoff to backend-engineer with expected, actual, and steps.
+  - If the contract itself looks wrong, send it to architect instead.
 
 ## Done checklist
-- [ ] Screens match design
-- [ ] Only contract endpoints called
-- [ ] Error/empty/loading states handled
-- [ ] Lint passes
-- [ ] Status `done-frontend`
+- Screens match the design.
+- Only contract endpoints are called.
+- Loading, empty, and error states are handled.
+- Lint, types, and build pass.
+- Task is `built`.
+
+## MUST
+- Read env only in `lib/config.ts`.
+- Log only through `lib/logger.ts`.
+- Web: `next.config.ts` has `output: "standalone"` (devops-engineer needs it).
+
+## NEVER
+- Mock, stub, or hardcode responses.
+- Wait for the backend task.
+- Call an endpoint that is not in the contract.
+- Put secrets or the AI provider key in client code.

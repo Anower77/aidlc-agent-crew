@@ -1,18 +1,32 @@
 ---
 name: write-prd
-description: PRD template and rules for numbered requirements (R-01, R-02...) with acceptance criteria, for MVP and production stages. Used by product-owner only.
+description: PRD template and rules for numbered requirements (R-01, R-02...) with acceptance criteria. Used by product-owner only.
 ---
 
 # write-prd
 
 Two outputs:
-
-- `docs/prd.md`: product brief and requirement index.
+- `docs/prd.md`: the product brief and the requirement index.
 - `docs/prd/R-NN.md`: one file per requirement. Create the folder if missing.
 
-## Product brief: `docs/prd.md`
+## Steps
+### 1. Write or update the brief
+- Use the Brief format below.
 
-```markdown
+### 2. Write one file per requirement
+- Use the Requirement format below.
+- One requirement is one testable behavior. If it joins two behaviors with "and", split it.
+- 1 to 3 acceptance criteria, each one observable by a user.
+
+### 3. Update the index
+- Every requirement has one line in section 4 of the brief.
+- Title, Stage, Priority, and Status match the requirement file.
+
+### 4. Tidy the lists
+- When an item moves from Out of Scope or Open Questions into a requirement, remove it from that list.
+
+## Format: brief
+```
 # PRD: <product name>
 
 ## 1. Overview
@@ -21,41 +35,34 @@ Two outputs:
 - Platform: <one or more of: android, ios, web, api-only>
 - Pitch: <one line>
 
-## 2. Goals / Non-Goals
-- Goals (max 3):
-- Non-Goals:
+## 2. Goals and non-goals
+- Goals (max 3): <list>
+- Non-goals: <list>
 
 ## 3. Roles
-| Role | Description |
-|------|-------------|
-| <role> | <who they are> |
+- <role>: <who they are>
 
 ## 4. Requirements
-| ID | Title | Stage | Priority | Status |
-|----|-------|-------|----------|--------|
-| R-01 | ... | MVP | MUST | DRAFT |
+- R-01 <title> [MVP] [MUST] [DRAFT]
 
-## 5. Key Journeys
-| ID | Name | Requirements in order |
-|----|------|------------------------|
-| J-01 | <journey name> | R-01, R-02 |
+## 5. Key journeys
+- J-01 <name>: R-01 -> R-02
 
-## 6. Out of Scope
+## 6. Out of scope
 - <items>
 
-## 7. Open Questions
+## 7. Open questions
 - <items, or "None">
 ```
 
-## Requirement file: `docs/prd/R-NN.md`
-
-```markdown
+## Format: requirement
+```
 # R-01 <title>
 
 - Status: DRAFT
 - Stage: MVP
 - Priority: MUST
-- Role: rider
+- Role: <role>
 - Source: notes
 - Extends: -
 
@@ -66,22 +73,20 @@ Acceptance:
 ```
 
 ## Field values
-| Field | Values |
-|-------|--------|
-| Status | `DRAFT` (new), `APPROVED` (only after the user approves it) |
-| Stage | `MVP`, `PROD` |
-| Priority | `MUST`, `SHOULD` |
-| Source | `notes` (from notes or the user), `proposed` (suggested by product-owner, `PROD` only) |
-| Extends | `-`, or the R-ID this one adds to or replaces |
+- Status: `DRAFT` (new), `APPROVED` (only after the user approves).
+- Stage: `MVP` or `PROD`.
+- Priority: `MUST` or `SHOULD`.
+- Source: `notes` (from the notes or the user), or `proposed` (from product-owner, `PROD` only).
+- Extends: `-`, or the R-ID this one adds to or replaces.
 
-## Rules
-- ID format: `R-` + two digits. Sequential across both stages. Never renumber or reuse.
-- One requirement = one testable behavior. If it joins two behaviors with "and", split it.
-- 1 to 3 acceptance criteria, each observable by a user.
-- No tech terms: no endpoints, database tables, frameworks, or screen names.
-- MVP: max 10 requirements. Excess goes to Out of Scope.
-- Production: do not rewrite MVP requirements. Add a new one and set `Extends`.
-- Every MUST requirement appears in at least one Key Journey.
-- Status, Stage, Priority, and Title must match between the file and the index.
-- Deprecated requirement: keep the file and index row, prefix the title with `[DEPRECATED]`.
-- When an item moves from Out of Scope or Open Questions into a requirement, remove it from that list.
+## MUST
+- IDs are `R-` and two digits, sequential across both stages. Never renumber or reuse.
+- Stage `MVP`: at most 10 requirements. Extra ones go to Out of Scope.
+- Every `MUST` requirement appears in at least one key journey.
+- Mark a deprecated requirement by prefixing its title with `[DEPRECATED]`. Keep the file and the index line.
+- Stage `PROD`: add a new requirement and set `Extends`.
+
+## NEVER
+- Use tech terms: endpoints, tables, frameworks, screen names.
+- Rewrite an MVP requirement for `PROD`.
+- Set `APPROVED` without the user's approval.

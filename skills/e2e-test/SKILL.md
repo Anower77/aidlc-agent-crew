@@ -1,42 +1,51 @@
 ---
 name: e2e-test
-description: How to pick end-to-end journeys, write minimal tests, and report results. Used by qa-tester only.
+description: How to pick end-to-end journeys, write minimal Playwright tests, run them against the docker compose stack, and report results. Used by qa-tester only.
 ---
 
 # e2e-test
 
-## Entry condition
-Run only when every task of the features under test is finished: `done-backend`, `done-frontend`, or `done`. An api-only product has no frontend tasks. A frontend-only product has no backend tasks.
+## Steps
+### 1. Choose the tests
+- Take the key journeys (J-xx) from `docs/prd.md`. Test only `APPROVED`, non-deprecated requirements.
+- One happy-path test per journey.
+- One happy-path check for each `MUST` or `SHOULD` requirement that no journey covers.
+- At most 1 or 2 negative cases per critical journey (wrong password, invalid input).
+- Stage `MVP`: about 15 tests at most.
+- Stage `PROD`: also check every acceptance criterion of the `PROD` requirements. No fixed cap.
 
-## Choosing tests
-1. Take the Key Journeys (J-xx) from `docs/prd.md`. Acceptance criteria are in `docs/prd/R-NN.md`. Test only `APPROVED`, non-deprecated requirements. One happy-path test per journey.
-2. Add one happy-path check for each such requirement (MUST or SHOULD) not covered by a journey.
-3. Add at most 1-2 negative cases per critical journey (e.g. wrong password, invalid input).
-4. MVP: cap about 15 tests. PROD: also check every acceptance criterion of `PROD` requirements; no fixed cap.
-5. Skip edge-case matrices, load tests, visual tests.
-
-## Test format
-- Folder: `tests/e2e/`. Filename: `j01-<name>.test.<ext>`, or `r05-<name>.test.<ext>` for a requirement outside any journey.
-- Tooling: the one chosen in `docs/architecture.md`. If none is chosen, use the simplest one that fits the platform and note it in the report.
-- Each test has a header comment: `R-IDs: R-01, R-02` and `Journey: J-01` (or `-`).
-- Steps are user actions followed by assertions on visible results. For api-only, requests followed by assertions on responses.
+### 2. Write the tests
+- Folder: `tests/e2e/`. Tool: Playwright (`@playwright/test`), for web and for API tests (its `request` fixture). The architecture may name another tool.
+- Filename: `j01-<name>.spec.ts`, or `r05-<name>.spec.ts` for a requirement outside any journey.
+- Header comment in each file: `R-IDs: R-01, R-02` and `Journey: J-01` (or `-`).
+- Steps are user actions, then checks on visible results. API-only: requests, then checks on responses.
 - Use the real running app. No mocks.
-- Use fresh test data per run (unique emails, etc.) and clean up if feasible.
+- Fresh test data per run (unique emails). Clean up if it is easy.
+- Mobile screens: Playwright cannot run them. Write a short manual checklist in the report for the user. Test the mobile flows' API calls instead.
 
-## Running
-- Start services as documented in the READMEs.
-- Run all tests, including earlier ones, to catch regressions.
-- On failure, rerun that test once. Record both results. A pass on rerun counts as pass and is noted `flaky`.
+### 3. Run
+- Start the stack: `docker compose up --build -d`. Wait until every service is healthy.
+- Run `pnpm exec playwright test` in `tests/e2e/`. Run all tests, including earlier ones.
+- A failed test runs once more. Record both results. A pass on the second run counts as PASS and is marked `flaky`.
+- Stop the stack: `docker compose down`.
+- If the stack does not start, that is a FAIL. Send a handoff to devops-engineer.
+- Target `prototype` without compose: start the app the way the README says.
 
-## Report: `docs/test-report.md`
-```markdown
+### 4. Report
+- Write `docs/test-report.md` in the Format below.
+- PASS: set the tested tasks to `done`.
+- FAIL: write one handoff per failure to the agent who must fix it (see `skills/handoff-report`). Leave failing tasks not `done`.
+
+## Format: docs/test-report.md
+```
 # Test Report
-Verdict: PASS | FAIL
-Stage: MVP | PROD
-Date: <date>
+- Verdict: PASS | FAIL
+- Stage: MVP | PROD
+- Date: <date>
+- Stack started with docker compose: yes | no | not applicable
 
-| Test | Journey | R-IDs | Result | Notes |
-|------|---------|-------|--------|-------|
+## Results
+- <test name> | Journey: J-01 | R-IDs: R-01 | PASS | FAIL | flaky | <note>
 
 ## Failures
 ### F-01 <title>
@@ -44,17 +53,18 @@ Date: <date>
 - Steps:
 - Expected:
 - Actual:
-- Responsible: backend-engineer | frontend-engineer | ui-ux-designer | architect | product-owner
+- Responsible: backend-engineer | frontend-engineer | devops-engineer | ui-ux-designer | architect | product-owner
+
+## Manual checks for the user
+- <mobile or other things not run>
 ```
 
-## Routing failures
-Pick `To:` from the routing guide in `handoff-report`.
+## MUST
+- Record when the stack did not start with compose.
+- Note it in the report when you update a test because its requirement changed.
 
-## After the run
-- PASS: set tested tasks to `done`.
-- FAIL: one `handoff-report` per failure to the responsible agent. Leave failing tasks not `done`.
-
-## Forbidden
-- Editing a test to force a pass. Updating a test because its requirement changed is allowed; note it in the report.
-- Deleting or skipping a failing test.
-- Fixing application code.
+## NEVER
+- Edit a test to force a pass.
+- Delete or skip a failing test.
+- Fix application code.
+- Write edge-case matrices, load tests, or visual tests.

@@ -1,56 +1,62 @@
 ---
 name: handoff-report
-description: The single format for asking another agent to act. Used by all agents.
+description: The one format for asking another agent to act. Used by every agent.
 ---
 
 # handoff-report
 
-Use when your work is blocked by, or reveals a problem in, another agent's area. Never fix it yourself.
+## Steps
+### 1. Check you need one
+- Your work is blocked by, or shows a problem in, another agent's area.
+- Never fix it yourself.
 
-## File
-`handoffs/H-NNN.md`. NNN is the next free number, three digits. Create the `handoffs/` folder if missing.
+### 2. Write `handoffs/H-NNN.md`
+- NNN is the next free 3-digit number. Create `handoffs/` if it is missing.
+- One problem per handoff.
+
+### 3. Block your task if needed
+- Set it `blocked` and add `[H-NNN]` to its title.
 
 ## Format
-```markdown
+```
 # H-NNN <short title>
 - From: <agent>
 - To: <agent>
-- Type: blocked | contract-mismatch | bug | gap | ship-block | ship-check
+- Type: blocked | contract-mismatch | bug | gap | ship-block
 - R-ID: R-xx
 - Task: T-xx
 - Status: open
 
 ## Expected
-<what the contract/spec says, with file reference>
+<what the spec says, with the file>
 
 ## Actual
-<what you observed>
+<what you saw>
 
 ## Reproduce
-1. <step>
+- <step>
 
 ## Request
 <one sentence: what the recipient must do>
 ```
 
-## Rules
-- One problem per handoff.
-- Always reference the source of truth (`contracts/api.md`, `docs/prd.md`, `docs/prd/R-NN.md`, `design/...`) for Expected.
+## Who to send it to
+- Backend response or validation differs from the contract: backend-engineer
+- Frontend sends data that breaks the contract, or the UI differs from the design: frontend-engineer
+- Docker, compose, deploy, or env problem: devops-engineer
+- Contract wrong or incomplete, or architecture problem: architect
+- Requirement unclear, missing, or contradictory: product-owner
+- Screen missing or wrong: ui-ux-designer
+
+## When you receive one
+- Fixed: set `Status: resolved` and add `Resolution: <one line>`.
+- Disagree: set `Status: rejected` and add `Reason:`. The sender may send it to the architect.
+- Remove `[H-NNN]` from the blocked task title.
+
+## MUST
+- Name the source of truth under Expected (`contracts/api.md`, `docs/prd/R-NN.md`, `design/...`).
 - Be concrete: endpoint, field, status code, file path, screen.
-- Never edit files outside your ownership to resolve it.
-- Set your own task `blocked` and add `[H-NNN]` to its Title if you cannot continue.
 
-## Recipient
-- Read open handoffs addressed to you before starting work: files in `handoffs/` with `To: <you>` and `Status: open`.
-- When resolved, set `Status: resolved` and add `Resolution: <one line>`.
-- If you disagree, set `Status: rejected` and add `Reason:`. The sender may escalate to `architect`.
-- Remove `[H-NNN]` from the blocked task title once resolved.
-
-## Routing guide
-| Problem | To |
-|---------|----|
-| Backend response or validation disagrees with the contract | backend-engineer |
-| Frontend sends data violating contract, or UI differs from design | frontend-engineer |
-| Contract wrong, incomplete, or architecture issue | architect |
-| Requirement unclear, missing, contradictory | product-owner |
-| Tests passed, ship check needed | architect |
+## NEVER
+- Edit files outside your ownership to resolve it.
+- Put two problems in one handoff.

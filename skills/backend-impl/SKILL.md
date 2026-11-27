@@ -1,50 +1,65 @@
 ---
 name: backend-impl
-description: Implementation rules for backend tasks following the architecture layout and the API contract. Used by backend-engineer only.
+description: Step-by-step rules for backend tasks, following the architecture layout and the API contract. Used by backend-engineer only.
 ---
 
 # backend-impl
 
-## Before coding
-If `docs/architecture.md` or `contracts/api.md` is missing, stop. Do not create folders, stack, config, or endpoints. Follow Wrong turn in `flow`.
+Examples use the default stack (FastAPI). If `docs/architecture.md` names another stack, use its folders and commands and keep the same rules.
 
-1. Read the assigned task in `docs/tasks.md`; set status `in-progress`.
-2. Read `docs/architecture.md` and the endpoints for this task in `contracts/api.md`. The layout and the contract come from those files only.
+## Steps
+### 1. Read
+- Set your task `in-progress`.
+- Read `docs/architecture.md`: layout, commands, error format, logging.
+- Read only your task's endpoints in `contracts/api.md`.
 
-## Structure
-Follow the layout and layout rules in section 2 of `docs/architecture.md`.
+### 2. Plan the files
+- Task title has `Foundation`: build `core/config.py`, `core/logging.py`, `core/errors.py`, `core/security.py`, `db/session.py`, and `GET /health`.
+- Every task: one folder per feature with `router.py`, `service.py`, `schemas.py`, `models.py`.
+
+### 3. Build in this order
+- Models, then one Alembic migration.
+- Schemas that mirror the contract exactly.
+- Service with the logic.
+- Router that only parses, validates, calls the service, and responds.
+
+### 4. Test
+- Per endpoint: one success test, one validation-failure test, and one auth-failure test if the endpoint is protected.
+- Tests run on SQLite via the `DATABASE_URL` env var.
+
+### 5. Check
+- Run the lint and test commands from `docs/architecture.md`.
+- Start the server and call `/health`.
+- Tick the Done checklist.
 
 ## Endpoint rules
-- Path, method, request fields, response shape, and status codes must match the contract exactly.
-- Validate every request body, query, and path param. Reject unknown or invalid input with `400 VALIDATION_ERROR` in the contract error format.
-- Handlers are thin: parse, validate, call service, respond.
-- Use the shared error helper for all errors. No ad hoc error shapes.
-- Protected routes use the auth middleware. Check ownership when accessing user data.
-- Use parameterized queries or the ORM. No string-built SQL.
-- Never return password hashes, internal IDs not in the contract, or stack traces.
+- Path, method, fields, response shape, and status codes match the contract.
+- Validate every body, query, and path param. Reject unknown or invalid input with `400 VALIDATION_ERROR`.
+- Use the shared error helper for every error.
+- Protected routes use the auth dependency. Check ownership when reading user data.
+- Use the ORM or parameterized queries.
+- Log every request. Log errors at `error` level with context.
+- All settings come from env through `core/config.py`. Add new variables to `.env.example`.
 
-## Logging
-- Follow section 6 of `docs/architecture.md`.
-- Log every request, and log errors with context at `error` level.
-
-## Config
-- All settings come from env through `internal/config`. Update `.env.example` when adding a var.
-- No hardcoded secrets, URLs, or ports.
-
-## Tests
-- Write a few focused tests per endpoint: one success, one validation failure, one auth failure if protected.
-- Run them before setting `done-backend`.
-
-## Frontend sends wrong data
-Return the contract's validation error. Do not loosen validation. Create a handoff to `frontend-engineer` (see `handoff-report`).
-
-## Contract wrong or incomplete
-Do not change the contract or invent behavior. Handoff to `architect`. If this stops the task, set it `blocked` (see `flow`).
+## When something is wrong
+- The frontend sends bad data: return the contract validation error. Send a handoff to frontend-engineer.
+- The contract is wrong or incomplete: send a handoff to architect. If it stops you, set the task `blocked`.
 
 ## Done checklist
-- [ ] Endpoints match contract
-- [ ] Validation and error format correct
-- [ ] Config and logger used via `internal/`
-- [ ] `.env.example` updated
-- [ ] Tests pass, server starts
-- [ ] Status `done-backend`
+- Endpoints match the contract.
+- Validation and error format are correct.
+- Config and logger are used through `core/`.
+- `.env.example` is updated.
+- Lint and tests pass. The server starts.
+- Task is `built`.
+
+## MUST
+- Keep handlers thin.
+- Run migrations in tests and in the server start.
+
+## NEVER
+- Change the contract or invent behavior.
+- Return password hashes, internal IDs not in the contract, or stack traces.
+- Read env vars outside `core/config.py`.
+- Use string-built SQL.
+- Import one feature folder from another.

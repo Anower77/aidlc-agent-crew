@@ -1,64 +1,62 @@
 ---
 name: flow
-description: Shared rules for one agent run. Covers input, decisions, handoffs, who runs next, and the result block. Not the journey — that table lives in the orchestrator.
+description: Shared rules for one agent run - input checks, decisions, handoffs, and the RESULT block. Used by every working agent.
 ---
 
 # flow
 
-House rules for a single run. Who runs next is the Next step table in `agents/orchestrator.agent.md`. This skill only makes you follow it.
+The rules for one run. Who runs next is the orchestrator's job, not yours.
 
-## Input
-- Work only on the input you were given. One input per run.
-- `T-NN`: that task. Its Owner must be you and its dependencies finished (`done-backend`, `done-frontend`, or `done`). Otherwise change nothing and return `failed` with the reason.
-- `H-NNN`: read `handoffs/H-NNN.md` and fix only what it reports.
-- Do not do another agent's work. Invoke another agent only in Next agent below.
-- Without a Stage in the input, assume `MVP`.
+## Steps
+### 1. Check the input
+- `T-NN`: you must be the Owner. Every task in Depends on must be finished (`built` or `done`). If not, change nothing and return `failed` with the reason.
+- `H-NNN`: read `handoffs/H-NNN.md`. Fix only what it reports.
+- Other inputs (`design`, `ship-check`, `approve R-NN`, notes): use them only if your agent file lists them.
+- No Stage in the input: use `MVP`.
 
-## Wrong turn
-Check this before you create or edit anything. The user starting you does not skip a missing prerequisite.
+### 2. Check Requires
+- Every file under Requires in your agent file must exist.
+- If one is missing, create nothing. Return `failed`, name the missing file, and name the agent that normally writes it.
+- Never invent a missing architecture, contract, task list, screen, or skeleton.
 
-You are out of order unless one of these is true:
-- The first matching row of the Next step table names you, or
-- You were given a `T-NN` or `H-NNN` that passes the Input checks, and every file listed under Inputs in your agent file exists.
+### 3. Read open handoffs
+- Open files in `handoffs/` with `To: <you>`.
+- Handle them first if they block your input.
 
-Otherwise create nothing. Do not invent architecture, a contract, tasks, screens, or a project skeleton. Set Outcome `failed`, name the missing file, set `Next` from the table, and follow Next agent. Say `I can't start. <what is missing>. Next is <agent> on <input>. Run them?` instead of `Done.`
+### 4. Do the work
+- Follow the Workflow in your agent file, in order.
+
+### 5. Decide or ask
+- Use Decisions below.
+
+### 6. Finish
+- Update your task status if you have a task.
+- End with the RESULT block.
 
 ## Decisions
-A decision exists when two or more options are reasonable and the project files do not settle it. Estimate how strongly the evidence favors your best option.
+A decision exists when two or more options are reasonable and the files do not settle it.
 
-| Stage | Confidence | Action |
-|-------|------------|--------|
-| MVP | 80% or higher | Proceed, and log it |
-| MVP | below 80%, including 50-50 | Ask |
-| PROD | any | Ask |
+### Decide and log when
+- It is easy to change later: names, copy, spacing, file layout inside your own area.
+- `skills/stack-defaults` or `docs/architecture.md` already answers it.
+- Log one line in `docs/decisions.md`: `<agent> | <input> | chose X over Y | <reason>`
 
-- Always ask before anything destructive or hard to undo.
-- Confidence never overrides your "Not allowed" list. A wrong contract or PRD is a handoff, not a decision.
-- To ask: stop, leave files in a usable state, and return `question`. If several questions are open, send them together.
-- Log: append one line to `docs/decisions.md`: `<agent> | <input> | chose X over Y | <confidence>% | <reason>`.
+### Ask when
+- It changes scope, API, data model, auth, or the stack.
+- It is hard to undo.
+- Stage is `PROD` and the files do not settle it.
+- To ask: stop, leave files usable, return `question` with the options and your recommendation. Send all open questions together.
+
+### Always ask before
+- Deleting data
+- Deploying
+- Spending money
 
 ## Handoffs
-When another agent must act, follow `handoff-report` and write `handoffs/H-NNN.md`. If it stops your task, set the task `blocked` and add `[H-NNN]` to its Title. When you resume, remove the suffix.
+- Use `skills/handoff-report`.
+- If the problem stops your task: set it `blocked` and add `[H-NNN]` to its title. Remove it when you resume.
 
-Every agent may write `handoffs/` and append to `docs/decisions.md`. Every agent may create `docs/flow.md` or change only its `Auto-continue` line.
-
-## Next agent
-When Outcome is `done`, `blocked`, or `failed` from Wrong turn, name who runs next. On `question`, or on any other `failed`, set `Next: -` and do not invoke anyone.
-
-1. Read the Next step table in `agents/orchestrator.agent.md`. The first matching row wins. If that row says stop, set `Next: -`, tell the user why, and stop.
-2. If your input contains `Called-by: orchestrator`, set `Next:` and stop. The orchestrator asks and invokes.
-3. Read `docs/flow.md`. Missing file means Stage `MVP` and Auto-continue `off`.
-   - Stage `MVP`, Auto-continue `on`: say who you are invoking, then invoke that one agent. Do not ask.
-   - Otherwise ask: `Done. Next is <agent> on <input>. Run them?` Stage `MVP` offers `Yes`, `Always`, `Stop`. Stage `PROD` offers `Yes` or `Stop` only.
-4. `Stop` ends the run. `Yes` invokes that one agent once. `Always` (MVP only) sets only `Auto-continue` to `on` — write the orchestrator's `docs/flow.md` template if the file is missing — and invokes that one agent.
-5. A user reply that is only `Yes`, `Always`, or `Stop` answers this question. Do not redo your task.
-6. Invoke only the agent and input the table named. One agent. Then stop; that agent applies this section itself.
-
-shortcut: if this runtime refuses an agent spawning another agent, give the user the agent name and input. Auto-continue still applies when they start that agent.
-
-## Result
-End every run with:
-
+## Format: RESULT block
 ```
 RESULT
 Agent: <name>
@@ -69,6 +67,19 @@ Summary: <1-2 lines>
 Requirements: <R-IDs covered, or ->
 Handoffs: <H-NNN -> agent, or ->
 Resolved: <H-NNN, or ->
-Question: <question, options, your recommendation and confidence, or ->
-Next: <agent> on <input>, or -
+Question: <question, options, recommendation, or ->
 ```
+- `done`: the work is finished.
+- `blocked`: waiting on a handoff.
+- `question`: needs the user. The orchestrator asks, then runs you again with the answer.
+- `failed`: wrong input or missing file. Say why.
+
+## MUST
+- Do one input per run.
+- Log every decision you make.
+- End with RESULT.
+
+## NEVER
+- Do another agent's work.
+- Start another agent.
+- Guess when the decision belongs under Ask.

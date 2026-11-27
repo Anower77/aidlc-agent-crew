@@ -1,152 +1,162 @@
 # agent-army-framework
 
-Six working agents, an orchestrator, and eleven skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
+Seven working agents, an orchestrator, and thirteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
 
-You can start the orchestrator, or start any one agent. The next step is the table in `agents/orchestrator.agent.md`. The orchestrator records Designed, QA, and Ship in `docs/flow.md`. A working agent may change only `Auto-continue` there. When you start an agent yourself, it names the next agent and asks you to run them (`Yes` once, `Always` to keep going on later runs, `Stop` to halt). Output lands in the project you point the agent at.
+## How to use it
+- Start the `orchestrator`. It reads `docs/flow.md`, finds the next step, asks you `Yes` or `Stop`, runs that agent, and repeats.
+- You can start any single agent. When it finishes, run the orchestrator to learn who is next.
+- You approve requirements. You run the real deploy. Everything else is done by agents, one step at a time, with your `Yes` before each.
+- Shared rules: `AGENTS.md`.
 
-Shared rules: `AGENTS.md`.
+## Default stack
+- Backend: Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, managed with `uv`
+- Web: Next.js, React, TypeScript, Tailwind, managed with `pnpm`
+- Mobile: React Native with Expo, managed with `pnpm`
+- Containers: Docker and Docker Compose
+- The architect picks from `skills/stack-defaults` and records every deviation. To change the defaults, edit that one file.
 
-## Call flow
-
-### Agent run order
-
-Who to invoke after whom (agents only). The orchestrator runs this loop, and so does each agent when you started that agent yourself (`skills/flow`, section Next agent). `skills/flow` is the house rules for one run. It is not a step in this diagram.
-
+## Run order
 ```mermaid
 flowchart LR
   po[product-owner] --> approve[you approve]
   approve --> ux[ui-ux-designer]
-  ux --> ad[architect · design]
+  ux --> ad[architect: design]
   ad --> be[backend-engineer]
   ad --> fe[frontend-engineer]
-  be --> qa[qa-tester]
-  fe --> qa
-  qa --> as[architect · ship / security-review]
+  be --> do[devops-engineer]
+  fe --> do
+  do --> qa[qa-tester]
+  qa --> as[architect: ship-check]
+  as --> you[you deploy with docs/deploy.md]
 ```
 
-Shorthand: **PO → you approve → UX → architect → backend and frontend → QA → architect (ship)**.
+- Skip `ui-ux-designer` when the product has no UI.
+- Skip `backend-engineer` when no requirement needs an API.
+- Skip `devops-engineer` for a `prototype`.
+- The next task is the lowest T-ID whose dependencies are finished.
+- On a QA `FAIL` or a ship `BLOCK`, run the agent named in the handoff, then QA again, then the ship check again.
 
-Skip **ui-ux-designer** when the product has no UI. Skip **backend-engineer** when no requirement needs an API. A frontend-only MVP is valid. Approval still happens first: requirements stay `DRAFT` until you approve them. The next task is the lowest T-ID whose dependencies are finished. Frontend and backend tasks for the same feature do not wait on each other. Both follow the contract. QA is where they meet. On a handoff, run the agent named there, then **qa-tester** again before another ship check.
-
-### Layers (orchestrator, skills)
-
-Layer 1 is the orchestrator. Layer 2 is agents in run order. Layer 3 is one box per skill. Solid arrows are orchestrator to agent. Dotted arrows are agent to its skill. `flow` and `handoff-report` are on every working agent, so they are not wired.
-
+## Layers
 ```mermaid
 flowchart TD
-  subgraph L1["Layer 1 · Orchestrator"]
-    orch["Human or agent orchestrator"]
+  subgraph L1["Layer 1: orchestrator"]
+    orch["orchestrator"]
   end
-
-  subgraph L2["Layer 2 · Agents"]
+  subgraph L2["Layer 2: agents"]
     po["product-owner"]
     ux["ui-ux-designer"]
     arch["architect"]
     be["backend-engineer"]
     fe["frontend-engineer"]
+    dev["devops-engineer"]
     qa["qa-tester"]
   end
-
-  subgraph L3["Layer 3 · Skills"]
+  subgraph L3["Layer 3: skills"]
     write_prd["write-prd"]
-    task_breakdown["task-breakdown"]
     wireframe_html["wireframe-html"]
+    stack_defaults["stack-defaults"]
     architecture_spec["architecture-spec"]
     api_contract["api-contract"]
+    task_breakdown["task-breakdown"]
     security_review["security-review"]
     backend_impl["backend-impl"]
     frontend_impl["frontend-impl"]
+    docker_deploy["docker-deploy"]
     e2e_test["e2e-test"]
-    handoff_report["handoff-report"]
-    flow_skill["flow"]
   end
-
   orch --> po
   orch --> ux
   orch --> arch
   orch --> be
   orch --> fe
+  orch --> dev
   orch --> qa
-
   po -.-> write_prd
   ux -.-> wireframe_html
+  arch -.-> stack_defaults
   arch -.-> architecture_spec
   arch -.-> api_contract
-  arch -.-> security_review
   arch -.-> task_breakdown
+  arch -.-> security_review
   be -.-> backend_impl
   fe -.-> frontend_impl
+  dev -.-> docker_deploy
   qa -.-> e2e_test
 ```
+- `flow` and `handoff-report` belong to every working agent, so they are not drawn.
+- The architect runs twice: `design` after the PRD, and `ship-check` after QA passes.
 
-Architect runs twice: Design after the PRD (and wireframes, if any), then Ship Check after QA passes. On FAIL or BLOCK, run the agent named in the handoff, then QA again, then Ship Check again.
+## What each agent reads and writes
+### product-owner
+- Reads: your idea, or `approve R-NN, ...`
+- Writes: `docs/prd.md`, `docs/prd/R-NN.md` (`DRAFT` until you approve)
+### ui-ux-designer
+- Reads: approved requirements
+- Writes: `design/`
+### architect (design)
+- Reads: approved PRD, `design/screens.md`
+- Writes: `docs/architecture.md`, `contracts/api.md`, `docs/tasks.md`, the project skeleton
+### backend-engineer
+- Reads: your task, `docs/architecture.md`, `contracts/api.md`
+- Writes: the backend root (`api/`)
+### frontend-engineer
+- Reads: your task, `docs/architecture.md`, `design/screens/`, `contracts/api.md`
+- Writes: `web/` or `mobile/`
+### devops-engineer
+- Reads: your task, `docs/architecture.md`, each root's `.env.example`
+- Writes: `compose.yaml`, `Dockerfile`s, root `.env.example`, `docs/deploy.md`
+### qa-tester
+- Reads: PRD, finished tasks, the running app (started with `docker compose`)
+- Writes: `tests/e2e/`, `docs/test-report.md`
+### architect (ship-check)
+- Reads: `docs/test-report.md`
+- Writes: `docs/ship-report.md` (`SHIP` or `BLOCK`)
 
-## Where output goes
+Any agent may also write `handoffs/H-NNN.md` and append to `docs/decisions.md`.
 
-| Agent | Input | Output location |
-|-------|--------|-----------------|
-| product-owner | your MVP idea, or `approve R-NN, ...` | `docs/prd.md`, `docs/prd/R-NN.md` (status `DRAFT` until you approve) |
-| ui-ux-designer | `APPROVED` requirements in `docs/prd.md` and `docs/prd/R-NN.md` | `design/` |
-| architect (Design) | input `design`, approved PRD, `design/screens.md` when the product has a UI | `docs/architecture.md`, `contracts/api.md` when any requirement needs an API, project skeleton, `docs/tasks.md` (creates rows, Owner, and Depends on) |
-| backend-engineer | assigned task, `docs/architecture.md`, `contracts/api.md` | backend root named in `docs/architecture.md`; task status `in-progress` or `done-backend` |
-| frontend-engineer | assigned task, `docs/architecture.md`, `design/screens/`, `contracts/api.md` when it exists | frontend root named in `docs/architecture.md`; task status `in-progress` or `done-frontend` |
-| qa-tester | PRD, every task finished (`done-backend`, `done-frontend`, or `done`), the contract when it exists, running app | `tests/e2e/`, `docs/test-report.md`; sets passing tasks to `done` |
-| architect (Ship Check) | input `ship-check`, and `docs/test-report.md` says PASS | `docs/ship-report.md` (`SHIP` or `BLOCK`) |
-
-Any agent may also write `handoffs/H-NNN.md`.
-
-Requirement status (`DRAFT` / `APPROVED` in `docs/prd/`) means whether you approved the spec. Task status `done` means QA passed. Different fields.
+## Is it enough for an MVP launch?
+- Covered: requirements, screens, stack, contract, backend, frontend, Docker, end-to-end tests, security checklist, deploy steps.
+- Done by you: approving requirements, running the real deploy, DNS and domain, setting production secrets on the host, a restore test of your first backup.
+- Not covered: uptime monitoring, CI pipeline, analytics, legal pages. Add them as requirements when you need them.
 
 ## Example project
-
-The project you point the agents at, after every agent has written their part. `api/` and `web/` are stand-ins; the architect names those roots. One feature and one screen shown.
-
 ```
 docs/
-  prd.md                         product brief and requirement index
-  prd/R-01.md                    one file per requirement
+  prd.md                  product brief and requirement index
+  prd/R-01.md             one file per requirement
   tasks.md
   architecture.md
-  test-report.md                 PASS or FAIL
-  ship-report.md                 SHIP or BLOCK
+  deploy.md
+  test-report.md
+  ship-report.md
+  decisions.md
+  flow.md
 design/
-  index.html                     screen map
-  styles.css
-  app.js
+  index.html
   screens.md
   screens/login.html
 contracts/api.md
 handoffs/H-001.md
-tests/e2e/j01-login.test.<ext>
-api/                             backend root
-  cmd/                           entrypoint only
-  internal/
-    config/                      only place that reads env
-    logger/                      only place that creates a logger
-    auth/
-    httpx/
-    db/
-    items/                       one folder per feature
-  tests/
-  .env.example
-  README.md
-web/                             frontend root
-  src/
-    screens/                     one per design screen
-    components/
-    navigation/
-    api/                         one function per contract endpoint
-    config/
-    logger/
-    auth/
-    utils/
-  .env.example
+tests/e2e/                Playwright tests
+api/                      FastAPI (layout in skills/stack-defaults)
+web/                      Next.js
+mobile/                   Expo (only if the PRD lists android or ios)
+compose.yaml
+.env.example
+prompt_log.md
 ```
+
+## Where to change what
+- Default stack, folders, commands: `skills/stack-defaults/SKILL.md`
+- Who runs next: `agents/orchestrator.agent.md`, "Next step list"
+- What one role may touch: its `agents/<role>.agent.md`, "Owns" and "NEVER"
+- How one kind of file is written: its `skills/<name>/SKILL.md`, "Format"
+- Rules for everyone: `AGENTS.md`
+- Adding an agent: copy an agent file, add it to `AGENTS.md`, the orchestrator's tools and Next step list, and `skills/handoff-report`.
 
 ## This repo
-
 ```
 AGENTS.md                          rules every agent reads
-agents/<role>.agent.md             one role: inputs, outputs, boundaries
-skills/<name>/SKILL.md             how that role does the work
+agents/<role>.agent.md             one role: requires, owns, workflow, MUST, NEVER
+skills/<name>/SKILL.md             how that role does one kind of work
 ```
