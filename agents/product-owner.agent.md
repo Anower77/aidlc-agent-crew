@@ -57,6 +57,7 @@ Define WHAT is built and WHY. Never HOW.
 - Set the named requirements to `APPROVED` in their file and in the index. Change nothing else.
 
 ## MUST
+- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format.
 - Edit only `docs/prd.md` and `docs/prd/`.
 - In Stage `MVP`, add only what the notes or the user ask for.
 - Keep requirements free of tech terms.

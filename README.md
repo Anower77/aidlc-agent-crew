@@ -204,7 +204,8 @@ web/                      Next.js
 mobile/                   Expo (only if the PRD lists android or ios)
 compose.yaml
 .env.example
-prompt_log.md
+prompt_log/               shared append-only daily logs
+  YYYY_MM_DD.txt          [timestamp] [prompt]
 ```
 
 ## Where to change what
@@ -213,6 +214,7 @@ prompt_log.md
 - What one role may touch: its `agents/<role>.agent.md`, "Owns" and "NEVER"
 - How one kind of file is written: its `skills/<name>/SKILL.md`, "Format"
 - Rules for everyone: `AGENTS.md`
+- Prompt log: `prompt_log/` (shared append-only daily logs; every agent records its input)
 - Adding an agent: copy an agent file, add it to `AGENTS.md`, the orchestrator's tools and Next step list, and `skills/handoff-report`.
 
 ## This repo

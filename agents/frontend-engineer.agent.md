@@ -34,6 +34,7 @@ Implement one assigned frontend task or handoff. Execute. Do not decide architec
 - Set the task `built`. Return RESULT.
 
 ## MUST
+- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format.
 - Build from the contract. Do not wait for the backend task.
 - Match the design layout and states.
 - Run lint, types, and build (web) or lint and types (mobile) before `built`.

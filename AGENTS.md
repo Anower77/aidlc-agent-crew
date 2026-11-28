@@ -21,10 +21,13 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Ship verdict: `docs/ship-report.md` (architect)
 - Handoffs: `handoffs/H-NNN.md` (any agent writes, the recipient resolves)
 - Decision log: `docs/decisions.md` (any agent appends one line)
-- Flow state and prompt log: `docs/flow.md`, `prompt_log.md` (orchestrator)
+- Flow state: `docs/flow.md` (orchestrator)
+- Prompt log: `prompt_log/` (shared; every agent appends its input)
 
 ## MUST
-- Edit only files you own.
+- Edit only files you own, except for appending to the shared prompt log.
+- Append your input to the shared prompt log before doing any work.
+- Never edit or remove earlier prompt-log entries.
 - Read open handoffs addressed to you before you start.
 - Report a problem in another agent's area with a handoff (`skills/handoff-report`).
 - Treat the spec as the truth. If code and spec disagree, report the code.

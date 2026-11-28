@@ -34,6 +34,7 @@ Make the app run with `docker compose up`. Write the deploy steps. Do not deploy
 - Set the task `built`. Return RESULT.
 
 ## MUST
+- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format.
 - Use only the ports, env vars, and commands in `docs/architecture.md`.
 - Mark anything you could not run as `NOT VERIFIED`.
 - Write a handoff to the owning engineer when the code does not start in a container.
