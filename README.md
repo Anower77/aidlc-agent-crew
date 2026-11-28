@@ -6,15 +6,16 @@ Seven working agents, an orchestrator, and thirteen skills take an MVP from a on
 
 ### Install
 
-Clone the repository and open it in VS Code:
+Clone the repository, then move its agent and skill definitions into your user-level `~/.agents/` directory:
 
 ```bash
-git clone https://github.com/sayeed1999/aidlc-agent-crew.git
-cd aidlc-agent-crew
-code .
+git clone https://github.com/sayeed1999/agent-army-framework.git aidlc-agent-crew
+mkdir -p ~/.agents
+mv aidlc-agent-crew/agents ~/.agents/
+mv aidlc-agent-crew/skills ~/.agents/
 ```
 
-The agents use the shared rules in `AGENTS.md`. Open Copilot Chat, select an agent by name, and provide the input format shown below.
+Then open the project you want to work on in VS Code. In Copilot Chat, select an installed agent by name and provide the input format shown below.
 
 ### Invoke the agents one by one
 
@@ -24,60 +25,51 @@ Start with the orchestrator to run the workflow:
 @orchestrator
 ```
 
-You can also run individual agents in this order:
+Stage defaults to `MVP`, so include a Stage only when you want to run a `PROD` workflow. You can also run individual agents in this order:
 
 ```text
 @product-owner
 Input: notes
-Stage: MVP
 ```
 
 ```text
 @product-owner
 Input: approve R-01, R-02
-Stage: MVP
 ```
 
 ```text
 @ui-ux-designer
 Input: screens
-Stage: MVP
 ```
 
 ```text
 @architect
 Input: design
-Stage: MVP
 ```
 
 ```text
 @backend-engineer
 Input: T-01
-Stage: MVP
 ```
 
 ```text
 @frontend-engineer
 Input: T-02
-Stage: MVP
 ```
 
 ```text
 @devops-engineer
 Input: T-03
-Stage: MVP
 ```
 
 ```text
 @qa-tester
 Input: run
-Stage: MVP
 ```
 
 ```text
 @architect
 Input: ship-check
-Stage: MVP
 ```
 
 You approve requirements and run the real deploy. The agents handle the work one step at a time. Shared rules: `AGENTS.md`.
