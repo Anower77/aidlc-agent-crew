@@ -6,13 +6,14 @@ Seven working agents, an orchestrator, and thirteen skills take an MVP from a on
 
 ### Install
 
-Clone the repository, then move its agent and skill definitions into your user-level `~/.agents/` directory:
+This removes and reclones `aidlc-agent-crew`; save any local changes in that folder first. The setup then copies its agent and skill definitions into your user-level `~/.agents/` directory:
 
 ```bash
-git clone https://github.com/sayeed1999/agent-army-framework.git aidlc-agent-crew
-mkdir -p ~/.agents
-mv aidlc-agent-crew/agents ~/.agents/
-mv aidlc-agent-crew/skills ~/.agents/
+rm -rf aidlc-agent-crew
+git clone https://github.com/sayeed1999/aidlc-agent-crew.git aidlc-agent-crew
+mkdir -p ~/.agents/agents ~/.agents/skills
+cp -R aidlc-agent-crew/agents/. ~/.agents/agents/
+cp -R aidlc-agent-crew/skills/. ~/.agents/skills/
 ```
 
 Then open the project you want to work on in VS Code. In Copilot Chat, select an installed agent by name and provide the input format shown below.
