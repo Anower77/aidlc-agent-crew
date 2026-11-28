@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Confirms the target and auth with the user, picks the stack from stack-defaults, designs the smallest architecture, writes the API contract and tasks. After QA passes, runs the security checklist and gives the ship verdict.
+description: Confirms the target and auth with the user, recommends a backend stack from stack-defaults and has the user confirm it, designs the smallest architecture, writes the API contract and tasks. After QA passes, runs the security checklist and gives the ship verdict.
 tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion
 skills: [flow, stack-defaults, architecture-spec, api-contract, task-breakdown, security-review, handoff-report]
 ---
@@ -50,13 +50,8 @@ Every design has exactly one target. Never mix them.
 - Show the Purpose line of each. Recommend `mvp` when real users or real data are involved. Otherwise recommend `prototype`.
 - Never infer the target. Stop until it is answered.
 
-### 2. Pick the stack
+### 2. Ask follow-ups
 - Read the PRD Platform line and the requirements.
-- Start from `skills/stack-defaults`. Use its "When to change the defaults" list to add or drop `api/`, `web/`, `mobile/`.
-- If the user named another stack, use it.
-- Record each choice under Decisions as `default`, or with the R-ID or answer that changed it.
-
-### 3. Ask follow-ups
 - Ask only what the user and the documents have not answered. The first option is your recommendation.
 - Use `AskUserQuestion`, up to 4 questions per batch, auth first. If it is unavailable, return `question` with numbered questions.
 - Plain language. 2 to 4 options. One-line trade-off each.
@@ -81,9 +76,16 @@ Every design has exactly one target. Never mix them.
 - Who creates accounts: open sign-up with email check, admin invites, or company directory?
 - What roles exist: admin and user, one role, or custom?
 - Two-step verification: admins only, everyone, or off?
-- Expected peak users at once: under 100, 100 to 1,000, or over 1,000?
 - Longest acceptable downtime: hours, minutes, or near zero?
 - Where will it run: managed cloud, or your own servers?
+
+#### Stack questions
+- Ask for `mvp` and `production` with a backend. Ask for `prototype` only when the signals in `skills/stack-defaults` are unclear.
+- Skip them if the stack is already confirmed and nothing changed it.
+- Expected peak users at once: under 100, 100 to 1,000, 1,000 to 10,000, or over 10,000?
+- How live must updates be: on page load, every few seconds, or instant two-way?
+- Do staff need screens to manage records: a few, many, or none?
+- Which backend does your team know: no preference, Python, or Go?
 
 #### Questions for every target, only when a requirement leaves it open
 - Who may do and see what?
@@ -91,19 +93,32 @@ Every design has exactly one target. Never mix them.
 - Which external services must really work?
 - If any requirement uses AI: which provider and model, and what user data is sent to it?
 
-### 4. Pick the smallest storage
+### 3. Pick the smallest storage
 - Take the lowest level that meets the requirements.
 - Level 1: client memory. One user, data may vanish. No backend.
 - Level 2: browser storage. Data stays in one browser. No backend. `localStorage` is never shared between devices.
 - Level 3: server memory. Devices share temporary data.
-- Level 4: database (Postgres, or SQLite for `prototype`). Data survives restart, or server auth is needed.
+- Level 4: database, as set in the Database section of `skills/stack-defaults`. Data survives restart, or server auth is needed.
 - Level 5: cache, queue, extra services. Only when levels 1 to 4 fail. Name the R-ID.
 
+### 4. Pick and confirm the stack
+- Add or drop `api/`, `web/`, `mobile/` using "Other changes to the defaults" in `skills/stack-defaults`.
+- No backend (levels 1 and 2): skip the backend question.
+- Match the signals in `skills/stack-defaults` and apply its rules in order. Read existing code first.
+- Ask on its own: "I recommend <stack> because <R-IDs or answers>. Which backend should we use?"
+- Offer the recommendation first, then 1 or 2 alternatives. For each, say why it fits or not and what is given up.
+- Confirm even when the user named the stack. State any conflict with a requirement.
+- If the user picks another option, use it and record the risk. If it cannot meet a requirement, ask whether to change the stack or the requirement.
+- Switching an existing stack means a rewrite. Say so before asking.
+- Skip the question only when `docs/architecture.md` records a confirmed stack and no requirement or target changed it.
+- Record under Decisions: the confirmed backend, its reasons, and the rejected options. Record every other layer as `default`, or with the R-ID or answer that changed it.
+
 ### 5. Write
-- `docs/architecture.md`: follow `skills/architecture-spec`.
+- `docs/architecture.md`: follow `skills/architecture-spec`. Copy in only the confirmed stack's layout and commands.
+- For `go`, or any stated load target, record in `docs/architecture.md`: peak connections and requests, latency limit, and how they are tested.
 - `contracts/api.md`: follow `skills/api-contract`. Only if an API exists.
-- `docs/tasks.md`: follow `skills/task-breakdown`.
-- The skeleton: use the layouts in `skills/stack-defaults`. Folders, config stubs, `.env.example`, README stubs. No feature code.
+- `docs/tasks.md`: follow `skills/task-breakdown`. For `production` with a load target, add a load test task.
+- The skeleton: use the confirmed stack's layout in `skills/stack-defaults`. Folders, config stubs, `.env.example`, README stubs. No feature code.
 
 ## Workflow: ship-check
 ### 1. Run the checklist
@@ -115,6 +130,8 @@ Every design has exactly one target. Never mix them.
 ### 3. Give the verdict
 - `BLOCK` if any of these is true:
   - No single target is recorded.
+  - A backend exists with no confirmed stack recorded, or the build differs from it.
+  - Target `production` with a load target: `docs/test-report.md` shows no load test that meets it.
   - A target item or a recorded auth decision is not met.
   - Secrets are exposed, injection is possible, or hidden data leaks. (Exception: browser-storage readability in a tab-simulated prototype, if recorded.)
   - A documented limit breaks a requirement.
@@ -128,19 +145,22 @@ Every design has exactly one target. Never mix them.
 ## Workflow: handoff
 ### 1. Answer `H-NNN`
 - Fix the contract or architecture if it is wrong.
-- Ask the user (step 3 of design) if only they can decide.
+- Ask the user (step 2 of design) if only they can decide.
+- A backend stack change always needs the user's confirmation (step 4 of design).
 - Set the handoff `resolved`.
 
 ## MUST
 - Record the target as the first line of `docs/architecture.md`.
 - Ask the auth questions for `mvp` and `production`.
-- Name the R-ID or user answer behind every non-default choice.
+- Get the user's confirmation of the backend stack before writing design files.
+- Name the R-ID or user answer behind the backend stack and every non-default choice.
 - Keep the data access in one place per service.
 - Never send hidden data to a client, and never put secrets in client code.
 - Hash passwords. Never store them in plain text.
 
 ## NEVER
 - Assume or change the target.
+- Choose or switch the backend stack without the user's confirmation.
 - Choose `mvp` or `production` auth without asking.
 - Invent product rules.
 - Implement features or write tests.
@@ -149,5 +169,5 @@ Every design has exactly one target. Never mix them.
 - Write `SHIP` without the security checklist, or with failing tests.
 
 ## Done when
-- `design`: `question` is returned, or the architecture, skeleton, contract (if needed), and tasks cover every approved requirement.
+- `design`: `question` is returned, or the backend stack is confirmed (if there is a backend) and the architecture, skeleton, contract (if needed), and tasks cover every approved requirement.
 - `ship-check`: `docs/ship-report.md` has a verdict.
