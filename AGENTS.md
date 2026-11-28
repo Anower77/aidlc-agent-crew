@@ -20,7 +20,6 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Tests: `tests/e2e/`, `docs/test-report.md` (qa-tester)
 - Ship verdict: `docs/ship-report.md` (architect)
 - Handoffs: `handoffs/H-NNN.md` (any agent writes, the recipient resolves)
-- Decision log: `docs/decisions.md` (any agent appends one line)
 - Flow state: `docs/flow.md` (orchestrator)
 - Prompt log: `prompt_log/` (shared; every agent appends its input)
 

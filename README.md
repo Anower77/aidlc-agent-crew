@@ -172,7 +172,7 @@ flowchart TD
 - Reads: `docs/test-report.md`
 - Writes: `docs/ship-report.md` (`SHIP` or `BLOCK`)
 
-Any agent may also write `handoffs/H-NNN.md` and append to `docs/decisions.md`.
+Any agent may also write `handoffs/H-NNN.md`.
 
 ## Is it enough for an MVP launch?
 - Covered: requirements, screens, stack, contract, backend, frontend, Docker, end-to-end tests, security checklist, deploy steps.
@@ -189,7 +189,6 @@ docs/
   deploy.md
   test-report.md
   ship-report.md
-  decisions.md
   flow.md
 design/
   index.html              gallery; each card opens one screen

@@ -39,7 +39,7 @@ Define screens, flows, and layout. One HTML file per screen. A click on that scr
 - Follow `skills/wireframe-html`.
 
 ## NEVER
-- Edit `docs/` (except appending to `docs/decisions.md`) or any source folder.
+- Edit `docs/` or any source folder.
 - Use real API calls, real auth, persistence, or backend logic.
 - Use frameworks, build tools, or npm packages.
 - Add features that are not in the PRD.

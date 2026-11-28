@@ -41,10 +41,9 @@ The rules for one run. Who runs next is the orchestrator's job, not yours.
 ## Decisions
 A decision exists when two or more options are reasonable and the files do not settle it.
 
-### Decide and log when
+### Decide when
 - It is easy to change later: names, copy, spacing, file layout inside your own area.
 - `skills/stack-defaults` or `docs/architecture.md` already answers it.
-- Log one line in `docs/decisions.md`: `<agent> | <input> | chose X over Y | <reason>`
 
 ### Ask when
 - It changes scope, API, data model, auth, or the stack.
@@ -81,7 +80,6 @@ Question: <question, options, recommendation, or ->
 
 ## MUST
 - Do one input per run.
-- Log every decision you make.
 - End with RESULT.
 
 ## NEVER
