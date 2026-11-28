@@ -23,16 +23,18 @@ design/
 ```
 
 ### 2. Write `design/styles.css`
-- Put the phone frame, type, colors, and any control used on more than one screen here.
+- Put the screen frame, type, colors, and any control used on more than one screen here.
 - Set product colors once, as `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--danger` on `:root`.
-- `.screen` is 390px wide and 844px tall. On a viewport at least 500px wide, center it on `#DDE1E8` with a 36px radius and shadow.
-- Below 900px tall, zoom `.screen` to 0.85. Below 760px tall, zoom it to 0.72.
+- For non-admin surfaces, `.screen` is 390px wide and 844px tall. On a viewport at least 500px wide, center it on `#DDE1E8` with a 36px radius and shadow.
+- For admin surfaces, use a desktop-first layout targeting 1440px by 900px. Do not use a phone frame or require mobile layouts unless the PRD asks for them.
+- Apply the short-viewport zoom rules only to phone surfaces: below 900px tall, zoom `.screen` to 0.85; below 760px tall, zoom it to 0.72.
 - Font: `system-ui, sans-serif`, or one Google Fonts family named in this file. No other external file.
 - Do not add `app.js`.
 
 ### 3. Write one HTML file per screen
 - Filename: `NN-<screen-name>.html`. `NN` is `01`, `02`, `03`, in the order the user moves through that surface.
 - Link the shared file: `<link rel="stylesheet" href="../styles.css">`.
+- Use `<meta name="viewport" content="width=device-width, initial-scale=1">`.
 - A rule used on only this screen goes in a `<style>` block in this file.
 - First line inside `<body>`: `<!-- R-IDs: R-02, R-03 -->`.
 - Sample text and numbers are fake and hardcoded.
@@ -54,7 +56,8 @@ design/
 - One `<h2>` per surface. Under it, one `.grid` of cards, in file order.
 - Each card is an `<a class="card" href="<surface>/NN-<screen-name>.html">`.
 - Inside the card: a `.thumb` with an `<iframe>` of that file, then `<b>N. Screen name</b>`.
-- The iframe is 390px by 844px, scaled to 0.6, with `pointer-events: none` and `tabindex="-1"`, so the card link receives the click.
+- For phone surfaces, the iframe is 390px by 844px, scaled to 0.6. For admin surfaces, use a `.thumb.desktop` and `iframe.desktop` preview at 1440px by 900px, scaled to 0.25.
+- Every preview iframe has `pointer-events: none` and `tabindex="-1"`, so the card link receives the click.
 - Use this style:
 
 ```html
@@ -64,6 +67,8 @@ body{margin:0;padding:32px 24px;background:#DDE1E8;color:#141821;font-family:sys
 .card{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
 .thumb{display:block;width:234px;height:506px;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(20,24,33,.18)}
 iframe{width:390px;height:844px;border:0;transform:scale(.6);transform-origin:0 0;pointer-events:none}
+.thumb.desktop{width:360px;height:225px}
+iframe.desktop{width:1440px;height:900px;transform:scale(.25)}
 </style>
 ```
 
@@ -79,7 +84,7 @@ iframe{width:390px;height:844px;border:0;transform:scale(.6);transform-origin:0 
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=390">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surface: Screen name</title>
 <link rel="stylesheet" href="../styles.css">
 </head>
