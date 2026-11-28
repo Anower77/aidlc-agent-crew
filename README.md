@@ -1,19 +1,86 @@
-# agent-army-framework
+# aidlc-agent-crew
 
 Seven working agents, an orchestrator, and thirteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
 
-## How to use it
-- Start the `orchestrator`. It reads `docs/flow.md`, finds the next step, asks you `Yes` or `Stop`, runs that agent, and repeats.
-- You can start any single agent. When it finishes, run the orchestrator to learn who is next.
-- You approve requirements. You run the real deploy. Everything else is done by agents, one step at a time, with your `Yes` before each.
-- Shared rules: `AGENTS.md`.
+## Quick Start Guide
 
-## Default stack
-- Backend: Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, managed with `uv`
-- Web: Next.js, React, TypeScript, Tailwind, managed with `pnpm`
-- Mobile: React Native with Expo, managed with `pnpm`
-- Containers: Docker and Docker Compose
-- The architect picks from `skills/stack-defaults` and records every deviation. To change the defaults, edit that one file.
+### Install
+
+Clone the repository and open it in VS Code:
+
+```bash
+git clone https://github.com/sayeed1999/aidlc-agent-crew.git
+cd aidlc-agent-crew
+code .
+```
+
+The agents use the shared rules in `AGENTS.md`. Open Copilot Chat, select an agent by name, and provide the input format shown below.
+
+### Invoke the agents one by one
+
+Start with the orchestrator to run the workflow:
+
+```text
+@orchestrator
+```
+
+You can also run individual agents in this order:
+
+```text
+@product-owner
+Input: notes
+Stage: MVP
+```
+
+```text
+@product-owner
+Input: approve R-01, R-02
+Stage: MVP
+```
+
+```text
+@ui-ux-designer
+Input: screens
+Stage: MVP
+```
+
+```text
+@architect
+Input: design
+Stage: MVP
+```
+
+```text
+@backend-engineer
+Input: T-01
+Stage: MVP
+```
+
+```text
+@frontend-engineer
+Input: T-02
+Stage: MVP
+```
+
+```text
+@devops-engineer
+Input: T-03
+Stage: MVP
+```
+
+```text
+@qa-tester
+Input: run
+Stage: MVP
+```
+
+```text
+@architect
+Input: ship-check
+Stage: MVP
+```
+
+You approve requirements and run the real deploy. The agents handle the work one step at a time. Shared rules: `AGENTS.md`.
 
 ## Run order
 ```mermaid
