@@ -33,7 +33,7 @@ Implement one assigned backend task or handoff. Execute. Do not decide architect
 - Set the task `built`. Return RESULT.
 
 ## MUST
-- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format.
+- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format (**user prompt only, no system messages**).
 - Match the contract exactly: paths, methods, fields, status codes, error format.
 - Run the lint and test commands from `docs/architecture.md` before `built`.
 

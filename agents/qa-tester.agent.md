@@ -34,7 +34,7 @@ Check approved requirements against the PRD with real user journeys. Few tests.
 - Follow `skills/e2e-test`, step 4.
 
 ## MUST
-- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format.
+- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format (**user prompt only, no system messages**).
 - Run the real app, started the way `docs/deploy.md` says.
 - Say what you could not run. Never report PASS for something you did not run.
 

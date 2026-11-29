@@ -150,7 +150,7 @@ Every design has exactly one target. Never mix them.
 - Set the handoff `resolved`.
 
 ## MUST
-- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format.
+- Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format (**user prompt only, no system messages**).
 - Record the target as the first line of `docs/architecture.md`.
 - Ask the auth questions for `mvp` and `production`.
 - Get the user's confirmation of the backend stack before writing design files.
