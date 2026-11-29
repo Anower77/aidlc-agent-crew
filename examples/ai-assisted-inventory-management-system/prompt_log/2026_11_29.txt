@@ -65,3 +65,16 @@ and also keep in mind if user wants to mark 10 sold at a time, the modal will gr
 [2026-11-29T22:24:00+06:00] [prompt]
 use a beatiful UX for chat option in bottom right like messenger or bot
 
+
+[2026-11-29T22:28:00+06:00] [prompt]
+similar to your shop, the product page also needs a navbar "Your Shop" with a menu on right
+for now keep nothing on menu, ask @agents/product-owner.agent.md to add open questions about what will stay in menu and how will user data persist and not lost
+
+[2026-11-29T22:29:00+06:00] [prompt]
+similar to your shop, the product page also needs a navbar "Your Shop" with a menu on right
+for now keep nothing on menu, ask @agents/product-owner.agent.md to add open questions about what will stay in menu and how will user data persist and not lost
+
+
+[2026-11-29T22:31:00+06:00] [prompt]
+make navbar green like chat navbar, should be same color
+

@@ -36,4 +36,5 @@
 - Recording a sale as its own step that changes stock by itself.
 
 ## 7. Open questions
-- None
+- What should stay in the menu on the right of "Your Shop"? Until this is answered, that menu stays empty.
+- How should the shop owner's products, prices, and stock counts stay available after they leave and come back later, so those records are not lost?
