@@ -78,3 +78,12 @@ for now keep nothing on menu, ask @agents/product-owner.agent.md to add open que
 [2026-11-29T22:31:00+06:00] [prompt]
 make navbar green like chat navbar, should be same color
 
+[2026-11-29T22:34:00+06:00] [prompt]
+@agents/architect.agent.md go ahead will all designs
+choose most recommended ones for confusions
+we can change database layer later if needed if codebase is decoupled
+resolve most questions yourself considering MVP for local shops in cities
+
+[2026-11-29T22:44:00+06:00] [prompt]
+plan change: we offer no android app, the web app becomes the progressive web app so lesser work, one less project
+
