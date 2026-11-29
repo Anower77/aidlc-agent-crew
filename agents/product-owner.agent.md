@@ -36,7 +36,9 @@ Define WHAT is built and WHY. Never HOW.
 - Vague or contradictory: Open Questions.
 
 ### 4. Report
-- List the new requirements in the RESULT summary.
+- In `Summary`, state what PRD files were created or updated and list the new requirement IDs and statuses.
+- In `Question`, list every item in `docs/prd.md` section 7 that the user still needs to answer. Use `-` only when the section says `None`.
+- Return only the RESULT block. Do not add transcript-verification caveats or other paragraphs.
 
 ## Workflow: notes, Stage PROD
 ### 1. Read
@@ -50,7 +52,9 @@ Define WHAT is built and WHY. Never HOW.
 - Mark the ones you proposed `Source: proposed`.
 
 ### 4. Report
-- List the new requirements. Mark which ones you proposed.
+- In `Summary`, state what PRD files were updated and list the new requirement IDs, marking which ones you proposed.
+- In `Question`, list every item in `docs/prd.md` section 7 that the user still needs to answer. Use `-` only when the section says `None`.
+- Return only the RESULT block. Do not add transcript-verification caveats or other paragraphs.
 
 ## Workflow: approve
 ### 1. Update status
