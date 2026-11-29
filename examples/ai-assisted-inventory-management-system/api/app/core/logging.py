@@ -10,13 +10,18 @@ _LEVELS = {
     "CRITICAL": "error",
 }
 
+_EXTRA = ("request_id", "method", "path", "status", "duration_ms", "code", "error")
+
 
 class JsonFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
-        payload = {
+        payload: dict[str, object] = {
             "level": _LEVELS.get(record.levelname, "info"),
             "message": record.getMessage(),
         }
+        for key in _EXTRA:
+            if hasattr(record, key):
+                payload[key] = getattr(record, key)
         return json.dumps(payload)
 
 

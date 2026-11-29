@@ -11,7 +11,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans',
 </script>
 </head>
 <body class="font-sans">
-<!-- R-IDs: R-01, R-02, R-03, R-04, R-05, R-06 -->
+<!-- R-IDs: R-01, R-02, R-03, R-04, R-05, R-06, R-11 -->
 <div class="screen bg-[#F6F1E7] font-sans text-[#1C1915]">
   <div class="flex shrink-0 items-center justify-between bg-[#0E6B45] px-4 py-3 text-white">
     <p class="text-[15px] font-extrabold tracking-tight">Your Shop</p>
@@ -26,7 +26,9 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans',
   </header>
   <div class="modal items-start justify-end bg-[#1C1915]/25 px-3 pt-16" id="menu">
     <a class="absolute inset-0" href="01-products.html" aria-label="Close menu"></a>
-    <div class="relative z-10 min-h-16 w-52 rounded-2xl bg-white shadow-[0_16px_40px_rgba(28,25,21,.18)]" aria-label="Menu"></div>
+    <div class="relative z-10 w-52 overflow-hidden rounded-2xl bg-white shadow-[0_16px_40px_rgba(28,25,21,.18)]" aria-label="Menu">
+      <a class="block px-4 py-3.5 text-[15px] font-extrabold text-[#1C1915]" href="06-sign-in.html">Sign out</a>
+    </div>
   </div>
   <main class="min-h-0 flex-1 overflow-y-auto px-4 pb-24 pt-4">
     <label for="q" class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#74685C]">Search</label>

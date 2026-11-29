@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop owner: Sign in</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="../styles.css">
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } }
+</script>
+</head>
+<body class="font-sans">
+<!-- R-IDs: R-14, R-11, R-16 -->
+<div class="screen bg-[#F6F1E7] font-sans text-[#1C1915]">
+  <div class="flex shrink-0 items-center bg-[#0E6B45] px-4 py-3 text-white">
+    <p class="text-[15px] font-extrabold tracking-tight">Your Shop</p>
+  </div>
+  <main class="min-h-0 flex-1 overflow-y-auto px-4 py-5">
+    <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#A6843D]">Account</p>
+    <h1 class="mt-1 text-[28px] font-extrabold tracking-tight">Sign in</h1>
+    <p class="mt-2 text-[14px] leading-snug text-[#74685C]">Sign in with the email and password for your account.</p>
+    <div class="mt-5 rounded-[28px] bg-white p-4 shadow-[0_16px_40px_rgba(28,25,21,.08)]">
+      <label for="email" class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#74685C]">Email</label>
+      <input id="email" type="email" value="shop@example.com" class="mt-1.5 w-full rounded-2xl border border-[#E7DDD0] bg-[#FBF8F3] px-3.5 py-3 text-[15px] font-semibold outline-none focus:border-[#0E6B45] focus:ring-2 focus:ring-[#0E6B45]/20">
+      <label for="password" class="mt-3 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#74685C]">Password</label>
+      <input id="password" type="password" value="shop-pass" class="mt-1.5 w-full rounded-2xl border border-[#E7DDD0] bg-[#FBF8F3] px-3.5 py-3 text-[15px] font-semibold outline-none focus:border-[#0E6B45] focus:ring-2 focus:ring-[#0E6B45]/20">
+      <a class="mt-4 block rounded-2xl bg-[#0E6B45] py-3.5 text-center text-[15px] font-extrabold text-white shadow-[0_10px_24px_rgba(14,107,69,.35)]" href="01-products.html">Sign in</a>
+    </div>
+    <div class="mt-4 flex flex-col items-center gap-3 text-[14px] font-bold">
+      <a class="text-[#0E6B45]" href="07-create-account.html">Create an account</a>
+      <a class="text-[#0E6B45]" href="08-forgot-password.html">Forgot password</a>
+      <a class="text-[13px] font-semibold text-[#74685C]" href="06-sign-in.html#not-signed-in">Wrong email or password</a>
+    </div>
+  </main>
+
+  <div class="modal items-end justify-center p-3" id="created">
+    <a class="absolute inset-0 bg-[#1C1915]/55 backdrop-blur-[2px]" href="06-sign-in.html" aria-label="Close"></a>
+    <div class="relative w-full rounded-[28px] bg-white p-5 shadow-[0_24px_60px_rgba(28,25,21,.35)]">
+      <h2 class="text-xl font-extrabold tracking-tight">Account created</h2>
+      <p class="mt-2 text-[14px] leading-snug text-[#74685C]">The account is created for shop@example.com. Sign in with that email and password.</p>
+      <a class="mt-4 block rounded-2xl bg-[#0E6B45] py-3.5 text-center text-[15px] font-extrabold text-white shadow-[0_10px_24px_rgba(14,107,69,.35)]" href="01-products.html">Sign in</a>
+    </div>
+  </div>
+
+  <div class="modal items-end justify-center p-3" id="not-signed-in">
+    <a class="absolute inset-0 bg-[#1C1915]/55 backdrop-blur-[2px]" href="06-sign-in.html" aria-label="Close"></a>
+    <div class="relative w-full rounded-[28px] bg-white p-5 shadow-[0_24px_60px_rgba(28,25,21,.35)]">
+      <h2 class="text-xl font-extrabold tracking-tight">Not signed in</h2>
+      <p class="mt-2 text-[14px] leading-snug text-[#74685C]">You are not signed in. The email or the password is wrong. The shop's products stay hidden.</p>
+      <a class="mt-4 block rounded-2xl bg-[#0E6B45] py-3.5 text-center text-[15px] font-extrabold text-white shadow-[0_10px_24px_rgba(14,107,69,.35)]" href="06-sign-in.html">Back to sign in</a>
+    </div>
+  </div>
+
+  <div class="modal items-end justify-center p-3" id="password-set">
+    <a class="absolute inset-0 bg-[#1C1915]/55 backdrop-blur-[2px]" href="06-sign-in.html" aria-label="Close"></a>
+    <div class="relative w-full rounded-[28px] bg-white p-5 shadow-[0_24px_60px_rgba(28,25,21,.35)]">
+      <h2 class="text-xl font-extrabold tracking-tight">New password set</h2>
+      <p class="mt-2 text-[14px] leading-snug text-[#74685C]">You can sign in with shop@example.com and the new password. The old password does not sign you in.</p>
+      <a class="mt-4 block rounded-2xl bg-[#0E6B45] py-3.5 text-center text-[15px] font-extrabold text-white shadow-[0_10px_24px_rgba(14,107,69,.35)]" href="01-products.html">Sign in</a>
+      <a class="mt-3 block text-center text-[14px] font-bold text-[#C4342A]" href="06-sign-in.html#not-signed-in">Sign in with the old password</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

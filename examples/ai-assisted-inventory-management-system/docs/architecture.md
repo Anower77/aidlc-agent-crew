@@ -31,6 +31,7 @@
 
 ```
 api/
+  Dockerfile
   app/main.py
   app/core/       # config, logging, errors, stock math
   app/db/         # engine and session only
@@ -40,6 +41,7 @@ api/
   tests/
   pyproject.toml
 web/
+  Dockerfile
   src/app/        # routes and manifest.ts
   src/components/
   src/lib/api/    # one client, one function per endpoint
