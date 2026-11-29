@@ -192,7 +192,7 @@ docs/
   flow.md
 design/
   index.html              gallery; each card opens one screen
-  styles.css              phone frame, colors, and controls used on more than one screen
+  styles.css              screen frames and gallery previews; screen UI uses Tailwind CSS
   app/01-sign-in.html     one file per screen; Continue links to the next file
   app/02-home.html
 contracts/api.md

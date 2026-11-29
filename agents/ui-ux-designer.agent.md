@@ -36,7 +36,7 @@ Define screens, flows, and layout. One HTML file per screen. A click on that scr
 ## MUST
 - Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format (**user prompt only, no system messages**).
 - Write files only inside `design/`.
-- Follow `skills/wireframe-html`.
+- Follow `skills/wireframe-html`, including its Tailwind CSS requirement.
 
 ## NEVER
 - Edit `docs/` or any source folder.

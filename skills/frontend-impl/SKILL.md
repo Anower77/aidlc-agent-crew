@@ -23,6 +23,7 @@ Examples use the default stack (Next.js for `web/`, Expo for `mobile/`). If `doc
 - `lib/api/types.ts` mirrors the contract request and response shapes exactly.
 - One client function per contract endpoint, named after it.
 - Match the design layout. Every screen with data handles loading, empty, and error states.
+- Style web screens with Tailwind CSS utility classes. Style Expo screens with NativeWind utility classes.
 - Store tokens where the architecture says. Mobile: `expo-secure-store`.
 - Keep components small.
 
@@ -49,6 +50,7 @@ Examples use the default stack (Next.js for `web/`, Expo for `mobile/`). If `doc
 ## MUST
 - Read env only in `lib/config.ts`.
 - Log only through `lib/logger.ts`.
+- Use Tailwind CSS for web styling and NativeWind for mobile styling; do not replace them with another UI styling system.
 - Web: `next.config.ts` has `output: "standalone"` (devops-engineer needs it).
 
 ## NEVER

@@ -23,19 +23,20 @@ design/
 ```
 
 ### 2. Write `design/styles.css`
-- Put the screen frame, type, colors, and any control used on more than one screen here.
-- Set product colors once, as `--ink`, `--bg`, `--muted`, `--line`, `--accent`, and `--danger` on `:root`.
+- Use this file only for screen frames and gallery preview layout.
 - For non-admin surfaces, `.screen` is 390px wide and 844px tall. On a viewport at least 500px wide, center it on `#DDE1E8` with a 36px radius and shadow.
 - For admin surfaces, use a desktop-first layout targeting 1440px by 900px. Do not use a phone frame or require mobile layouts unless the PRD asks for them.
 - Apply the short-viewport zoom rules only to phone surfaces: below 900px tall, zoom `.screen` to 0.85; below 760px tall, zoom it to 0.72.
-- Font: `system-ui, sans-serif`, or one Google Fonts family named in this file. No other external file.
-- Do not add `app.js`.
+- Font: `system-ui, sans-serif`, or one Google Fonts family. Tailwind's CDN script is the only required external dependency.
+- Do not style screen content or controls in this file.
 
 ### 3. Write one HTML file per screen
 - Filename: `NN-<screen-name>.html`. `NN` is `01`, `02`, `03`, in the order the user moves through that surface.
 - Link the shared file: `<link rel="stylesheet" href="../styles.css">`.
+- Load Tailwind CSS with `<script src="https://cdn.tailwindcss.com"></script>`.
 - Use `<meta name="viewport" content="width=device-width, initial-scale=1">`.
-- A rule used on only this screen goes in a `<style>` block in this file.
+- Style screen content and controls with Tailwind utility classes.
+- Use a `<style>` block only for a screen-specific effect Tailwind utilities cannot express.
 - First line inside `<body>`: `<!-- R-IDs: R-02, R-03 -->`.
 - Sample text and numbers are fake and hardcoded.
 - Every form field has a visible label.
@@ -86,12 +87,13 @@ iframe.desktop{width:1440px;height:900px;transform:scale(.25)}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surface: Screen name</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 <!-- R-IDs: R-01 -->
 <div class="screen">
-  <a href="02-home.html">Continue</a>
+  <a class="rounded bg-blue-600 px-4 py-2 text-white" href="02-home.html">Continue</a>
 </div>
 </body>
 </html>
@@ -99,11 +101,13 @@ iframe.desktop{width:1440px;height:900px;transform:scale(.25)}
 
 ## MUST
 - Keep one screen per file.
-- Put a repeated rule in `design/styles.css`. Put a one-screen rule in that screen file.
+- Use Tailwind utility classes for screen content and controls.
+- Keep `design/styles.css` limited to screen frames and gallery previews.
 - Make every control that changes screens a link to that screen's file.
 - Give every UI requirement a screen.
 
 ## NEVER
 - Add a feature that is not in the PRD.
 - Add persistence, real requests, or script that changes screens.
-- Use a framework, a build tool, or an npm package.
+- Use a UI framework other than Tailwind CSS.
+- Add a build tool or npm package.

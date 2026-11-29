@@ -187,6 +187,7 @@ web/
 
 ## Mobile (`mobile/`)
 - React Native with Expo (Expo Router), TypeScript, `pnpm`
+- Styling: NativeWind (Tailwind utility classes)
 - Only when the PRD platform lists `android` or `ios`.
 - Token stored in `expo-secure-store`.
 - Not part of `compose.yaml`. It calls the API URL from env.

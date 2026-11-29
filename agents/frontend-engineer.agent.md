@@ -37,6 +37,7 @@ Implement one assigned frontend task or handoff. Execute. Do not decide architec
 - Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format (**user prompt only, no system messages**).
 - Build from the contract. Do not wait for the backend task.
 - Match the design layout and states.
+- Follow the Tailwind styling rules in `skills/frontend-impl`.
 - Run lint, types, and build (web) or lint and types (mobile) before `built`.
 
 ## NEVER
