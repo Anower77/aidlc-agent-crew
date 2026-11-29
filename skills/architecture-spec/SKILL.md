@@ -12,7 +12,7 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 ### 1. Fill the template
 - Fill every section. Write `none` or `n/a` instead of leaving one empty.
 ### 2. Copy from stack-defaults
-- Section 3: the layout of each root you use.
+- Section 3: the layout of each root you use, including a `Dockerfile` in every backend and web app root.
 - Section 4: the commands of each root you use.
 ### 3. Check the list
 - One stack choice per layer.
@@ -47,6 +47,7 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Backend root: <folder, or none>
 - Web root: <folder, or none>
 - Mobile root: <folder, or none>
+- Dockerfiles: <one per backend and web app root, or none>
 <tree and layout rules>
 
 ## 4. Commands

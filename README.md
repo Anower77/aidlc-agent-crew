@@ -23,14 +23,13 @@ Then open the project you want to work on in VS Code. In Copilot Chat, select an
 Start with the orchestrator to run the workflow:
 
 ```text
-@orchestrator
+@orchestrator <requirements_here>
 ```
 
 Stage defaults to `MVP`, so include a Stage only when you want to run a `PROD` workflow. You can also run individual agents in this order:
 
 ```text
-@product-owner
-Input: notes
+@product-owner  <requirements_here>
 ```
 
 ```text
@@ -39,13 +38,11 @@ Input: approve R-01, R-02
 ```
 
 ```text
-@ui-ux-designer
-Input: screens
+@ui-ux-designer proceed
 ```
 
 ```text
-@architect
-Input: design
+@architect proceed
 ```
 
 ```text
