@@ -14,16 +14,16 @@
 - Shop owner: the person who runs the shop and keeps its stock.
 
 ## 4. Requirements
-- R-01 Add a product [MVP] [MUST] [DRAFT]
-- R-02 Update product details [MVP] [MUST] [DRAFT]
-- R-03 See quantities on hand [MVP] [MUST] [DRAFT]
-- R-04 Receive stock [MVP] [MUST] [DRAFT]
-- R-05 Record units sold [MVP] [MUST] [DRAFT]
-- R-06 Set a minimum quantity [MVP] [MUST] [DRAFT]
-- R-07 See out-of-stock products [MVP] [MUST] [DRAFT]
-- R-08 See low-stock products [MVP] [MUST] [DRAFT]
-- R-09 Ask about inventory [MVP] [MUST] [DRAFT]
-- R-10 Get a purchase suggestion [MVP] [MUST] [DRAFT]
+- R-01 Add a product [MVP] [MUST] [APPROVED]
+- R-02 Update product details [MVP] [MUST] [APPROVED]
+- R-03 See quantities on hand [MVP] [MUST] [APPROVED]
+- R-04 Receive stock [MVP] [MUST] [APPROVED]
+- R-05 Record units sold [MVP] [MUST] [APPROVED]
+- R-06 Set a minimum quantity [MVP] [MUST] [APPROVED]
+- R-07 See out-of-stock products [MVP] [MUST] [APPROVED]
+- R-08 See low-stock products [MVP] [MUST] [APPROVED]
+- R-09 Ask about inventory [MVP] [MUST] [APPROVED]
+- R-10 Get a purchase suggestion [MVP] [MUST] [APPROVED]
 
 ## 5. Key journeys
 - J-01 Keep stock current: R-01 -> R-02 -> R-04 -> R-05 -> R-03
