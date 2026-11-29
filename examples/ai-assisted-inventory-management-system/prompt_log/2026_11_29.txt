@@ -22,3 +22,46 @@ if a product was bought only 5, so 1 means low stock
 [2026-11-29T21:42:00+06:00] [prompt]
 @agents/product-owner.agent.md all approve, then invoke @agents/ui-ux-designer.agent.md to do its job
 
+[2026-11-29T21:55:00+06:00] [prompt]
+i dont like the UI they are very complicated
+
+goal should be simple
+one UI that lists all products showing product name, in stock count, buy price, sell price
+with a search bar
+
+record add to stock
+record sold to stock
+record modify stock
+
+all from a single screen
+and a separate chat UI
+
+dont it align it with the requirements?
+
+[2026-11-29T22:06:00+06:00] [prompt]
+i dont want modify stock below its messy
+all rows should have an edit icon that should open a popup or modal where user can update stock or details
+not below
+and for tracking sold and add stock
+it should be a button on top right which gets attention
+
+[2026-11-29T22:12:00+06:00] [prompt]
+give two buttons on top right side wise
+add stock, record sold, 
+they should be separate
+add stock should be red since it is a rare operation
+record sold should be seamlessly allow multiple sold operations fast
+will support searchable dropdown
+search one, pick it, add qty, add more
+this way as more needed
+
+[2026-11-29T22:17:00+06:00] [prompt]
+use tailwind for the whole UI 
+make it look fancy lucrative
+searchable dropdown with tailwind
+
+and also keep in mind if user wants to mark 10 sold at a time, the modal will grow longer, and should not break ux rather shuld have proper auto flow etc
+
+[2026-11-29T22:24:00+06:00] [prompt]
+use a beatiful UX for chat option in bottom right like messenger or bot
+
