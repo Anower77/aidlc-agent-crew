@@ -103,7 +103,7 @@ Every design has exactly one target. Never mix them.
 
 ### 4. Partition AI and deterministic work
 - Skip if no approved user story needs AI or LLM features.
-- Classify every AI-related R-ID using the modes in `skills/ai-contract` (`deterministic`, `tool-call`, `rag`, `select-generation`, or `text-only`).
+- Classify every AI-related R-ID using the modes in `skills/ai-contract` (`tool-call`, `rag`, `select-generation`, or `text-only`).
 - Apply this classification before picking the stack (Step 5) and writing `contracts/ai.md` (Step 6).
 
 ### 5. Pick and confirm the stack

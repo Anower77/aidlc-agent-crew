@@ -13,7 +13,6 @@ Output: `contracts/ai.md`. Used by the architect.
 
 ### 2. Map each requirement to an AI mode
 - Classify every AI-related R-ID into one mode and record it in the Capability map:
-  - `deterministic`: standard code, fixed formulas, or canned keyword match. No LLM call.
   - `tool-call`: predictable business lookups, filters, or actions. LLM picks the tool and extracts parameters; prewritten parameterized SQL or service functions execute it. Default for known intents.
   - `rag`: answering questions from documents, articles, manuals, or FAQs. Requires document chunking, embedding, database vector/FTS storage, and injecting `{context}` into the prompt template with grounding instructions.
   - `select-generation`: open-ended, ad-hoc analytical queries across tables that cannot be enumerated as tools. Requires schema introspection, SELECT-only validation, excluded tables, and row limits.
