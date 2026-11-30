@@ -11,13 +11,15 @@ Output: `contracts/ai.md`. Used by the architect.
 ### 1. Check AI is needed
 - If no approved requirement needs AI or LLM features, do not write the file.
 
-### 2. Map each requirement to an AI mode
-- Classify every AI-related R-ID into one mode and record it in the Capability map:
-  - `tool-call`: predictable business lookups, filters, or actions. LLM picks the tool and extracts parameters; prewritten parameterized SQL or service functions execute it. Default for known intents.
-  - `rag`: answering questions from documents, articles, manuals, or FAQs. Requires document chunking, embedding, database vector/FTS storage, and injecting `{context}` into the prompt template with grounding instructions.
-  - `select-generation`: open-ended, ad-hoc analytical queries across tables that cannot be enumerated as tools. Requires schema introspection, SELECT-only validation, excluded tables, and row limits.
-  - `text-only`: drafting, summarizing, or classifying provided text with no database query.
-- Hybrid apps list each R-ID with its own mode (for example: policies as `rag`, stock lookups as `tool-call`, unknown questions as `select-generation`).
+### 2. Map each requirement to one tool
+- Each AI task is one tool.
+- The LLM chooses which tool to call.
+- The backend runs that tool. The model does not receive database rows.
+- Record every AI-related R-ID in the Capability map.
+- `tool-call`: the LLM picks this tool and its parameters. The backend runs the prewritten query or service function.
+- `rag`: one tool that answers from documents, articles, manuals, or FAQs. The backend retrieves chunks and injects `{context}`.
+- `text-only`: one tool for drafting, summarizing, or classifying provided text. No database query.
+- Query generation is not the default.
 
 ### 3. Write the header, memory, and backend interface
 - Use the Header format below.
@@ -26,27 +28,32 @@ Output: `contracts/ai.md`. Used by the architect.
 
 ### 4. Write the tool definitions
 - One block per tool, in the Tool format below.
-- Every `tool-call` R-ID has at least one tool.
+- Each AI task is one tool.
 - Set `Execution` on every tool to state whether `ai-engineer` writes the prewritten parameterized query in `ai/` (via `db/session`) or calls a named `db/` query written by `backend-engineer`.
+- The backend runs that tool. The model does not receive database rows.
 
 ### 5. Write the retrieval rules (if applicable)
 - Only when at least one R-ID uses `rag`.
 - Use the Retrieval format below.
 
-### 6. Write the query generation rules (if applicable)
-- Only when at least one R-ID uses `select-generation`.
-- Use the Query generation format below.
+### 6. Query generation (optional later path)
+- Do not write this section unless the user explicitly asks for generated queries.
+- Query generation is not the default.
+- When the user asks, use the Query generation format below.
 
 ### 7. Check it
 - Every AI-related R-ID is listed in the Capability map.
+- Each AI task is one tool.
 - Backend integration interface defines the exact file, function name, and signature.
 - Memory mode and max turns are defined.
 - If RAG is used, document source, chunking, embedding, storage, and grounding are written.
 - Every tool lists its R-IDs and `Execution` location.
 - Every parameter has a type, required or optional, and rules.
 - Every tool return has the exact JSON shape.
-- The system prompt template is written with `{context}` for RAG and `{schema}` for dynamic queries.
+- The system prompt template is written. Use `{context}` for RAG.
+- Use `{schema}` only when the query generation section exists.
 - Error cases are listed.
+- No query generation section unless the user explicitly asked for generated queries.
 
 ## Format: header
 ```
@@ -60,7 +67,6 @@ Output: `contracts/ai.md`. Used by the architect.
 ## Capability map
 - R-02: tool-call (known stock lookups)
 - R-03: rag (answering FAQ and policies from documents)
-- R-04: select-generation (open-ended ad-hoc questions)
 
 ## Memory
 - Mode: <stateless | sliding_window | full_history>
@@ -72,7 +78,7 @@ Output: `contracts/ai.md`. Used by the architect.
 - Callable: <exact function name and signature, e.g. process_chat(message: str, history: list[dict]) -> dict>
 
 ## System prompt
-<The exact system prompt template. Use {context} for RAG and {schema} for dynamic queries.>
+<The exact system prompt template. Use {context} for RAG. Use {schema} only when the user asked for generated queries. The model chooses a tool. The backend runs it. The model does not receive database rows.>
 
 ## Error format (AI errors)
 - Provider timeout: return 503 AI_PROVIDER_TIMEOUT
@@ -108,6 +114,7 @@ Output: `contracts/ai.md`. Used by the architect.
 ```
 
 ## Format: query generation
+Optional later path. Do not write this section unless the user explicitly asks for generated queries.
 ```
 ## Query generation
 - Allowed verbs: SELECT only
@@ -125,17 +132,21 @@ Output: `contracts/ai.md`. Used by the architect.
 - If the tool is built or being built, write a handoff to ai-engineer.
 
 ## MUST
+- Each AI task is one tool.
+- The LLM chooses which tool to call.
+- The backend runs that tool. The model does not receive database rows.
 - Map every AI R-ID in the Capability map.
 - Specify Memory mode and max turns in the header.
 - List every tool the LLM can call and its `Execution` location.
 - Specify Document source, chunking, embedding, storage, and grounding when RAG is used.
 - Write the system prompt template.
 - Specify the Backend integration interface with file and callable signature.
-- Specify which tables are excluded from query generation.
+- When the query generation section exists, specify which tables are excluded.
 
 ## NEVER
 - Add a tool without an approved requirement.
+- Send database rows to the model.
+- Write the query generation section unless the user explicitly asks for generated queries.
 - Add an external vector database when PostgreSQL (pgvector) or SQLite already exists.
-- Use `select-generation` when finite `tool-call` definitions cover the requirement.
 - Allow write queries in the query generation section.
 - Expose sensitive tables (users, sessions, tokens) to query generation.

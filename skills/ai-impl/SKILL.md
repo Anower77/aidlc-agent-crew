@@ -1,6 +1,6 @@
 ---
 name: ai-impl
-description: Step-by-step rules for AI/LLM integration tasks, including tool definitions, schema introspection, prompt templates, and safe query generation. Used by ai-engineer only.
+description: Step-by-step rules for AI/LLM integration tasks. The LLM chooses a tool. The backend runs it. Query generation runs only when the AI contract has a query-generation section. Used by ai-engineer only.
 ---
 
 # ai-impl
@@ -15,22 +15,22 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Read `contracts/api.md` for endpoints that call your AI module.
 
 ### 2. Plan the files
-- Task title has `Foundation`: build the provider client, config, retriever/schema loader, and the tool registry.
+- Task title has `Foundation`: build the provider client, config, tool registry, and the retriever when RAG is used. Add a schema loader only when `contracts/ai.md` has a Query generation section.
 - Every task: one file per concern inside the `ai/` folder.
 
 ### 3. Build in this order
 - Provider client: one place for the API key, model name, embeddings client (if RAG), timeout, and retry logic.
 - Retriever (when RAG is used): document loader, chunking, embeddings generator, and vector search over the project database table.
-- Schema loader (when dynamic queries are used): reads the database schema at startup or on demand. Caches it.
-- Tool definitions (when tool calling is used): one function per tool listed in `contracts/ai.md`. Each returns structured data, not free text.
-- Prompt templates: system prompt and tool descriptions exactly as `contracts/ai.md` specifies. Injects `{context}` for RAG and `{schema}` for dynamic queries.
-- Query generator (when the AI contract requires it): takes the LLM output, validates it against the loaded schema, and returns a parameterized `SELECT` query.
-- Orchestrator function: export the exact callable specified under Backend integration interface in `contracts/ai.md`. Manages conversation memory, retrieves `{context}` (if RAG), calls LLM with tools (if tools), executes returned tool calls, and returns the final response.
+- Tool definitions: one function per tool listed in `contracts/ai.md`. The LLM chooses the tool. Each function returns structured data, not free text.
+- Prompt templates: system prompt and tool descriptions exactly as `contracts/ai.md` specifies. Inject `{context}` for RAG. Inject `{schema}` only when `contracts/ai.md` has a Query generation section.
+- Schema loader (only when `contracts/ai.md` has a Query generation section): reads the database schema at startup or on demand. Caches it.
+- Query generator (only when `contracts/ai.md` has a Query generation section): takes the LLM output, validates it against the loaded schema, and returns a parameterized `SELECT` query.
+- Orchestrator function: export the exact callable specified under Backend integration interface in `contracts/ai.md`. Manages conversation memory, retrieves `{context}` (if RAG), calls the LLM with tools, runs the chosen tool, and returns the final response. The model does not receive database rows.
 
 ### 4. Test
 - Per tool: one test with a mocked LLM response that returns a tool call, and one test that the tool executes correctly.
 - RAG retriever: one test that query returns relevant chunks, and one test that an empty or missing match returns empty context.
-- Query generator: one test with a valid query, one with a disallowed verb (`INSERT`, `DELETE`), and one with a table not in the schema.
+- Query generator, only when `contracts/ai.md` has a Query generation section: one test with a valid query, one with a disallowed verb (`INSERT`, `DELETE`), and one with a table not in the schema.
 - Provider errors: one test that a timeout or provider error returns the contract error format.
 
 ### 5. Check
@@ -39,10 +39,13 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Tick the Done checklist.
 
 ## Tool definition rules
+- Each AI task is one tool. The LLM chooses which tool to call.
+- The backend runs that tool. The model does not receive database rows.
 - Each tool has a name, description, and a JSON Schema for its parameters, matching `contracts/ai.md`.
 - Tool functions receive validated parameters and return structured data.
 - Tool functions do not call the LLM. They call the database or a service.
 - Tool functions use the ORM or parameterized queries. Never string-built SQL.
+- Generate a query only when `contracts/ai.md` has a Query generation section.
 
 ## RAG rules
 - Document chunk size and overlap match `contracts/ai.md`.
@@ -52,6 +55,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - When no chunks match or context is empty, pass empty `{context}` so system prompt grounding triggers refusal.
 
 ## Query generation rules
+- Apply these rules only when `contracts/ai.md` has a Query generation section.
 - Only `SELECT` statements. Reject anything else before execution.
 - Parse the LLM output and validate every table and column name against the loaded schema.
 - Parameterize all dynamic values. Never interpolate user input.
@@ -59,6 +63,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Log the validated query at `info` level (without parameter values that may contain PII).
 
 ## Schema introspection rules
+- Apply these rules only when `contracts/ai.md` has a Query generation section.
 - Load table names, column names, and column types from the database or from a checked-in schema file.
 - Never expose the schema to the frontend or to chat responses.
 - Cache the schema in memory. Reload on explicit request or on server restart.
@@ -71,8 +76,8 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 ## Done checklist
 - Tools match the AI contract.
 - RAG chunking, retriever, and context grounding match the contract.
-- Query generation is read-only and parameterized.
-- Schema validation rejects unknown tables and columns.
+- Query generation is read-only and parameterized when the contract has a Query generation section.
+- Schema validation rejects unknown tables and columns when the contract has a Query generation section.
 - Provider errors return the contract error format.
 - Config and logger are used through `core/`.
 - `.env.example` is updated with AI provider variables.
