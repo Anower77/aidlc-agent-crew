@@ -1,63 +1,65 @@
 ---
 name: write-prd
-description: PRD template and rules for numbered user stories (R-01, R-02...) with acceptance criteria. Used by product-owner only.
+description: Creates or updates the PRD (docs/prd.md) and user stories (docs/stories/R-NN.md) with acceptance criteria. Used by product-owner only.
 ---
 
 # write-prd
 
-Two outputs:
-- `docs/prd.md`: the product brief and the user story index.
-- `docs/stories/R-NN.md`: one file per user story. Create the folder if missing.
+## Files
+```
+docs/
+  prd.md        # brief + story index
+  stories/      # create if missing
+    R-01.md     # one story per file
+    R-02.md
+```
 
 ## Steps
-### 1. Write or update the brief
-- Use the Brief format below.
+1. Read `docs/prd.md` and `docs/stories/` if they exist. Continue from the highest ID.
+2. Write or update the brief. Put unknown or conflicting points under Open questions. Do not guess.
+3. Write one file per story.
+4. Sync the index and key journeys with the story files.
+5. Remove items now covered by a story from Out of scope and Open questions.
+6. Check every rule below.
 
-### 2. Write one file per user story
-- Use the User story format below.
-- One story is one testable behavior. If it joins two behaviors with "and", split it.
-- 1 to 3 acceptance criteria, each one observable by a user.
+## Brief: `docs/prd.md`
+Examples show shape only. Never copy their content.
 
-### 3. Update the index
-- Every user story has one line in section 4 of the brief.
-- Title, Stage, Priority, and Status match the user story file.
-
-### 4. Tidy the lists
-- When an item moves from Out of Scope or Open Questions into a user story, remove it from that list.
-
-## Format: brief
-```
-# PRD: <product name>
+```markdown
+# PRD: StockBook
 
 ## 1. Overview
-- Problem: <1-2 sentences>
-- Target user: <who>
-- Platform: <one or more of: android, ios, web, api-only>
-- Pitch: <one line>
+- Problem: Shop owners lose track of stock kept on paper.
+- Target user: Small shop owners
+- Platform: android, web
+- Pitch: Know what is on your shelves at any time.
 
 ## 2. Goals and non-goals
-- Goals (max 3): <list>
-- Non-goals: <list>
+- Goals (max 3): Keep stock counts correct; spot shortages early
+- Non-goals: Accounting; online selling
 
 ## 3. Roles
-- <role>: <who they are>
+- Owner: runs the shop and manages products
+- Staff: records stock coming in and going out
 
 ## 4. User stories
-- R-01 <title> [MVP] [MUST] [DRAFT]
+- R-01 Manage products [MVP] [MUST] [DRAFT]
+- R-02 Record stock changes [MVP] [MUST] [DRAFT]
+- R-03 Warn about low stock [PROD] [SHOULD] [DRAFT]
 
 ## 5. Key journeys
-- J-01 <name>: R-01 -> R-02
+- J-01 Set up and track stock: R-01 -> R-02
 
 ## 6. Out of scope
-- <items>
+- Barcode scanning
 
 ## 7. Open questions
-- <items, or "None">
+- Can staff correct a wrong stock entry?
 ```
 
-## Format: user story
-```
-# R-01 <title>
+## User story: `docs/stories/R-01.md`
+```markdown
+# R-01 Manage products
 
 - Status: DRAFT
 - Stage: MVP
@@ -65,27 +67,79 @@ Two outputs:
 - Source: notes
 - Extends: -
 
-As a <role>, I want <goal>, so that <benefit>.
+## Background (optional)
+Prices change often and the paper list goes out of date.
 
-Acceptance:
-- Given <state>, When <action>, Then <observable result>
+## Goal
+As an owner, I want to:
+- add a product
+- change its name or price
+- delete a product
+
+so that the product list matches what the shop sells.
+
+## Acceptance criteria
+- Given no product named "Rice 5kg", When the owner adds it with price 450, Then it appears in the product list
+- Given an empty name, When the owner saves, Then nothing is saved and the owner is asked for a name
+- Given a price below 0, When the owner saves, Then nothing is saved and the owner is asked for a valid price
+- Given "Rice 5kg" exists, When the owner adds the same name, Then it is rejected as a duplicate
+- Given a product priced 450, When the owner changes the price to 480, Then the list shows 480
+- Given a product, When the owner deletes it and confirms, Then it leaves the list
+- Given a staff member, When they try to add, change, or delete a product, Then nothing changes and they are told only the owner can
+- Given no products, When a user views the list, Then they are told there are none yet
 ```
 
-## Field values
-- Status: `DRAFT` (new), `APPROVED` (only after the user approves).
-- Stage: `MVP` or `PROD`.
-- Priority: `MUST` or `SHOULD`.
-- Source: `notes` (from the notes or the user), or `proposed` (from product-owner, `PROD` only).
-- Extends: `-`, or the R-ID this one adds to or replaces.
+## Fields
+| Field | Value | Meaning |
+|---|---|---|
+| Status | `DRAFT` | New or changed |
+| | `APPROVED` | The user approved it |
+| Stage | `MVP`, `PROD` | Release it belongs to |
+| Priority | `MUST`, `SHOULD` | Importance |
+| Source | `notes` | From the notes or the user |
+| | `proposed` | From product-owner, `PROD` only |
+| Extends | `-` or `R-NN` | Story this one adds to or replaces |
+| Platform | `android`, `ios`, `web`, `api-only` | One or more |
 
-## MUST
-- IDs are `R-` and two digits, sequential across both stages. Never renumber or reuse.
-- Stage `MVP`: at most 10 user stories. Extra ones go to Out of Scope.
-- Every `MUST` user story appears in at least one key journey.
-- Mark a deprecated user story by prefixing its title with `[DEPRECATED]`. Keep the file and the index line.
-- Stage `PROD`: add a new user story and set `Extends`.
+## Rules
 
-## NEVER
-- Use tech terms: endpoints, tables, frameworks, screen names.
-- Rewrite an MVP user story for `PROD`.
-- Set `APPROVED` without the user's approval.
+### Stories
+- One cohesive outcome per story.
+  - Group goals delivered together: add, edit, delete products.
+  - Split goals that have separate value, delivery, or outcome: record stock, warn about low stock.
+- Cover every goal and important edge case: success, invalid input, duplicates, empty state, who is not allowed.
+- For calculated results, state the formula, ties, missing input, and who sees them.
+- Use product language only. No endpoints, tables, frameworks, or screen names.
+
+| Wrong | Right |
+|---|---|
+| `POST /products` returns 201 | The product appears in the product list |
+| A row is saved in the products table | The product is still there after reopening the app |
+| The Dashboard screen shows a toast | The owner is told the product was saved |
+
+### IDs and limits
+- IDs are `R-NN`, sequential across both stages. Never renumber or reuse.
+- At most 10 active (not deprecated) `MVP` stories. List extras under Out of scope, without an ID.
+- Every active `MUST` story appears in at least one key journey.
+- Index title, Stage, Priority, and Status match the story file.
+
+### Changes
+- Set `APPROVED` only after the user approves.
+- Changing the goal or criteria of an `APPROVED` story resets it to `DRAFT`.
+- Never rewrite an `MVP` story for `PROD`. Add a new story:
+
+```markdown
+# R-03 Warn about low stock
+
+- Status: DRAFT
+- Stage: PROD
+- Priority: SHOULD
+- Source: proposed
+- Extends: R-02
+```
+
+- To deprecate, prefix the title in the file and the index. Keep both.
+
+```markdown
+- R-04 [DEPRECATED] Print stock list [MVP] [SHOULD] [APPROVED]
+```

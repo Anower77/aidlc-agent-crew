@@ -30,7 +30,7 @@ Define WHAT is built and WHY. Never HOW.
 - If they stay unanswered, record them as Open Questions.
 
 ### 3. Write
-- Follow `skills/write-prd`.
+- Follow `skills/write-prd` for story structure and grouping.
 - Decided and needed for the core problem: a user story.
 - Postponed or rejected: Out of Scope.
 - Vague or contradictory: Open Questions.
