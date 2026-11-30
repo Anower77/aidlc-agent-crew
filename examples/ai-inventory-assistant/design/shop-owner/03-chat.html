@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop owner: Chat</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<!-- R-IDs: R-01, R-02, R-03, R-04, R-05, R-06, R-07, R-08, R-09 -->
+<div class="screen bg-[#F4F7F2] text-[#142018]">
+  <header class="shrink-0 bg-[#146C43] px-4 py-4 text-white">
+    <p class="text-sm font-extrabold">Example shop</p>
+    <p class="text-[11px] text-white/80">Sunday 29 Nov 2026 · ask in your own words</p>
+  </header>
+  <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4 text-sm leading-snug">
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">How many units of those products are remaining?</p>
+    <p class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Which products do you mean?</p>
+
+    <p class="max-w-[92%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Here is the example shop. Questions are about this same shop.</p>
+    <div class="max-w-[92%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">
+      <p class="font-bold">On hand</p>
+      <ul class="mt-2 space-y-1.5">
+        <li class="flex justify-between gap-3"><span>Rice <span class="text-[#5E6B62]">min 10</span></span><b>40</b></li>
+        <li class="flex justify-between gap-3"><span>Cooking oil <span class="text-[#5E6B62]">min 6</span></span><b>4</b></li>
+        <li class="flex justify-between gap-3"><span>Sugar <span class="text-[#5E6B62]">min 12</span></span><b>6</b></li>
+        <li class="flex justify-between gap-3"><span>Biscuits <span class="text-[#5E6B62]">min 8</span></span><b>0</b></li>
+        <li class="flex justify-between gap-3"><span>Soap <span class="text-[#5E6B62]">min 4, no sales</span></span><b>12</b></li>
+        <li class="flex justify-between gap-3"><span>Lentils <span class="text-[#5E6B62]">min 6</span></span><b>18</b></li>
+        <li class="flex justify-between gap-3"><span>Salt <span class="text-[#5E6B62]">min 5</span></span><b>15</b></li>
+      </ul>
+    </div>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">What goods were received?</p>
+    <div class="max-w-[92%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">
+      <p class="font-bold">Goods received</p>
+      <ul class="mt-2 space-y-1">
+        <li class="flex justify-between gap-3"><span>Rice · 2 Nov</span><b>60</b></li>
+        <li class="flex justify-between gap-3"><span>Cooking oil · 3 Nov</span><b>15</b></li>
+        <li class="flex justify-between gap-3"><span>Sugar · 4 Nov</span><b>33</b></li>
+        <li class="flex justify-between gap-3"><span>Biscuits · 5 Nov</span><b>18</b></li>
+        <li class="flex justify-between gap-3"><span>Soap · 6 Nov</span><b>12</b></li>
+        <li class="flex justify-between gap-3"><span>Lentils · 8 Nov</span><b>28</b></li>
+        <li class="flex justify-between gap-3"><span>Salt · 9 Nov</span><b>23</b></li>
+      </ul>
+    </div>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">What goods were sold?</p>
+    <div class="max-w-[92%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">
+      <p class="font-bold">Goods sold</p>
+      <p class="mt-1 text-[#5E6B62]">This week is 23–29 Nov. Soap has no sales.</p>
+      <ul class="mt-2 space-y-1">
+        <li class="flex justify-between gap-3"><span>Biscuits · 10 Nov</span><b>8</b></li>
+        <li class="flex justify-between gap-3"><span>Rice · 16 Nov</span><b>6</b></li>
+        <li class="flex justify-between gap-3"><span>Cooking oil · 18 Nov</span><b>4</b></li>
+        <li class="flex justify-between gap-3"><span>Sugar · 20 Nov</span><b>6</b></li>
+        <li class="flex justify-between gap-3"><span>Biscuits · 20 Nov</span><b>6</b></li>
+        <li class="flex justify-between gap-3"><span>Rice · 23 Nov</span><b>2</b></li>
+        <li class="flex justify-between gap-3"><span>Sugar · 24 Nov</span><b>3</b></li>
+        <li class="flex justify-between gap-3"><span>Lentils · 25 Nov</span><b>2</b></li>
+        <li class="flex justify-between gap-3"><span>Cooking oil · 25 Nov</span><b>1</b></li>
+        <li class="flex justify-between gap-3"><span>Salt · 26 Nov</span><b>2</b></li>
+        <li class="flex justify-between gap-3"><span>Sugar · 26 Nov</span><b>3</b></li>
+        <li class="flex justify-between gap-3"><span>Rice · 27 Nov</span><b>4</b></li>
+        <li class="flex justify-between gap-3"><span>Biscuits · 27 Nov</span><b>1</b></li>
+        <li class="flex justify-between gap-3"><span>Lentils · 28 Nov</span><b>3</b></li>
+        <li class="flex justify-between gap-3"><span>Cooking oil · 28 Nov</span><b>2</b></li>
+        <li class="flex justify-between gap-3"><span>Sugar · 28 Nov</span><b>3</b></li>
+        <li class="flex justify-between gap-3"><span>Rice · 29 Nov</span><b>8</b></li>
+        <li class="flex justify-between gap-3"><span>Sugar · 29 Nov</span><b>12</b></li>
+        <li class="flex justify-between gap-3"><span>Lentils · 29 Nov</span><b>5</b></li>
+        <li class="flex justify-between gap-3"><span>Salt · 29 Nov</span><b>6</b></li>
+        <li class="flex justify-between gap-3"><span>Cooking oil · 29 Nov</span><b>4</b></li>
+        <li class="flex justify-between gap-3"><span>Biscuits · 29 Nov</span><b>3</b></li>
+      </ul>
+    </div>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">Which products are out of stock?</p>
+    <p class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Biscuits has none left. Rice, cooking oil, sugar, soap, lentils, and salt still have units, so they are not out of stock.</p>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">Which products are running low?</p>
+    <p class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Sugar has 6 left. Cooking oil has 4 left. Biscuits has none left, so it is not running low. Rice, soap, lentils, and salt are above their minimum, so they are not running low.</p>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">What is almost gone?</p>
+    <p class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Sugar has 6 left and cooking oil has 4 left. Those are the products running low.</p>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">Which products might run out within the next three days?</p>
+    <p class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Sugar might run out in about 2 days. It has 6 left and has sold about 3 a day. This is an estimate from past sales, not a promise. Soap has 12 left and no past sales, so it is not given a run-out estimate. Rice, cooking oil, lentils, and salt would still have units after three days, so they are not listed.</p>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">What were the top five selling products this week?</p>
+    <div class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">
+      <ol class="space-y-1">
+        <li class="flex justify-between gap-3"><span>1. Sugar</span><b>21 sold</b></li>
+        <li class="flex justify-between gap-3"><span>2. Rice</span><b>14 sold</b></li>
+        <li class="flex justify-between gap-3"><span>3. Lentils</span><b>10 sold</b></li>
+        <li class="flex justify-between gap-3"><span>4. Salt</span><b>8 sold</b></li>
+        <li class="flex justify-between gap-3"><span>5. Cooking oil</span><b>7 sold</b></li>
+      </ol>
+      <p class="mt-2 text-[#5E6B62]">Biscuits sold 4, less than each of these, so it is not in the list.</p>
+    </div>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">How many units of those products are remaining?</p>
+    <div class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">
+      <ul class="space-y-1">
+        <li class="flex justify-between gap-3"><span>Sugar</span><b>6 left</b></li>
+        <li class="flex justify-between gap-3"><span>Rice</span><b>40 left</b></li>
+        <li class="flex justify-between gap-3"><span>Lentils</span><b>18 left</b></li>
+        <li class="flex justify-between gap-3"><span>Salt</span><b>15 left</b></li>
+        <li class="flex justify-between gap-3"><span>Cooking oil</span><b>4 left</b></li>
+      </ul>
+    </div>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">How many units of cooking oil are remaining?</p>
+    <p class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Cooking oil has 4 units left.</p>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">How many units of milk powder are remaining?</p>
+    <p class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">Milk powder is not in the shop.</p>
+
+    <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">Which products should I reorder first?</p>
+    <div class="max-w-[88%] rounded-2xl rounded-bl-md bg-white px-3 py-2.5">
+      <ol class="space-y-1">
+        <li class="flex justify-between gap-3"><span>1. Biscuits</span><b>None left</b></li>
+        <li class="flex justify-between gap-3"><span>2. Sugar</span><b>About 2 days</b></li>
+        <li class="flex justify-between gap-3"><span>3. Cooking oil</span><b>4 left</b></li>
+      </ol>
+      <p class="mt-2 text-[#5E6B62]">Biscuits is listed once. Sugar is an estimate from past sales. Cooking oil is still in stock and at its minimum. Rice is above its minimum and is not estimated to run out within three days, so it is not on the list.</p>
+    </div>
+  </main>
+  <footer class="shrink-0 border-t border-[#E6EEE8] bg-white px-3 py-3">
+    <label for="question" class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[#5E6B62]">Question</label>
+    <div class="flex items-center gap-2">
+      <input id="question" placeholder="Ask in your own words" class="min-w-0 flex-1 rounded-full border border-[#D5E0D8] bg-[#F4F7F2] px-4 py-3 text-sm font-semibold">
+      <a class="shrink-0 rounded-full bg-[#146C43] px-4 py-3 text-sm font-bold text-white" href="02-thinking.html">Send</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

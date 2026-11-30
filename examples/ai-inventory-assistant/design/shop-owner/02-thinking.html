@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop owner: Thinking</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.sent { display: none; }
+#out:target, #low:target, #reorder:target { display: block; }
+</style>
+</head>
+<body>
+<!-- R-IDs: R-02 -->
+<div class="screen bg-[#F4F7F2] text-[#142018]">
+  <header class="shrink-0 bg-[#146C43] px-4 py-4 text-white">
+    <p class="text-sm font-extrabold">Example shop</p>
+    <p class="text-[11px] text-white/80">Sunday 29 Nov 2026 · ask in your own words</p>
+  </header>
+  <main class="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4 text-sm leading-snug">
+    <p id="out" class="sent ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">Which products are out of stock?</p>
+    <p id="low" class="sent ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">Which products are running low?</p>
+    <p id="reorder" class="sent ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#146C43] px-3 py-2.5 font-semibold text-white">Which products should I reorder first?</p>
+    <p class="inline-flex items-center gap-2 rounded-2xl rounded-bl-md bg-white px-3 py-2.5 font-semibold text-[#5E6B62]">
+      <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-[#146C43]"></span>
+      Thinking
+    </p>
+  </main>
+  <footer class="shrink-0 border-t border-[#E6EEE8] bg-white px-3 py-3">
+    <label for="question" class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[#5E6B62]">Question</label>
+    <div class="flex items-center gap-2">
+      <input id="question" placeholder="Ask in your own words" class="min-w-0 flex-1 rounded-full border border-[#D5E0D8] bg-[#F4F7F2] px-4 py-3 text-sm font-semibold">
+      <a class="shrink-0 rounded-full bg-[#146C43] px-4 py-3 text-sm font-bold text-white" href="02-thinking.html">Send</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

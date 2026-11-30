@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop owner: Empty chat</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<!-- R-IDs: R-02, R-03, R-04, R-08 -->
+<div class="screen bg-[#F4F7F2] text-[#142018]">
+  <header class="shrink-0 bg-[#146C43] px-4 py-4 text-white">
+    <p class="text-sm font-extrabold">Example shop</p>
+    <p class="text-[11px] text-white/80">Sunday 29 Nov 2026 · ask in your own words</p>
+  </header>
+  <main class="flex min-h-0 flex-1 flex-col justify-end gap-2 px-3 py-4">
+    <a class="rounded-2xl bg-white px-3 py-3 text-sm font-semibold" href="02-thinking.html#out">Which products are out of stock?</a>
+    <a class="rounded-2xl bg-white px-3 py-3 text-sm font-semibold" href="02-thinking.html#low">Which products are running low?</a>
+    <a class="rounded-2xl bg-white px-3 py-3 text-sm font-semibold" href="02-thinking.html#reorder">Which products should I reorder first?</a>
+  </main>
+  <footer class="shrink-0 border-t border-[#E6EEE8] bg-white px-3 py-3">
+    <label for="question" class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[#5E6B62]">Question</label>
+    <div class="flex items-center gap-2">
+      <input id="question" placeholder="Ask in your own words" class="min-w-0 flex-1 rounded-full border border-[#D5E0D8] bg-[#F4F7F2] px-4 py-3 text-sm font-semibold">
+      <a class="shrink-0 rounded-full bg-[#146C43] px-4 py-3 text-sm font-bold text-white" href="02-thinking.html">Send</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

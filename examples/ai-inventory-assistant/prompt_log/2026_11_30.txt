@@ -16,3 +16,21 @@ please fix if needed reorder all stories keeping this in R-01
 [2026-11-30T22:18:00+06:00] [prompt]
 @agents/product-owner.agent.md approve all
 
+[2026-11-30T22:25:00+06:00] [prompt]
+ui-ux-designer.agent.md proceed with all requirements for ai-inventory-assistant
+
+[2026-11-30T22:34:00+06:00] [prompt]
+completely wrong, why all these screens
+all user stories in requirements/ only pointed to one chat interface, isnt it?
+
+[2026-11-30T22:36:00+06:00] [prompt]
+add another UI when AI is thinking
+
+[2026-11-30T22:39:00+06:00] [prompt]
+again wrong, thre sould not be any see the answer, i always need to see send message option
+just the thinking will be there
+secondly
+add another chat UI showing complete empty chat with suggested 3 messages
+clicking on one sends that message
+it is only when a chat is empty
+
