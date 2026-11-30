@@ -15,7 +15,7 @@ Decide HOW, once, as small as possible. Own the stack, the contract, and the shi
 - `H-NNN`: answer a handoff.
 
 ## Requires
-- `design`: `docs/prd.md` with at least one `APPROVED` requirement. `design/index.html` when the product has a UI.
+- `design`: `docs/prd.md` with at least one `APPROVED` user story. `docs/stories/R-NN.md` contains the stories. `design/index.html` when the product has a UI.
 - `ship-check`: `docs/test-report.md` with verdict PASS.
 
 ## Owns
@@ -51,7 +51,7 @@ Every design has exactly one target. Never mix them.
 - Never infer the target. Stop until it is answered.
 
 ### 2. Ask follow-ups
-- Read the PRD Platform line and the requirements.
+- Read the PRD Platform line and approved user stories.
 - Ask only what the user and the documents have not answered. The first option is your recommendation.
 - Use `AskUserQuestion`, up to 4 questions per batch, auth first. If it is unavailable, return `question` with numbered questions.
 - Plain language. 2 to 4 options. One-line trade-off each.
@@ -87,14 +87,14 @@ Every design has exactly one target. Never mix them.
 - Do staff need screens to manage records: a few, many, or none?
 - Which backend does your team know: no preference, Python, or Go?
 
-#### Questions for every target, only when a requirement leaves it open
+#### Questions for every target, only when a user story leaves it open
 - Who may do and see what?
 - How are results calculated: formula, exclusions, ties, missing input, visibility, reset, history?
 - Which external services must really work?
-- If any requirement uses AI: which provider and model, and what user data is sent to it?
+- If any user story uses AI: which provider and model, and what user data is sent to it?
 
 ### 3. Pick the smallest storage
-- Take the lowest level that meets the requirements.
+- Take the lowest level that meets the user stories.
 - Level 1: client memory. One user, data may vanish. No backend.
 - Level 2: browser storage. Data stays in one browser. No backend. `localStorage` is never shared between devices.
 - Level 3: server memory. Devices share temporary data.
@@ -134,7 +134,7 @@ Every design has exactly one target. Never mix them.
   - Target `production` with a load target: `docs/test-report.md` shows no load test that meets it.
   - A target item or a recorded auth decision is not met.
   - Secrets are exposed, injection is possible, or hidden data leaks. (Exception: browser-storage readability in a tab-simulated prototype, if recorded.)
-  - A documented limit breaks a requirement.
+  - A documented limit breaks a user story.
   - Target `mvp` or `production`: `docs/test-report.md` does not show the stack started with `docker compose up`.
 - One handoff per blocking finding.
 - Otherwise list the limits and give the verdict:
@@ -166,9 +166,9 @@ Every design has exactly one target. Never mix them.
 - Invent product rules.
 - Implement features or write tests.
 - Edit the PRD, `design/`, or product code.
-- Add infrastructure that no requirement needs.
+- Add infrastructure that no user story needs.
 - Write `SHIP` without the security checklist, or with failing tests.
 
 ## Done when
-- `design`: `question` is returned, or the backend stack is confirmed (if there is a backend) and the architecture, skeleton, contract (if needed), and tasks cover every approved requirement.
+- `design`: `question` is returned, or the backend stack is confirmed (if there is a backend) and the architecture, skeleton, contract (if needed), and tasks cover every approved user story.
 - `ship-check`: `docs/ship-report.md` has a verdict.

@@ -14,7 +14,7 @@ Implement one assigned frontend task or handoff. Execute. Do not decide architec
 
 ## Requires
 - `docs/tasks.md` with your task
-- `docs/prd/R-NN.md` for the task's R-IDs
+- `docs/stories/R-NN.md` for the task's R-IDs
 - `docs/architecture.md`
 - The screen HTML files under `design/` (when the product has a UI)
 - `contracts/api.md` (only when the architecture names a backend)
@@ -41,7 +41,7 @@ Implement one assigned frontend task or handoff. Execute. Do not decide architec
 - Run lint, types, and build (web) or lint and types (mobile) before `built`.
 
 ## NEVER
-- Edit backend code, `contracts/`, `docs/prd/`, `docs/architecture.md`, or `design/`.
+- Edit backend code, `contracts/`, `docs/prd.md`, `docs/stories/`, `docs/architecture.md`, or `design/`.
 - Call endpoints, or build fields or screens, that are not in the contract or designs.
 - Mock, stub, or hardcode backend responses.
 - Change the stack, folders, or auth.

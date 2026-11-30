@@ -13,7 +13,7 @@ Define screens, flows, and layout. One HTML file per screen. A click on that scr
 - `screens` (design the approved UI requirements), or `H-NNN`.
 
 ## Requires
-- `docs/prd.md` and the `APPROVED` requirements in `docs/prd/`
+- `docs/prd.md` and the `APPROVED` requirements in `docs/stories/`
 
 ## Owns
 - Everything inside `design/`

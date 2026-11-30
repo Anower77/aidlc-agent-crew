@@ -9,7 +9,7 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - End with the RESULT block from `skills/flow`.
 
 ## Files and owners
-- Requirements: `docs/prd.md`, `docs/prd/R-NN.md` (product-owner)
+- Requirements: `docs/prd.md`, `docs/stories/R-NN.md` (product-owner)
 - Screens: `design/` (ui-ux-designer)
 - Stack and architecture: `docs/architecture.md` (architect)
 - API contract: `contracts/api.md` (architect)

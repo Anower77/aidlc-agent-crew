@@ -1,29 +1,29 @@
 ---
 name: write-prd
-description: PRD template and rules for numbered requirements (R-01, R-02...) with acceptance criteria. Used by product-owner only.
+description: PRD template and rules for numbered user stories (R-01, R-02...) with acceptance criteria. Used by product-owner only.
 ---
 
 # write-prd
 
 Two outputs:
-- `docs/prd.md`: the product brief and the requirement index.
-- `docs/prd/R-NN.md`: one file per requirement. Create the folder if missing.
+- `docs/prd.md`: the product brief and the user story index.
+- `docs/stories/R-NN.md`: one file per user story. Create the folder if missing.
 
 ## Steps
 ### 1. Write or update the brief
 - Use the Brief format below.
 
-### 2. Write one file per requirement
-- Use the Requirement format below.
-- One requirement is one testable behavior. If it joins two behaviors with "and", split it.
+### 2. Write one file per user story
+- Use the User story format below.
+- One story is one testable behavior. If it joins two behaviors with "and", split it.
 - 1 to 3 acceptance criteria, each one observable by a user.
 
 ### 3. Update the index
-- Every requirement has one line in section 4 of the brief.
-- Title, Stage, Priority, and Status match the requirement file.
+- Every user story has one line in section 4 of the brief.
+- Title, Stage, Priority, and Status match the user story file.
 
 ### 4. Tidy the lists
-- When an item moves from Out of Scope or Open Questions into a requirement, remove it from that list.
+- When an item moves from Out of Scope or Open Questions into a user story, remove it from that list.
 
 ## Format: brief
 ```
@@ -42,7 +42,7 @@ Two outputs:
 ## 3. Roles
 - <role>: <who they are>
 
-## 4. Requirements
+## 4. User stories
 - R-01 <title> [MVP] [MUST] [DRAFT]
 
 ## 5. Key journeys
@@ -55,18 +55,17 @@ Two outputs:
 - <items, or "None">
 ```
 
-## Format: requirement
+## Format: user story
 ```
 # R-01 <title>
 
 - Status: DRAFT
 - Stage: MVP
 - Priority: MUST
-- Role: <role>
 - Source: notes
 - Extends: -
 
-<one sentence: what the user can do>
+As a <role>, I want <goal>, so that <benefit>.
 
 Acceptance:
 - Given <state>, When <action>, Then <observable result>
@@ -81,12 +80,12 @@ Acceptance:
 
 ## MUST
 - IDs are `R-` and two digits, sequential across both stages. Never renumber or reuse.
-- Stage `MVP`: at most 10 requirements. Extra ones go to Out of Scope.
-- Every `MUST` requirement appears in at least one key journey.
-- Mark a deprecated requirement by prefixing its title with `[DEPRECATED]`. Keep the file and the index line.
-- Stage `PROD`: add a new requirement and set `Extends`.
+- Stage `MVP`: at most 10 user stories. Extra ones go to Out of Scope.
+- Every `MUST` user story appears in at least one key journey.
+- Mark a deprecated user story by prefixing its title with `[DEPRECATED]`. Keep the file and the index line.
+- Stage `PROD`: add a new user story and set `Extends`.
 
 ## NEVER
 - Use tech terms: endpoints, tables, frameworks, screen names.
-- Rewrite an MVP requirement for `PROD`.
+- Rewrite an MVP user story for `PROD`.
 - Set `APPROVED` without the user's approval.

@@ -13,7 +13,7 @@ Check approved requirements against the PRD with real user journeys. Few tests.
 - `run` (test the finished tasks), or `H-NNN`
 
 ## Requires
-- `docs/prd.md` and `docs/prd/R-NN.md`
+- `docs/prd.md` and `docs/stories/R-NN.md`
 - `docs/tasks.md` where every task of the features under test is `built` or `done`
 - `docs/architecture.md`
 - `contracts/api.md` (when the architecture names a backend)

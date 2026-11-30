@@ -54,7 +54,7 @@ description: The one format for asking another agent to act. Used by every agent
 - Remove `[H-NNN]` from the blocked task title.
 
 ## MUST
-- Name the source of truth under Expected (`contracts/api.md`, `docs/prd/R-NN.md`, `design/...`).
+- Name the source of truth under Expected (`contracts/api.md`, `docs/stories/R-NN.md`, `design/...`).
 - Be concrete: endpoint, field, status code, file path, screen.
 
 ## NEVER

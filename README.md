@@ -146,9 +146,9 @@ flowchart TD
 ## What each agent reads and writes
 ### product-owner
 - Reads: your idea, or `approve R-NN, ...`
-- Writes: `docs/prd.md`, `docs/prd/R-NN.md` (`DRAFT` until you approve)
+- Writes: `docs/prd.md`, `docs/stories/R-NN.md` (`DRAFT` until you approve)
 ### ui-ux-designer
-- Reads: approved requirements
+- Reads: approved user stories
 - Writes: `design/`
 ### architect (design)
 - Reads: approved PRD, `design/index.html`

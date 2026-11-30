@@ -14,7 +14,7 @@ Implement one assigned backend task or handoff. Execute. Do not decide architect
 
 ## Requires
 - `docs/tasks.md` with your task
-- `docs/prd/R-NN.md` for the task's R-IDs
+- `docs/stories/R-NN.md` for the task's R-IDs
 - `docs/architecture.md`
 - `contracts/api.md`
 
@@ -38,7 +38,7 @@ Implement one assigned backend task or handoff. Execute. Do not decide architect
 - Run the lint and test commands from `docs/architecture.md` before `built`.
 
 ## NEVER
-- Edit frontend code, `contracts/`, `docs/prd/`, `docs/architecture.md`, or `design/`.
+- Edit frontend code, `contracts/`, `docs/prd.md`, `docs/stories/`, `docs/architecture.md`, or `design/`.
 - Add endpoints or fields that are not in the contract.
 - Change the database or the stack.
 - Loosen validation so the frontend works.
