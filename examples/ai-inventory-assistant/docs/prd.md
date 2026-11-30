@@ -14,15 +14,15 @@
 - Shop owner: The person who looks at the example shop and asks questions about its stock.
 
 ## 4. Requirements
-- R-01 See the example shop's goods in and out [MVP] [MUST] [DRAFT]
-- R-02 Ask in everyday language [MVP] [MUST] [DRAFT]
-- R-03 See out-of-stock products [MVP] [MUST] [DRAFT]
-- R-04 See products running low [MVP] [MUST] [DRAFT]
-- R-05 See products that may run out in three days [MVP] [MUST] [DRAFT]
-- R-06 See this week's top sellers [MVP] [MUST] [DRAFT]
-- R-07 See how much of a product is left [MVP] [MUST] [DRAFT]
-- R-08 See what to reorder first [MVP] [MUST] [DRAFT]
-- R-09 Ask a follow-up question [MVP] [MUST] [DRAFT]
+- R-01 See the example shop's goods in and out [MVP] [MUST] [APPROVED]
+- R-02 Ask in everyday language [MVP] [MUST] [APPROVED]
+- R-03 See out-of-stock products [MVP] [MUST] [APPROVED]
+- R-04 See products running low [MVP] [MUST] [APPROVED]
+- R-05 See products that may run out in three days [MVP] [MUST] [APPROVED]
+- R-06 See this week's top sellers [MVP] [MUST] [APPROVED]
+- R-07 See how much of a product is left [MVP] [MUST] [APPROVED]
+- R-08 See what to reorder first [MVP] [MUST] [APPROVED]
+- R-09 Ask a follow-up question [MVP] [MUST] [APPROVED]
 
 ## 5. Key journeys
 - J-01 Check what needs attention: R-01 -> R-02 -> R-03 -> R-04 -> R-05
