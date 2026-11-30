@@ -209,6 +209,7 @@ mobile/
 - `prototype`: `django` and `fastapi` use SQLite; `go` uses PostgreSQL (`sqlc` queries are written for one engine). Browser storage when there is no backend.
 - `django` and `fastapi` models use portable column types, so API tests can run on SQLite. If a requirement needs a PostgreSQL feature, test on PostgreSQL.
 - PostGIS only when an R-ID needs location queries.
+- `pgvector` only when an R-ID needs vector embeddings or RAG retrieval. In SQLite (`prototype`), use `sqlite-vec` or in-memory cosine similarity.
 
 ## Containers
 - Docker and Docker Compose. `compose.yaml` at the repo root. Details: `skills/docker-deploy`.
@@ -220,6 +221,7 @@ mobile/
 - Call the AI provider from the backend only. Never from web or mobile.
 - All AI code lives in the stack's `ai` folder. Nothing else imports the provider SDK.
 - The key comes from env. Set a timeout and a retry limit.
+- Document ingestion and vector indexing: run via a CLI script or on startup. Never ingest bulk documents inside a live chat request handler.
 - Provider errors use the contract error format.
 - Never log prompts or responses that can hold PII.
 - The architect asks the user which provider and model (`skills/architecture-spec`).

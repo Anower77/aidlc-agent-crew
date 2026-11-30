@@ -15,19 +15,21 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Read `contracts/api.md` for endpoints that call your AI module.
 
 ### 2. Plan the files
-- Task title has `Foundation`: build the provider client, config, schema loader, and the tool registry.
+- Task title has `Foundation`: build the provider client, config, retriever/schema loader, and the tool registry.
 - Every task: one file per concern inside the `ai/` folder.
 
 ### 3. Build in this order
-- Provider client: one place for the API key, model name, timeout, and retry logic.
-- Schema loader: reads the database schema at startup or on demand. Caches it.
-- Tool definitions: one function per tool listed in `contracts/ai.md`. Each returns structured data, not free text.
-- Prompt templates: system prompt and tool descriptions exactly as `contracts/ai.md` specifies.
+- Provider client: one place for the API key, model name, embeddings client (if RAG), timeout, and retry logic.
+- Retriever (when RAG is used): document loader, chunking, embeddings generator, and vector search over the project database table.
+- Schema loader (when dynamic queries are used): reads the database schema at startup or on demand. Caches it.
+- Tool definitions (when tool calling is used): one function per tool listed in `contracts/ai.md`. Each returns structured data, not free text.
+- Prompt templates: system prompt and tool descriptions exactly as `contracts/ai.md` specifies. Injects `{context}` for RAG and `{schema}` for dynamic queries.
 - Query generator (when the AI contract requires it): takes the LLM output, validates it against the loaded schema, and returns a parameterized `SELECT` query.
-- Orchestrator function: receives a user message, calls the LLM with tools, executes returned tool calls, and returns the final response.
+- Orchestrator function: export the exact callable specified under Backend integration interface in `contracts/ai.md`. Manages conversation memory, retrieves `{context}` (if RAG), calls LLM with tools (if tools), executes returned tool calls, and returns the final response.
 
 ### 4. Test
 - Per tool: one test with a mocked LLM response that returns a tool call, and one test that the tool executes correctly.
+- RAG retriever: one test that query returns relevant chunks, and one test that an empty or missing match returns empty context.
 - Query generator: one test with a valid query, one with a disallowed verb (`INSERT`, `DELETE`), and one with a table not in the schema.
 - Provider errors: one test that a timeout or provider error returns the contract error format.
 
@@ -41,6 +43,13 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Tool functions receive validated parameters and return structured data.
 - Tool functions do not call the LLM. They call the database or a service.
 - Tool functions use the ORM or parameterized queries. Never string-built SQL.
+
+## RAG rules
+- Document chunk size and overlap match `contracts/ai.md`.
+- Embeddings are generated with the model and provider named in `contracts/ai.md`.
+- Store vector embeddings in the configured database (e.g. pgvector column or sqlite-vec table).
+- Pass user query to retriever, fetch top_k chunks, and inject into `{context}` in the prompt.
+- When no chunks match or context is empty, pass empty `{context}` so system prompt grounding triggers refusal.
 
 ## Query generation rules
 - Only `SELECT` statements. Reject anything else before execution.
@@ -61,6 +70,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 
 ## Done checklist
 - Tools match the AI contract.
+- RAG chunking, retriever, and context grounding match the contract.
 - Query generation is read-only and parameterized.
 - Schema validation rejects unknown tables and columns.
 - Provider errors return the contract error format.
@@ -70,12 +80,15 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Task is `built`.
 
 ## MUST
+- Export the exact entrypoint callable specified under Backend integration interface in `contracts/ai.md`.
+- Ground RAG answers strictly in retrieved context.
 - Keep the orchestrator function thin: parse, call LLM, dispatch tool calls, format response.
 - All provider config comes from env through `core/config.py` (or the stack equivalent).
-- Mock the LLM in tests. Never call the real provider in automated tests.
+- Mock embeddings and the LLM in automated tests. Never call the real provider in automated tests.
 
 ## NEVER
 - Change the contract or invent tools.
+- Call external vector SaaS services outside the project database.
 - Execute write queries from LLM output.
 - Return raw LLM output without validation.
 - Log prompts, completions, or user messages that may contain PII.

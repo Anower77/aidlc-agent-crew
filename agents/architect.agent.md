@@ -91,7 +91,7 @@ Every design has exactly one target. Never mix them.
 - Who may do and see what?
 - How are results calculated: formula, exclusions, ties, missing input, visibility, reset, history?
 - Which external services must really work?
-- If any user story uses AI: which provider and model, and what user data is sent to it?
+- If any user story uses AI: provider and model, what user data is sent, and whether questions answer from structured database data (Tool Calling with prewritten queries vs dynamic SELECT generation), unstructured documents (RAG with embeddings or full-text search), or text only?
 
 ### 3. Pick the smallest storage
 - Take the lowest level that meets the user stories.
@@ -101,7 +101,12 @@ Every design has exactly one target. Never mix them.
 - Level 4: database, as set in the Database section of `skills/stack-defaults`. Data survives restart, or server auth is needed.
 - Level 5: cache, queue, extra services. Only when levels 1 to 4 fail. Name the R-ID.
 
-### 4. Pick and confirm the stack
+### 4. Partition AI and deterministic work
+- Skip if no approved user story needs AI or LLM features.
+- Classify every AI-related R-ID using the modes in `skills/ai-contract` (`deterministic`, `tool-call`, `rag`, `select-generation`, or `text-only`).
+- Apply this classification before picking the stack (Step 5) and writing `contracts/ai.md` (Step 6).
+
+### 5. Pick and confirm the stack
 - Add or drop `api/`, `web/`, `mobile/` using "Other changes to the defaults" in `skills/stack-defaults`.
 - No backend (levels 1 and 2): skip the backend question.
 - Match the signals in `skills/stack-defaults` and apply its rules in order. Read existing code first.
@@ -113,7 +118,7 @@ Every design has exactly one target. Never mix them.
 - Skip the question only when `docs/architecture.md` records a confirmed stack and no requirement or target changed it.
 - Record under Decisions: the confirmed backend, its reasons, and the rejected options. Record every other layer as `default`, or with the R-ID or answer that changed it.
 
-### 5. Write
+### 6. Write
 - `docs/architecture.md`: follow `skills/architecture-spec`. Copy in only the confirmed stack's layout and commands.
 - For `go`, or any stated load target, record in `docs/architecture.md`: peak connections and requests, latency limit, and how they are tested.
 - `contracts/api.md`: follow `skills/api-contract`. Only if an API exists.
@@ -147,7 +152,7 @@ Every design has exactly one target. Never mix them.
 ### 1. Answer `H-NNN`
 - Fix the contract or architecture if it is wrong.
 - Ask the user (step 2 of design) if only they can decide.
-- A backend stack change always needs the user's confirmation (step 4 of design).
+- A backend stack change always needs the user's confirmation (step 5 of design).
 - Set the handoff `resolved`.
 
 ## MUST
@@ -157,6 +162,7 @@ Every design has exactly one target. Never mix them.
 - Get the user's confirmation of the backend stack before writing design files.
 - Name the R-ID or user answer behind the backend stack and every non-default choice.
 - Keep the data access in one place per service.
+- Partition AI vs deterministic work (step 4) before confirming the stack or writing contracts.
 - Never send hidden data to a client, and never put secrets in client code.
 - Hash passwords. Never store them in plain text.
 
@@ -168,6 +174,7 @@ Every design has exactly one target. Never mix them.
 - Implement features or write tests.
 - Edit the PRD, `design/`, or product code.
 - Add infrastructure that no user story needs.
+- Route deterministic CRUD or fixed calculations through an LLM unless a story requires natural language.
 - Write `SHIP` without the security checklist, or with failing tests.
 
 ## Done when

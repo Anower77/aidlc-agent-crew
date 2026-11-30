@@ -12,6 +12,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Set your task `in-progress`.
 - Read `docs/architecture.md`: layout, commands, error format, logging.
 - Read only your task's endpoints in `contracts/api.md`.
+- If your endpoint calls AI, read the Backend integration interface in `contracts/ai.md`.
 
 ### 2. Plan the files
 - Task title has `Foundation`: build `core/config.py`, `core/logging.py`, `core/errors.py`, `core/security.py`, `db/session.py`, and `GET /health`.
@@ -20,7 +21,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 ### 3. Build in this order
 - Models, then one Alembic migration.
 - Schemas that mirror the contract exactly.
-- Service with the logic.
+- Service with the logic. For AI endpoints, invoke the callable specified in `contracts/ai.md`.
 - Router that only parses, validates, calls the service, and responds.
 
 ### 4. Test

@@ -11,22 +11,42 @@ Output: `contracts/ai.md`. Used by the architect.
 ### 1. Check AI is needed
 - If no approved requirement needs AI or LLM features, do not write the file.
 
-### 2. Write the header
+### 2. Map each requirement to an AI mode
+- Classify every AI-related R-ID into one mode and record it in the Capability map:
+  - `deterministic`: standard code, fixed formulas, or canned keyword match. No LLM call.
+  - `tool-call`: predictable business lookups, filters, or actions. LLM picks the tool and extracts parameters; prewritten parameterized SQL or service functions execute it. Default for known intents.
+  - `rag`: answering questions from documents, articles, manuals, or FAQs. Requires document chunking, embedding, database vector/FTS storage, and injecting `{context}` into the prompt template with grounding instructions.
+  - `select-generation`: open-ended, ad-hoc analytical queries across tables that cannot be enumerated as tools. Requires schema introspection, SELECT-only validation, excluded tables, and row limits.
+  - `text-only`: drafting, summarizing, or classifying provided text with no database query.
+- Hybrid apps list each R-ID with its own mode (for example: policies as `rag`, stock lookups as `tool-call`, unknown questions as `select-generation`).
+
+### 3. Write the header, memory, and backend interface
 - Use the Header format below.
+- Define the conversation memory mode (stateless or sliding window).
+- Define the exact backend integration callable signature so backend-engineer can wire the endpoint without editing the AI folder.
 
-### 3. Write the tool definitions
+### 4. Write the tool definitions
 - One block per tool, in the Tool format below.
-- Every approved requirement that needs AI has at least one tool.
+- Every `tool-call` R-ID has at least one tool.
+- Set `Execution` on every tool to state whether `ai-engineer` writes the prewritten parameterized query in `ai/` (via `db/session`) or calls a named `db/` query written by `backend-engineer`.
 
-### 4. Write the query generation rules (if applicable)
-- Only when the AI must generate database queries.
+### 5. Write the retrieval rules (if applicable)
+- Only when at least one R-ID uses `rag`.
+- Use the Retrieval format below.
+
+### 6. Write the query generation rules (if applicable)
+- Only when at least one R-ID uses `select-generation`.
 - Use the Query generation format below.
 
-### 5. Check it
-- Every tool lists its R-IDs.
+### 7. Check it
+- Every AI-related R-ID is listed in the Capability map.
+- Backend integration interface defines the exact file, function name, and signature.
+- Memory mode and max turns are defined.
+- If RAG is used, document source, chunking, embedding, storage, and grounding are written.
+- Every tool lists its R-IDs and `Execution` location.
 - Every parameter has a type, required or optional, and rules.
 - Every tool return has the exact JSON shape.
-- The system prompt template is written.
+- The system prompt template is written with `{context}` for RAG and `{schema}` for dynamic queries.
 - Error cases are listed.
 
 ## Format: header
@@ -38,8 +58,22 @@ Output: `contracts/ai.md`. Used by the architect.
 - Chat endpoint: <the API endpoint that receives user messages, e.g. POST /v1/chat>
 - Auth: <same as API contract auth>
 
+## Capability map
+- R-02: tool-call (known stock lookups)
+- R-03: rag (answering FAQ and policies from documents)
+- R-04: select-generation (open-ended ad-hoc questions)
+
+## Memory
+- Mode: <stateless | sliding_window | full_history>
+- Max turns: <e.g. 6 turns, or n/a if stateless>
+- Source: <client sends history array | server database session>
+
+## Backend integration interface
+- Entrypoint: <file path, e.g. api/app/ai/service.py or api/internal/ai/service.go>
+- Callable: <exact function name and signature, e.g. process_chat(message: str, history: list[dict]) -> dict>
+
 ## System prompt
-<The exact system prompt template. Use {placeholders} for dynamic parts like schema.>
+<The exact system prompt template. Use {context} for RAG and {schema} for dynamic queries.>
 
 ## Error format (AI errors)
 - Provider timeout: return 503 AI_PROVIDER_TIMEOUT
@@ -52,6 +86,7 @@ Output: `contracts/ai.md`. Used by the architect.
 ```
 ### Tool: get_low_stock_products
 - R-IDs: R-05
+- Execution: prewritten parameterized SELECT in `ai/tools.py` using `db/session`
 - Description: Returns products with stock below the given threshold
 - Parameters:
   - threshold: integer, required, min 0
@@ -59,6 +94,18 @@ Output: `contracts/ai.md`. Used by the architect.
   { "products": [{ "id": "string", "name": "string", "stock": 0 }] }
 - Errors:
   - VALIDATION_ERROR: threshold is negative
+```
+
+## Format: retrieval (RAG)
+```
+## Retrieval (RAG)
+- R-IDs: R-03
+- Document source: <e.g. docs/faq/, knowledge_articles table, or uploaded files>
+- Chunking: <e.g. 500 characters, 50 character overlap>
+- Embedding: <provider and model, e.g. text-embedding-3-small, or none if FTS>
+- Storage: <pgvector in PostgreSQL | sqlite-vec | FTS5 in SQLite>
+- Top K: <e.g. 3 chunks>
+- Grounding: <exact rule, e.g. answer strictly from retrieved context; state "I do not have enough information" if missing; cite document title>
 ```
 
 ## Format: query generation
@@ -79,11 +126,17 @@ Output: `contracts/ai.md`. Used by the architect.
 - If the tool is built or being built, write a handoff to ai-engineer.
 
 ## MUST
-- List every tool the LLM can call.
+- Map every AI R-ID in the Capability map.
+- Specify Memory mode and max turns in the header.
+- List every tool the LLM can call and its `Execution` location.
+- Specify Document source, chunking, embedding, storage, and grounding when RAG is used.
 - Write the system prompt template.
+- Specify the Backend integration interface with file and callable signature.
 - Specify which tables are excluded from query generation.
 
 ## NEVER
 - Add a tool without an approved requirement.
+- Add an external vector database when PostgreSQL (pgvector) or SQLite already exists.
+- Use `select-generation` when finite `tool-call` definitions cover the requirement.
 - Allow write queries in the query generation section.
 - Expose sensitive tables (users, sessions, tokens) to query generation.
