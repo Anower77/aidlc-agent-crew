@@ -9,4 +9,4 @@ Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`.
 - Lint: `golangci-lint run` and `gofmt -l .`
 - Build: `go build ./...`
 
-The current `main` loads config and exits. The server arrives with task T-01.
+`go run ./cmd/api` applies migrations, seeds the example shop once, and serves `GET /health`. Delete the SQLite file to seed again.

@@ -14,9 +14,10 @@
 - 400 VALIDATION_ERROR: request breaks the contract
 - 404 NOT_FOUND
 - 500 INTERNAL_ERROR
-- 502 MODEL_ERROR: OpenRouter failed, returned invalid JSON, or the reply missed a server figure after one retry
+- 502 AI_PROVIDER_ERROR: the model provider failed
+- 503 AI_PROVIDER_TIMEOUT: the model provider timed out
 
-There is no 401. A missing `OPENROUTER_API_KEY` is a startup failure, not a request error.
+There is no 401.
 
 ## GET /health
 - Auth: none
@@ -33,10 +34,13 @@ There is no 401. A missing `OPENROUTER_API_KEY` is a startup failure, not a requ
 - `detail` is optional and only used on "On hand" rows.
 - The screen renders `parts` in order. `reply` is the same answer as plain text. Do not show both.
 - `product_ids` are the products this answer named, in display order.
-- The server calculates every figure. OpenRouter writes `reply` from those figures. One call, 20 second timeout, one retry, model `openrouter/free` only.
+- The model chooses one predefined tool. The backend runs that tool's checked-in query. Tools are in `contracts/ai.md`. The model is not sent the schema or any rows.
+- No tool, or a question that is not a stock question: one text part asks for a stock question about this shop. `product_ids` is `[]`.
+- Changed: 2026-12-01 the model chooses a predefined tool. The backend runs that tool's checked-in query. No query generation. The OpenRouter key stays required.
 - Errors:
   - 400 VALIDATION_ERROR: `text` missing, blank, or over 500 characters, or `prior_product_ids` is not an array of integers
-  - 502 MODEL_ERROR: the model call failed or the reply does not contain each selected product name and the server's figure
+  - 502 AI_PROVIDER_ERROR: the provider failed
+  - 503 AI_PROVIDER_TIMEOUT: the provider timed out
   - 500 INTERNAL_ERROR
 
 ## What the parts contain
@@ -53,5 +57,5 @@ Dates in labels use `D Mon` in English, such as `2 Nov`. The shop list order is 
 - Units left, product missing: one text part that says that product is not in the shop. `product_ids` is `[]`.
 - Reorder: lines in the architecture's reorder order. `label` is `<rank>. <name>`. `value` is `None left`, `About <n> days`, or `<units> left`. `<n>` is days left rounded to the nearest whole number. The text part calls a run-out row an estimate. `product_ids` follows the list.
 - Follow-up with prior ids: one text part, or lines, with a quantity for each known prior id, in that same order. `product_ids` echoes the known ids.
-- Follow-up with no prior ids: one text part that asks which products are meant. `product_ids` is `[]`. The server does this without a model call.
-- Anything else: one text part that asks for a stock question about this shop. `product_ids` is `[]`.
+- Follow-up with no prior ids: one text part that asks which products are meant. `product_ids` is `[]`.
+- No match: one text part that asks for a stock question about this shop. `product_ids` is `[]`.

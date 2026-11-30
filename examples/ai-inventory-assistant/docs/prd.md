@@ -19,7 +19,7 @@
 - R-03 See out-of-stock products [MVP] [MUST] [APPROVED]
 - R-04 See products running low [MVP] [MUST] [APPROVED]
 - R-05 See products that may run out in three days [MVP] [MUST] [APPROVED]
-- R-06 See this week's top sellers [MVP] [MUST] [APPROVED]
+- R-06 See top sellers from the last 7 days [MVP] [MUST] [APPROVED]
 - R-07 See how much of a product is left [MVP] [MUST] [APPROVED]
 - R-08 See what to reorder first [MVP] [MUST] [APPROVED]
 - R-09 Ask a follow-up question [MVP] [MUST] [APPROVED]
@@ -35,6 +35,7 @@
 - Loading the owner's existing spreadsheets.
 - Answering from the owner's live shelves instead of the prepared example.
 - Promising that an estimated run-out will happen.
+- Answering a question that is not one of the common stock questions by inventing a new lookup. This demo only answers the common stock questions.
 
 ## 7. Open questions
 - None
