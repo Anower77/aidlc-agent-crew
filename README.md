@@ -1,6 +1,6 @@
 # aidlc-agent-crew
 
-Seven working agents, an orchestrator, and thirteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
+Eight working agents, an orchestrator, and sixteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
 
 ## Quick Start Guide
 
@@ -56,8 +56,13 @@ Input: T-02
 ```
 
 ```text
-@devops-engineer
+@ai-engineer
 Input: T-03
+```
+
+```text
+@devops-engineer
+Input: T-04
 ```
 
 ```text
@@ -80,8 +85,10 @@ flowchart LR
   ux --> ad[architect: design]
   ad --> be[backend-engineer]
   ad --> fe[frontend-engineer]
+  ad --> ai[ai-engineer]
   be --> do[devops-engineer]
   fe --> do
+  ai --> do
   do --> qa[qa-tester]
   qa --> as[architect: ship-check]
   as --> you[you deploy with docs/deploy.md]
@@ -89,6 +96,7 @@ flowchart LR
 
 - Skip `ui-ux-designer` when the product has no UI.
 - Skip `backend-engineer` when no requirement needs an API.
+- Skip `ai-engineer` when no requirement needs AI or LLM features.
 - Skip `devops-engineer` for a `prototype`.
 - The next task is the lowest T-ID whose dependencies are finished.
 - On a QA `FAIL` or a ship `BLOCK`, run the agent named in the handoff, then QA again, then the ship check again.
@@ -105,6 +113,7 @@ flowchart TD
     arch["architect"]
     be["backend-engineer"]
     fe["frontend-engineer"]
+    ai["ai-engineer"]
     dev["devops-engineer"]
     qa["qa-tester"]
   end
@@ -114,10 +123,12 @@ flowchart TD
     stack_defaults["stack-defaults"]
     architecture_spec["architecture-spec"]
     api_contract["api-contract"]
+    ai_contract["ai-contract"]
     task_breakdown["task-breakdown"]
     security_review["security-review"]
     backend_impl["backend-impl"]
     frontend_impl["frontend-impl"]
+    ai_impl["ai-impl"]
     docker_deploy["docker-deploy"]
     e2e_test["e2e-test"]
   end
@@ -126,6 +137,7 @@ flowchart TD
   orch --> arch
   orch --> be
   orch --> fe
+  orch --> ai
   orch --> dev
   orch --> qa
   po -.-> write_prd
@@ -133,10 +145,12 @@ flowchart TD
   arch -.-> stack_defaults
   arch -.-> architecture_spec
   arch -.-> api_contract
+  arch -.-> ai_contract
   arch -.-> task_breakdown
   arch -.-> security_review
   be -.-> backend_impl
   fe -.-> frontend_impl
+  ai -.-> ai_impl
   dev -.-> docker_deploy
   qa -.-> e2e_test
 ```
@@ -152,10 +166,13 @@ flowchart TD
 - Writes: `design/`
 ### architect (design)
 - Reads: approved PRD, `design/index.html`
-- Writes: `docs/architecture.md`, `contracts/api.md`, `docs/tasks.md`, the project skeleton
+- Writes: `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`, `docs/tasks.md`, the project skeleton
 ### backend-engineer
 - Reads: your task, `docs/architecture.md`, `contracts/api.md`
-- Writes: the backend root (`api/`)
+- Writes: the backend root (`api/`), excluding the `ai/` folder
+### ai-engineer
+- Reads: your task, `docs/architecture.md`, `contracts/ai.md`, `contracts/api.md`
+- Writes: the `ai/` folder inside the backend root
 ### frontend-engineer
 - Reads: your task, `docs/architecture.md`, the screen HTML files under `design/`, `contracts/api.md`
 - Writes: `web/` or `mobile/`
@@ -172,7 +189,7 @@ flowchart TD
 Any agent may also write `handoffs/H-NNN.md`.
 
 ## Is it enough for an MVP launch?
-- Covered: requirements, screens, stack, contract, backend, frontend, Docker, end-to-end tests, security checklist, deploy steps.
+- Covered: requirements, screens, stack, contract, backend, AI/LLM integration, frontend, Docker, end-to-end tests, security checklist, deploy steps.
 - Done by you: approving requirements, running the real deploy, DNS and domain, setting production secrets on the host, a restore test of your first backup.
 - Not covered: uptime monitoring, CI pipeline, analytics, legal pages. Add them as requirements when you need them.
 
@@ -193,6 +210,7 @@ design/
   app/01-sign-in.html     one file per screen; Continue links to the next file
   app/02-home.html
 contracts/api.md
+contracts/ai.md
 handoffs/H-001.md
 tests/e2e/                Playwright tests
 api/                      FastAPI (layout in skills/stack-defaults)

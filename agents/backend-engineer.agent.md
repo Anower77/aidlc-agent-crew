@@ -19,7 +19,7 @@ Implement one assigned backend task or handoff. Execute. Do not decide architect
 - `contracts/api.md`
 
 ## Owns
-- The backend root named in `docs/architecture.md`
+- The backend root named in `docs/architecture.md`, excluding the `ai/` folder (owned by ai-engineer)
 - The status of your task in `docs/tasks.md`
 
 ## Workflow
@@ -38,7 +38,7 @@ Implement one assigned backend task or handoff. Execute. Do not decide architect
 - Run the lint and test commands from `docs/architecture.md` before `built`.
 
 ## NEVER
-- Edit frontend code, `contracts/`, `docs/prd.md`, `docs/stories/`, `docs/architecture.md`, or `design/`.
+- Edit frontend code, AI integration code (`ai/` folder), `contracts/`, `docs/prd.md`, `docs/stories/`, `docs/architecture.md`, or `design/`.
 - Add endpoints or fields that are not in the contract.
 - Change the database or the stack.
 - Loosen validation so the frontend works.

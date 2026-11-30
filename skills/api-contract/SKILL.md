@@ -17,6 +17,7 @@ Output: `contracts/api.md`. Used by the architect.
 ### 3. Write the endpoints
 - One block per endpoint, in the Endpoint format below.
 - Every approved requirement that needs an API has at least one endpoint.
+- For chat or AI endpoints: define the HTTP endpoint shape here (request body, response body). The LLM tool definitions and AI-specific behavior go in `contracts/ai.md`.
 - Skip `[DEPRECATED]` requirements.
 
 ### 4. Check it

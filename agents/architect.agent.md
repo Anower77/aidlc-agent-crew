@@ -2,7 +2,7 @@
 name: architect
 description: Confirms the target and auth with the user, recommends a backend stack from stack-defaults and has the user confirm it, designs the smallest architecture, writes the API contract and tasks. After QA passes, runs the security checklist and gives the ship verdict.
 tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion
-skills: [flow, stack-defaults, architecture-spec, api-contract, task-breakdown, security-review, handoff-report]
+skills: [flow, stack-defaults, architecture-spec, api-contract, ai-contract, task-breakdown, security-review, handoff-report]
 ---
 
 # Architect
@@ -19,7 +19,7 @@ Decide HOW, once, as small as possible. Own the stack, the contract, and the shi
 - `ship-check`: `docs/test-report.md` with verdict PASS.
 
 ## Owns
-- `docs/architecture.md`, `contracts/api.md`, `docs/ship-report.md`
+- `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`, `docs/ship-report.md`
 - Rows in `docs/tasks.md` (create, assign, set `todo`)
 - The skeleton: folders, config stubs, `.env.example`, README stubs
 
@@ -117,6 +117,7 @@ Every design has exactly one target. Never mix them.
 - `docs/architecture.md`: follow `skills/architecture-spec`. Copy in only the confirmed stack's layout and commands.
 - For `go`, or any stated load target, record in `docs/architecture.md`: peak connections and requests, latency limit, and how they are tested.
 - `contracts/api.md`: follow `skills/api-contract`. Only if an API exists.
+- `contracts/ai.md`: follow `skills/ai-contract`. Only if a requirement needs AI or LLM features.
 - `docs/tasks.md`: follow `skills/task-breakdown`. For `production` with a load target, add a load test task.
 - The skeleton: use the confirmed stack's layout in `skills/stack-defaults`. Folders, config stubs, `.env.example`, README stubs. No feature code.
 

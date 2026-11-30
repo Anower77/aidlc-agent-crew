@@ -43,8 +43,10 @@ description: The one format for asking another agent to act. Used by every agent
 ## Who to send it to
 - Backend response or validation differs from the contract: backend-engineer
 - Frontend sends data that breaks the contract, or the UI differs from the design: frontend-engineer
+- AI tool or LLM integration differs from the AI contract, or query generation is wrong: ai-engineer
 - Docker, compose, deploy, or env problem: devops-engineer
 - Contract wrong or incomplete, or architecture problem: architect
+- AI contract wrong or incomplete: architect
 - Requirement unclear, missing, or contradictory: product-owner
 - Screen missing or wrong: ui-ux-designer
 

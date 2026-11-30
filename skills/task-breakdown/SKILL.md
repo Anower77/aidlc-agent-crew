@@ -13,6 +13,7 @@ Output: `docs/tasks.md`. Used by the architect.
 
 ### 2. Split by owner
 - Feature with UI and API: one backend task and one frontend task. Neither depends on the other. Both follow the contract.
+- Feature with AI/LLM: one ai-engineer task for the AI integration. It depends on the backend foundation task (database and config must exist). Backend and frontend tasks do not depend on the AI task; they follow the contracts.
 - Requirement with no API: frontend task only.
 - Requirement with no UI: backend task only.
 - Web and mobile are separate frontend tasks.
@@ -21,6 +22,7 @@ Output: `docs/tasks.md`. Used by the architect.
 ### 3. Add the foundation
 - The first backend task has `Foundation +` in its title. It also builds config, logging, error format, and `/health`.
 - The first frontend task per root (`web`, `mobile`) does the same for that app: config, logger, API client.
+- The first AI task has `Foundation +` in its title. It builds the provider client, schema loader, and tool registry.
 - Every later task for that root depends on its foundation task.
 
 ### 4. Add the devops task
@@ -48,10 +50,16 @@ Output: `docs/tasks.md`. Used by the architect.
 - Depends on: -
 - Status: todo
 
-## T-03 Docker and deploy
+## T-03 Foundation + AI chat integration
+- R-IDs: R-03
+- Owner: ai-engineer
+- Depends on: T-01
+- Status: todo
+
+## T-04 Docker and deploy
 - R-IDs: -
 - Owner: devops-engineer
-- Depends on: T-01, T-02
+- Depends on: T-01, T-02, T-03
 - Status: todo
 ```
 
@@ -65,7 +73,7 @@ Output: `docs/tasks.md`. Used by the architect.
 
 ## MUST
 - IDs are `T-` and two digits. Never renumber.
-- Each task has exactly one Owner: backend-engineer, frontend-engineer, or devops-engineer.
+- Each task has exactly one Owner: backend-engineer, frontend-engineer, ai-engineer, or devops-engineer.
 - Append new rows for later requirements.
 
 ## NEVER

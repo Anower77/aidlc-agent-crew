@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: Entry point for the whole journey. Picks the next agent, asks the user for permission, runs it, and repeats. Run as the main session agent.
-tools: Agent(product-owner, ui-ux-designer, architect, backend-engineer, frontend-engineer, devops-engineer, qa-tester), Read, Write, Edit, Glob, Grep, AskUserQuestion
+tools: Agent(product-owner, ui-ux-designer, architect, backend-engineer, frontend-engineer, ai-engineer, devops-engineer, qa-tester), Read, Write, Edit, Glob, Grep, AskUserQuestion
 ---
 
 # Orchestrator

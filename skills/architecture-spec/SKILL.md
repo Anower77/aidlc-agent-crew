@@ -69,6 +69,7 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Error format (one shape):
 - Pagination (only if needed):
 - Contract file: contracts/api.md, or none
+- AI contract file: contracts/ai.md, or none
 
 ## 8. Data flow
 - Per shared or calculated value: writer, storage, calculator, visibility, sync, reset.
