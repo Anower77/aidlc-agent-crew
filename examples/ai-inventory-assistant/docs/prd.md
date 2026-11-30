@@ -4,28 +4,29 @@
 - Problem: The shop records goods received and goods sold in separate spreadsheets, so the owner notices empty shelves too late and sometimes orders more than is selling.
 - Target user: Owner of a small grocery and household shop.
 - Platform: web
-- Pitch: Ask one prepared example shop what is running out and what to reorder, in plain language.
+- Pitch: See one prepared example shop's goods in and out, then ask what is running out and what to reorder.
 
 ## 2. Goals and non-goals
-- Goals (max 3): Show stockouts and low stock without searching spreadsheets. Show what to reorder from stock on hand and how fast products have sold. Let the owner ask in everyday language.
+- Goals (max 3): Show one realistic example shop, including goods received and goods sold. Show stockouts, low stock, and what to reorder from that same shop. Let the owner ask in everyday language.
 - Non-goals: Replacing the owner's spreadsheets in this delivery. Changing stock from the assistant. Treating a sell-through estimate as a promise.
 
 ## 3. Roles
-- Shop owner: The person who asks questions about the shop's stock.
+- Shop owner: The person who looks at the example shop and asks questions about its stock.
 
 ## 4. Requirements
-- R-01 Ask in everyday language [MVP] [MUST] [DRAFT]
-- R-02 See out-of-stock products [MVP] [MUST] [DRAFT]
-- R-03 See products running low [MVP] [MUST] [DRAFT]
-- R-04 See products that may run out in three days [MVP] [MUST] [DRAFT]
-- R-05 See this week's top sellers [MVP] [MUST] [DRAFT]
-- R-06 See how much of a product is left [MVP] [MUST] [DRAFT]
-- R-07 See what to reorder first [MVP] [MUST] [DRAFT]
-- R-08 Ask a follow-up question [MVP] [MUST] [DRAFT]
+- R-01 See the example shop's goods in and out [MVP] [MUST] [DRAFT]
+- R-02 Ask in everyday language [MVP] [MUST] [DRAFT]
+- R-03 See out-of-stock products [MVP] [MUST] [DRAFT]
+- R-04 See products running low [MVP] [MUST] [DRAFT]
+- R-05 See products that may run out in three days [MVP] [MUST] [DRAFT]
+- R-06 See this week's top sellers [MVP] [MUST] [DRAFT]
+- R-07 See how much of a product is left [MVP] [MUST] [DRAFT]
+- R-08 See what to reorder first [MVP] [MUST] [DRAFT]
+- R-09 Ask a follow-up question [MVP] [MUST] [DRAFT]
 
 ## 5. Key journeys
-- J-01 Check what needs attention: R-01 -> R-02 -> R-03 -> R-04
-- J-02 Decide today's reorder: R-05 -> R-08 -> R-06 -> R-07
+- J-01 Check what needs attention: R-01 -> R-02 -> R-03 -> R-04 -> R-05
+- J-02 Decide today's reorder: R-06 -> R-09 -> R-07 -> R-08
 
 ## 6. Out of scope
 - Recording newly purchased stock.
