@@ -24,6 +24,7 @@ Decides HOW, once, as small as possible. Owns the stack, the contracts, the task
 - `external-services/<name>/contract.md`
 - `docs/tasks/T-NN.md`, and the rows of `docs/tasks.md` (create, assign, set `todo`)
 - The skeleton: folders, config stubs, dependency manifests, `.env.example` per root, README stubs
+- Root `README.md`: core-flow flowcharts, sequence diagrams, and short notes (`skills/architecture-spec`, README)
 
 ## Workflow
 ### Design
@@ -54,7 +55,7 @@ Decides HOW, once, as small as possible. Owns the stack, the contracts, the task
    - `contracts/api.md`: follow `skills/api-contract`. Only if an API exists.
    - `contracts/ai.md`: follow `skills/ai-contract`. Only if a story needs AI.
    - `external-services/<name>/contract.md`: one per third-party API an R-ID needs, per `skills/stack-defaults`, External services.
-   - The skeleton: follow `skills/architecture-spec`, step 4.
+   - The skeleton and root `README.md` (core-flow flowcharts, sequence diagrams, short notes): follow `skills/architecture-spec`, step 4 and README.
    - Tasks: follow `skills/task-breakdown`. `production` with a load target: add a load test task.
 7. **Check**:
    - Every approved story is in a task.

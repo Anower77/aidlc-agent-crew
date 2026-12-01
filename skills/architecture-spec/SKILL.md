@@ -27,6 +27,7 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Backend: the config and logging stubs of the stack (`fastapi`: `api/config.py`, `api/logger.py`; `go`: `api/config.go`, `api/logger.go`; several services: `internal/config/`, `internal/logging/`) that load and log correctly.
 - External services: `external-services/<name>/contract.md` per third-party API, and an empty folder for the code.
 - No Dockerfile or `compose.yaml`. devops-engineer writes them in the Compose task.
+- Root `README.md`: write it per Format, README. Update it on later designs when a core flow changes.
 - Later designs add only what new requirements need.
 
 ## Format
@@ -116,10 +117,20 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - What must change for a higher target. No tasks. Omit for production.
 ```
 
+## README
+- Audience: a human new to the project. Plain language.
+- Sections: what the product does (2 to 3 lines), how to run it (`docker compose up --build`), core flows, notes.
+- Core flows: the 2 to 4 flows that carry the product's value (for example sign-up, the main create action, the AI answer). Not every flow.
+- Per core flow: one Mermaid `flowchart` (steps and decisions) and one Mermaid `sequenceDiagram` (client, api, database, external services, AI) in fenced `mermaid` blocks. Add the R-IDs.
+- Flows that are a single step get no diagram.
+- Notes: 3 to 6 short points a human needs: why the stack was chosen, where data lives, auth in one line, known limits (from section 12).
+- Names in diagrams match `docs/architecture.md` and `contracts/api.md`. Keep each diagram under 15 nodes or messages.
+
 ## MUST
 - Name which requirement forces any extra service (cache, queue, worker).
 - Default to one backend service and one database.
 - Prefer boring, well-known tools.
+- Keep the root `README.md` flow diagrams in step with the design.
 
 ## NEVER
 - Add infrastructure "for later".

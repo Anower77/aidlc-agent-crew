@@ -23,6 +23,7 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Requirements: `docs/prd.md`, `docs/stories/R-NN.md` (product-owner)
 - Screens: `design/` (ui-ux-designer)
 - Stack and architecture: `docs/architecture.md` (architect)
+- Root `README.md`: core-flow diagrams and notes (architect)
 - API contract: `contracts/api.md` (architect)
 - AI contract: `contracts/ai.md` (architect)
 - Task specs: `docs/tasks/T-NN.md` (architect)
