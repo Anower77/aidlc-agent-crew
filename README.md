@@ -267,7 +267,7 @@ mobile/                   Expo (only if the PRD lists android or ios)
 compose.yaml
 .env.example
 prompt_log/               shared append-only daily logs
-  YYYY_MM_DD.txt          [timestamp] [prompt]
+  YYYY_MM_DD.txt          [timestamp] [agent-name] [prompt]
 ```
 
 ## Where to change what

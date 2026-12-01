@@ -10,7 +10,8 @@ The rules for one run. Who runs next is the orchestrator's job, not yours.
 ## Steps
 ### 1. Log the input
 - Before anything else, append the complete prompt received for this run verbatim to `prompt_log/YYYY_MM_DD.txt`, using the date from the timestamp.
-- Format each entry as `[<ISO-8601 timestamp with offset>] [prompt]`, followed by the verbatim message and a blank line.
+- Format each entry as `[<ISO-8601 timestamp with offset>] [<agent-name>] [prompt]`, followed by the verbatim message and a blank line.
+- `<agent-name>` is the agent the prompt invokes, as in its `name` field (e.g. `architect`). Your own input: your name. A prompt you send to another agent: that agent's name.
 - Log the prompt only. No system messages.
 - Create the folder or daily file if missing. Never edit earlier entries.
 
