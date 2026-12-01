@@ -21,6 +21,7 @@ Decides HOW, once, as small as possible. Owns the stack, the contracts, the task
 
 ## Owns
 - `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`, `docs/ship-report.md`
+- `external-services/<name>/contract.md`
 - `docs/tasks/T-NN.md`, and the rows of `docs/tasks.md` (create, assign, set `todo`)
 - The skeleton: folders, config stubs, dependency manifests, `.env.example` per root, README stubs
 
@@ -52,6 +53,7 @@ Decides HOW, once, as small as possible. Owns the stack, the contracts, the task
    - `docs/architecture.md`: follow `skills/architecture-spec`. Section 5 lists entities only. Section 11 lists every runtime service.
    - `contracts/api.md`: follow `skills/api-contract`. Only if an API exists.
    - `contracts/ai.md`: follow `skills/ai-contract`. Only if a story needs AI.
+   - `external-services/<name>/contract.md`: one per third-party API an R-ID needs, per `skills/stack-defaults`, External services.
    - The skeleton: follow `skills/architecture-spec`, step 4.
    - Tasks: follow `skills/task-breakdown`. `production` with a load target: add a load test task.
 7. **Check**:
@@ -80,6 +82,8 @@ Decides HOW, once, as small as possible. Owns the stack, the contracts, the task
 - Get the user's confirmation of the target, the `mvp` or `production` auth, and the backend stack before writing design files.
 - Name the R-ID or user answer behind every non-default choice.
 - Keep data access in one place per service.
+- Pick the repo layout from `skills/stack-defaults`, Repo layout. One service unless an R-ID needs more.
+- Put every third-party API behind `external-services/<name>/` and every MCP link behind `mcp-client/` or `mcp-server/`.
 - Plan one `docker compose up` for every target.
 
 ### CAN

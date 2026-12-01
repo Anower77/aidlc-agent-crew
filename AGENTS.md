@@ -28,11 +28,13 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Task specs: `docs/tasks/T-NN.md` (architect)
 - Task index and status: `docs/tasks.md` (architect creates rows; owners and qa-tester change only Status and the `[H-NNN]` mark)
 - Schema: `docs/schema.md` (database-engineer)
-- Data layer code: the data-layer paths of the backend root listed in `skills/stack-defaults` (database-engineer)
-- Backend code: backend root, default `api/`, excluding the data layer and the `ai/` folder (backend-engineer)
-- AI integration code: `ai/` folder inside the backend root (ai-engineer)
+- Repo layout (one service, several services, `internal/`, `external-services/`, MCP): `skills/stack-defaults`, Repo layout
+- Data layer code: the data-layer paths listed in `skills/stack-defaults` (database-engineer)
+- Backend code: each backend service root (default `api/`), root `internal/` when several services exist, and `external-services/` code, excluding the data layer, `ai/`, and MCP (backend-engineer)
+- External service contracts: `external-services/<name>/contract.md` (architect)
+- AI integration code: `ai/`, `mcp-client/`, `mcp-server/` (ai-engineer)
 - Frontend code: `web/` and `mobile/` (frontend-engineer)
-- Docker and deploy: `compose.yaml`, root `.env.example`, `Caddyfile`, `docs/deploy.md`, and the `Dockerfile` and `.dockerignore` inside each service root (devops-engineer)
+- Docker and deploy: `compose.yaml`, root `.env.example`, `Caddyfile`, `docs/deploy.md`, the `Dockerfile` inside each service root, and `.dockerignore` (per service root, or one at the repo root when several services share `internal/`) (devops-engineer)
 - Tests: `tests/e2e/`, `docs/test-report.md` (qa-tester)
 - Ship verdict: `docs/ship-report.md` (architect)
 - Handoffs: `handoffs/H-NNN.md` (any agent writes, the recipient resolves)
@@ -40,7 +42,8 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Prompt log: `prompt_log/` (shared; every agent appends its input)
 
 ### Shared files
-- The architect creates each root's dependency manifest (`pyproject.toml`, `go.mod`, `package.json`) in the skeleton. Then the backend manifest belongs to backend-engineer, and each frontend manifest to frontend-engineer.
+- The architect creates each root's dependency manifest (`pyproject.toml`, `go.mod`, `package.json`) in the skeleton. Then the backend manifest (and the root workspace or module file when several services exist) belongs to backend-engineer, and each frontend manifest to frontend-engineer.
+- Each `external-services/*`, `mcp-client`, and `mcp-server` Python member's `pyproject.toml` belongs to the owner of that folder.
 - database-engineer and ai-engineer may add to it only packages named in `docs/architecture.md`.
 
 ## MUST

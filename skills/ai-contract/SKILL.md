@@ -68,7 +68,8 @@ Output: `contracts/ai.md`. Used by the architect.
 - Provider: <from architecture, e.g. OpenAI, Anthropic, Google>
 - Model: <from architecture, e.g. gpt-4o, claude-sonnet-4-20250514>
 - Runtime: <direct | langgraph | langgraph+langchain> - <R-IDs and reason, or "default">
-- Backend module: <ai folder path, e.g. api/app/ai/>
+- Backend module: <ai folder path, e.g. api/ai/>
+- MCP: <none | client: server name, URL env var, tools used | server: tools exposed, R-IDs>
 - Chat endpoint: <the API endpoint that receives user messages, e.g. POST /v1/chat>
 - Auth: <same as API contract auth>
 
@@ -82,7 +83,7 @@ Output: `contracts/ai.md`. Used by the architect.
 - Source: <client sends history array | server database session>
 
 ## Backend integration interface
-- Entrypoint: <file path, e.g. api/app/ai/service.py or api/internal/ai/service.go>
+- Entrypoint: <file path, e.g. api/ai/service.py or api/ai/service.go>
 - Callable: <exact function name and signature, e.g. process_chat(message: str, history: list[dict]) -> dict>
 
 ## System prompt
@@ -99,7 +100,7 @@ Output: `contracts/ai.md`. Used by the architect.
 ```
 ### Tool: get_low_stock_products
 - R-IDs: R-05
-- Execution: prewritten parameterized SELECT in `ai/tools.py` using `db/session`
+- Execution: prewritten parameterized SELECT in `ai/tools.py` using the session from `database.py`
 - Description: Returns products with stock below the given threshold
 - Parameters:
   - threshold: integer, required, min 0
@@ -126,7 +127,7 @@ Only for runtime `langgraph` or `langgraph+langchain`.
 ```
 ## Workflow: refund_request
 - R-IDs: R-07, R-08
-- Entrypoint: <file and callable, e.g. api/app/ai/graphs/refund.py start_refund(thread_id: str, message: str) -> dict>
+- Entrypoint: <file and callable, e.g. api/ai/graphs/refund.py start_refund(thread_id: str, message: str) -> dict>
 - State:
   - order_id: string, optional
   - reason: string, optional

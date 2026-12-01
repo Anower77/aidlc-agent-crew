@@ -18,6 +18,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 ### 2. Plan the files
 - Task title has `Foundation`: build the provider client, config, tool registry, and the retriever when RAG is used. Runtime `langgraph`: also the checkpointer. Add a schema loader only when `contracts/ai.md` has a Query generation section.
 - Every task: one file per concern inside the `ai/` folder.
+- MCP in the task: build `mcp-client/` or `mcp-server/` per `skills/stack-defaults`, MCP. They import nothing from `ai/`, `internal/`, or the service.
 
 ### 3. Build in this order
 - Provider client: one place for the API key, model name, embeddings client (if RAG), timeout, and retry logic.
@@ -97,7 +98,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Query generation is read-only and parameterized when the contract has a Query generation section.
 - Schema validation rejects unknown tables and columns when the contract has a Query generation section.
 - Provider errors return the contract error format.
-- Config and logger are used through `core/`.
+- Config and logger are used through the config and logger files of the layout.
 - `.env.example` is updated with AI provider variables.
 - Lint and tests pass. The server starts.
 - Task is `built`.
@@ -106,7 +107,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Export the exact entrypoint callable specified under Backend integration interface in `contracts/ai.md`.
 - Ground RAG answers strictly in retrieved context.
 - Keep the orchestrator function thin: parse, call LLM, dispatch tool calls, format response.
-- All provider config comes from env through `core/config.py` (or the stack equivalent).
+- All provider config comes from env through the config file in `docs/architecture.md` section 3.
 - Mock embeddings and the LLM in automated tests. Never call the real provider in automated tests.
 
 ## NEVER
@@ -116,5 +117,5 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Execute write queries from LLM output.
 - Return raw LLM output without validation.
 - Log prompts, completions, or user messages that may contain PII.
-- Import feature folders. Use only `core/` and `db/`.
-- Read env vars outside `core/config.py`.
+- Import feature folders. Use only the shared config, logger, and database files, `external-services/` interfaces, and `mcp-client/`.
+- Read env vars outside the config file.

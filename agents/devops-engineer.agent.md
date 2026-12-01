@@ -21,7 +21,7 @@ Makes the whole app start with `docker compose up`. Writes the deploy steps. Nev
 
 ## Owns
 - `compose.yaml`, root `.env.example`, `Caddyfile`
-- `Dockerfile` and `.dockerignore` in each service root
+- `Dockerfile` in each service root, and `.dockerignore` per service root or at the repo root
 - `docs/deploy.md`
 
 ## Workflow

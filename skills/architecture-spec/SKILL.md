@@ -12,7 +12,7 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 ### 1. Fill the template
 - Fill every section. Write `none` or `n/a` instead of leaving one empty.
 ### 2. Copy from stack-defaults
-- Section 3: the layout of each root you use, including a `Dockerfile` in every backend and web app root.
+- Section 3: the repo layout mode from `skills/stack-defaults`, Repo layout, and the tree of each root you use, including a `Dockerfile` in every backend and web app root.
 - Section 4: the commands of each root you use, including the seed command when storage is level 4.
 - Section 11: the services of the target from `skills/stack-defaults`, Containers.
 ### 3. Check the list
@@ -24,7 +24,8 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 ### 4. Build the skeleton (first design only)
 - Create folders, config stubs, `.env.example`, README stubs.
 - Create each root's dependency manifest with the stack's base packages from `skills/stack-defaults`, plus the database driver, ORM or query tool, migration tool, and UUIDv7 package when storage is level 4.
-- Backend: the config and logging stubs of the stack (`fastapi`: `app/core/config.py`, `app/core/logging.py`) that load and log correctly.
+- Backend: the config and logging stubs of the stack (`fastapi`: `api/config.py`, `api/logger.py`; `go`: `api/config.go`, `api/logger.go`; several services: `internal/config/`, `internal/logging/`) that load and log correctly.
+- External services: `external-services/<name>/contract.md` per third-party API, and an empty folder for the code.
 - No Dockerfile or `compose.yaml`. devops-engineer writes them in the Compose task.
 - Later designs add only what new requirements need.
 
@@ -49,7 +50,11 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Containers and hosting:
 
 ## 3. Repo layout
-- Backend root: <folder, or none>
+- Mode: <one service | several services, same language | several services, mixed languages> - <R-ID if not one service>
+- Backend root: <folder, or one folder per service>
+- Shared code: <internal/, or none>
+- External services: <external-services/<name> per R-ID, or none>
+- MCP: <mcp-client/, mcp-server/ with R-IDs, or none>
 - Web root: <folder, or none>
 - Mobile root: <folder, or none>
 - Dockerfiles: <one per backend and web app root, written by devops-engineer, or none>

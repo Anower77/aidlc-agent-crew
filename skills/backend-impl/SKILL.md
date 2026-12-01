@@ -16,9 +16,10 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - If your endpoint calls AI, read the Backend integration interface in `contracts/ai.md`.
 
 ### 2. Plan the files
-- Task title has `Foundation`: build `core/config.py`, `core/logging.py`, `core/errors.py`, `core/security.py`, and `GET /health`. Use the session from the data layer.
+- Task title has `Foundation`: build `config.py`, `logger.py`, `errors.py`, `security.py`, and `GET /health` (several services: their `internal/` equivalents). Use the session from the data layer.
 - Every task: the files listed under Build in the spec. Default: one folder per feature with `router.py`, `service.py`, `schemas.py`.
 - Models, migrations, and seed belong to database-engineer. Import the models. Never write them.
+- A third-party API call: build `external-services/<name>/` from its `contract.md`, per `skills/stack-defaults`, External services. Feature code takes the interface; the wiring passes the client.
 
 ### 3. Build in this order
 - Schemas that mirror the contract exactly.
@@ -43,7 +44,8 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Protected routes use the auth dependency. Check ownership when reading user data.
 - Use the ORM or parameterized queries.
 - Log every request. Log errors at `error` level with context.
-- All settings come from env through `core/config.py`. Add new variables to `.env.example`.
+- All settings come from env through the config file in `docs/architecture.md` section 3. Add new variables to `.env.example`.
+- Call third-party APIs only through `external-services/<name>/`. Tests use its fake.
 
 ## When something is wrong
 - The frontend sends bad data: return the contract validation error. Send a handoff to frontend-engineer.
@@ -55,7 +57,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Every Acceptance line of the spec passes.
 - Endpoints match the contract.
 - Validation and error format are correct.
-- Config and logger are used through `core/`.
+- Config and logger are used through the config and logger files of the layout.
 - `.env.example` is updated.
 - Lint and tests pass. The server starts.
 - Task is `built`.
@@ -67,6 +69,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 ## NEVER
 - Change the contract or invent behavior.
 - Return password hashes, internal IDs not in the contract, or stack traces.
-- Read env vars outside `core/config.py`.
+- Read env vars outside the config file.
+- Import `internal/` or service code from `external-services/`.
 - Use string-built SQL.
 - Import one feature folder from another.

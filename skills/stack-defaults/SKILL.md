@@ -49,7 +49,7 @@ The numbers are starting thresholds, not benchmarks. Tune them from real project
 ### Rules, in order
 1. The user named a stack: use it. If a requirement conflicts with it, say so once and ask.
 2. Code already exists: keep its stack. Propose a switch only if it cannot meet a requirement.
-3. AI runtime is `langgraph` or `langgraph+langchain` (AI runtime below): the backend must be Python. Recommend `fastapi`, or `django` with two or more `django` signals. If a `go` signal also exists, ask: Python only, or `go` plus a separate Python AI service.
+3. AI runtime is `langgraph` or `langgraph+langchain` (AI runtime below): the backend must be Python. Recommend `fastapi`, or `django` with two or more `django` signals. If a `go` signal also exists, ask: Python only (recommended unless an R-ID needs the `go` load), or `go` plus a separate Python AI service (Repo layout: Several services, mixed languages).
 4. Any `go` signal backed by a requirement or user answer: recommend `go`.
 5. Otherwise, two or more `django` signals: recommend `django`. If Python AI work is also core, keep `django` and put the AI code in `api/ai/`.
 6. Otherwise: recommend `fastapi`.
@@ -57,7 +57,8 @@ The numbers are starting thresholds, not benchmarks. Tune them from real project
 - Judge load by what the requirements say the product must reach, not by its category or by hope. A ride-sharing demo for one campus may not need `go`; say so.
 - Changing backend language later is a rewrite. If a higher target is planned, weigh its load now.
 - Team experience can outweigh a weak signal. Name that trade-off.
-- One backend per project. A second service needs an R-ID the first stack cannot meet, and user confirmation.
+- One backend service per project by default. A second service needs an R-ID the first cannot meet, and user confirmation.
+- Several services use one language. Mixed languages need an R-ID that one language cannot meet.
 - Speed comes from the database and design too. Never claim a language alone meets a load target.
 
 ## Confirm with the user
@@ -75,6 +76,85 @@ Skip only when there is no backend, or the stack is already confirmed in `docs/a
 - One place reads env. One place creates the logger.
 - Feature folders do not import each other. Shared code goes in the shared folder. Exception: a `django` model may point to another app's model by its string label.
 - Pin versions. Use the latest stable release that all chosen packages support. Commit the lock file.
+- Never name a top-level Python module after a standard-library module or an installed package (`logger.py`, never `logging.py`).
+
+## Repo layout
+### One service (default)
+- The backend lives flat in `api/`: wiring, config, logger, and database files at the top of `api/`. Features, migrations, external services, and MCP are folders.
+- Never put backend files at the repo root. The root holds `web/`, `mobile/`, `compose.yaml`, `docs/`, `contracts/`, and `tests/`.
+- The config file holds one struct (Python: one settings class) per infra dependency (database, redis) and per external service.
+- Layouts: the `api/` trees of each stack below.
+
+### Several services, same language
+- Needs an R-ID the single service cannot meet, and the user's confirmation.
+- Each service is a root folder named for its job, kebab-case (`orders-service/`).
+- Shared code lives in a root `internal/`: `config/`, `logging/`, `database/`, `migrations/`, `seed/`, `auth/`, `httpx/` (Python: `errors`).
+- `internal/config` holds one struct (Python: one settings class) per service, per external service, and per infra dependency.
+- `external-services/`, `mcp-client/`, and `mcp-server/` sit at the repo root, shared by every service.
+- A service folder holds only its entry point and its feature folders. Services never import each other.
+- Exactly one service runs migrations and the seed. Name it in section 11. The others never migrate.
+- `go`: one `go.mod` at the repo root (Go allows `internal/` imports only inside one module). Add `ignore ./web` and `ignore ./mobile` to it.
+- Python: a uv workspace at the repo root, one `uv.lock`. Members: `internal`, each service, each `external-services/*`, `mcp-client`, `mcp-server`. Python does not enforce `internal/`; only services and shared packages import it, never external-services or MCP.
+- Docker: every service builds with the repo root as context and `dockerfile: <service>/Dockerfile`. One root `.dockerignore`.
+- `django`: stays one service.
+
+```
+go.mod                     # go: one module | pyproject.toml: Python: uv workspace root
+internal/
+  config/                  # only place that reads env; one struct per service, external service, infra dependency
+  logging/                 # only place that creates a logger
+  database/                # data layer: pool or engine, session, migrate runner (go: queries/, gen/)
+  migrations/              # data layer
+  seed/                    # data layer
+  auth/
+  httpx/                   # Python: errors/
+<service>/
+  main.go | main.py        # wiring for this service only
+  <feature>/
+  Dockerfile
+external-services/<name>/
+mcp-client/
+mcp-server/
+web/
+```
+
+### Several services, mixed languages
+- Only when an R-ID needs two languages, for example a `go` load signal plus `langgraph`. Recommend one language first.
+- Services share no code. No root `internal/`.
+- Each service uses the one-service layout of its stack inside its own folder, with its own manifest and lock file.
+- A service calls another only through its HTTP API. The caller keeps the client in its own `external-services/<other-service>/`, built from that service's section in `contracts/api.md`.
+
+## External services
+- One folder per third-party API the backend calls: `external-services/<name>/`, kebab-case vendor or service name.
+- Only when an R-ID needs the service to really work.
+- Contents:
+  - `contract.md` (architect): base URL, auth method, every endpoint we call with request and response fields, error codes, rate limits, timeout, retry limit, env var names.
+  - Interface: the methods our code calls, in our own types.
+  - Config type: the fields the client needs. The package never reads env.
+  - Client: implements the interface with HTTP or the vendor SDK.
+  - Fake: implements the interface in memory for tests.
+- `go` files: `contract.md`, `client.go` (interface, types, errors), `config.go`, `http.go` (`New(cfg Config, log *slog.Logger, hc *http.Client) Client`), `fake.go`. Package name: `<name>` without hyphens.
+- Python files: `contract.md`, `pyproject.toml` (uv workspace member), `src/<name>_client/`: `__init__.py`, `client.py` (Protocol, models, errors), `config.py` (dataclass), `http.py` (`httpx` client), `fake.py`. The `_client` suffix keeps it from shadowing the vendor SDK.
+- Rules:
+  - The package imports only the standard library, its HTTP client or vendor SDK, and nothing from `internal/`, services, `ai/`, or another external service. Copying the folder into another project must build.
+  - Config, logger, and HTTP client come in through the constructor. The wiring file builds it from the config file.
+  - Vendor SDK types and errors never leave the package. Map them to the package's own types and errors.
+  - Every call has a timeout (`go`: `context`). Retry only idempotent calls, up to the contract's limit.
+  - Feature code depends on the interface, never on `http.go`. Tests use the fake.
+  - A fake replaces a third-party service only. Never fake our own backend.
+  - Never log API keys, tokens, or request bodies that hold PII.
+
+## MCP (only when an R-ID needs it)
+- `mcp-client/`: connects our `ai/` code to an outside MCP server named in `contracts/ai.md`.
+- `mcp-server/`: exposes our tools to outside agents.
+- Location: inside `api/` for one service, at the repo root for several services.
+- Each is self-contained. `go`: packages `mcpclient` and `mcpserver`. Python: uv workspace members with import packages `mcp_client` and `mcp_server` (never a folder named `mcp`, which shadows the SDK).
+- Neither imports `internal/`, services, `ai/`, feature folders, or the database. Copying the folder into another project must build.
+- Config (server URL or command, timeout), logger, and handlers come in through the constructor.
+- `mcp-server/` defines a `ToolProvider` interface (list tools, call a tool). The service's wiring passes an implementation that calls the service layer.
+- `mcp-client/` returns tools and results in its own types. `ai/` adapts them to the provider's tool format.
+- Transport: `mcp-server/` mounts streamable HTTP at `/mcp` on the service, with the API's auth. It runs as its own service only when an R-ID needs that.
+- Packages: Python `mcp`; `go` `github.com/modelcontextprotocol/go-sdk`.
 
 ## Backend: `django` (`api/`)
 - Python 3.12 or later, Django, Django REST Framework
@@ -97,6 +177,9 @@ api/
       migrations/        # data layer
     seed/                # data layer: management/commands/seed.py
   ai/                    # only if AI features exist
+  external-services/     # only if an R-ID needs a third-party API (External services)
+  mcp-client/            # only if an R-ID needs MCP
+  mcp-server/            # only if an R-ID needs MCP
   tests/
   manage.py
   pyproject.toml
@@ -116,27 +199,30 @@ api/
 
 ```
 api/
-  app/
-    main.py              # creates the app, includes routers
-    core/
-      config.py          # only place that reads env
-      logging.py         # only place that creates a logger
-      security.py        # hashing, tokens, auth dependency
-      errors.py          # contract error format, exception handlers
-    db/                  # data layer
-      session.py         # engine and session
-      base.py            # declarative base
-      models/            # one file per entity
-    <feature>/           # router.py, service.py, schemas.py
-    ai/                  # only if AI features exist
-  alembic/               # data layer
+  main.py                # creates the app, includes routers, wiring
+  config.py              # only place that reads env; one settings class per infra dependency and external service
+  logger.py              # only place that creates a logger
+  database.py            # data layer: engine, session, declarative base
+  security.py            # hashing, tokens, auth dependency
+  errors.py              # contract error format, exception handlers
+  models/                # data layer: one file per entity
+  migrations/            # data layer: Alembic env.py and versions/
   seed/                  # data layer: __main__.py
+  <feature>/             # router.py, service.py, schemas.py
+  ai/                    # only if AI features exist
+  external-services/     # only if an R-ID needs a third-party API (External services)
+  mcp-client/            # only if an R-ID needs MCP
+  mcp-server/            # only if an R-ID needs MCP
   tests/
+  alembic.ini            # script_location = migrations
   pyproject.toml
+  uv.lock
   Dockerfile
   .env.example
   README.md
 ```
+- `pyproject.toml`: `[tool.uv] package = false`; `[tool.uv.workspace] members` lists each `external-services/*`, `mcp-client`, `mcp-server` in use; pytest `pythonpath = ["."]`.
+- Top-level modules import by plain name (`from config import settings`). Run every command from `api/`.
 
 ## Backend: `go` (`api/`)
 - Go (latest stable), Echo v5 (`github.com/labstack/echo/v5`). Handlers take `*echo.Context`; do not copy v4 examples.
@@ -156,26 +242,28 @@ api/
 
 ```
 api/
-  cmd/api/main.go        # wiring and shutdown
-  internal/
-    config/              # only place that reads env
-    logging/             # only place that creates a logger
-    auth/                # hashing, tokens, middleware
-    httpx/               # contract error format, error handler
-    db/
-      db.go              # data layer: pool and migrate runner
-      queries/           # .sql files (backend-engineer)
-      gen/               # sqlc output (backend-engineer)
-    <feature>/           # handler.go, service.go, types.go
-    ai/                  # only if AI features exist
-  cmd/seed/main.go       # data layer
+  main.go                # wiring, subcommands serve | migrate | seed, graceful shutdown
+  config.go              # only place that reads env; one struct per infra dependency and external service
+  logger.go              # only place that creates the logger
+  database.go            # data layer: pool and migrate runner
+  auth/                  # hashing, tokens, middleware
+  httpx/                 # contract error format, error handler
+  queries/               # .sql files (backend-engineer)
+  gen/                   # sqlc output (backend-engineer)
   migrations/            # data layer: NNNNNN_name.up.sql and .down.sql
+  seed/                  # data layer: seed.Run(ctx, pool, mode)
+  <feature>/             # handler.go, service.go, types.go
+  ai/                    # only if AI features exist
+  external-services/     # only if an R-ID needs a third-party API (External services)
+  mcp-client/            # only if an R-ID needs MCP
+  mcp-server/            # only if an R-ID needs MCP
   sqlc.yaml
   go.mod
   Dockerfile
   .env.example
   README.md
 ```
+- Package `main` cannot be imported. Feature packages get what they need through constructors (`*slog.Logger`, the pool, `*gen.Queries`, their own options struct). They never read env.
 
 ## Web (`web/`), all stacks
 - Next.js (App Router), React, TypeScript
@@ -270,6 +358,7 @@ Use it only when an approved story needs one of these. Name the R-ID.
 ## AI features (every runtime)
 - Call the AI provider from the backend only. Never from web or mobile.
 - All AI code lives in the stack's `ai` folder. Nothing else imports the provider SDK.
+- `ai/` reaches outside MCP servers only through `mcp-client/`.
 - The key comes from env. Set a timeout and a retry limit.
 - Document ingestion and vector indexing: run via a CLI script or on startup. Never ingest bulk documents inside a live chat request handler.
 - Provider errors use the contract error format.
@@ -288,23 +377,23 @@ Use it only when an approved story needs one of these. Name the R-ID.
 
 ### `fastapi` (run in `api/`)
 - Install: `uv sync`
-- Run: `uv run uvicorn app.main:app --reload`
+- Run: `uv run uvicorn main:app --reload`
 - Test: `uv run pytest`
 - Lint: `uv run ruff check .` and `uv run ruff format --check .`
 - New migration: `uv run alembic revision --autogenerate -m "<message>"`
 - Apply migrations: `uv run alembic upgrade head`
 - Seed: `uv run python -m seed`
 
-### `go` (run in `api/`)
+### `go` (run in `api/`; several services: run at the repo root with `./<service>` in place of `.`)
 - Install: `go mod download`
 - Generate queries: `sqlc generate`
-- Run: `go run ./cmd/api`
+- Run: `go run . serve`
 - Test: `go test -race ./...`
 - Lint: `golangci-lint run` and `gofmt -l .` (must print nothing)
 - Build: `go build ./...`
 - New migration: `migrate create -ext sql -dir migrations -seq <name>`
-- Apply migrations: `migrate -path migrations -database "$DATABASE_URL" up`
-- Seed: `go run ./cmd/seed`
+- Apply migrations: `go run . migrate`
+- Seed: `go run . seed`
 
 ### Web (run in `web/`)
 - Install: `pnpm install`

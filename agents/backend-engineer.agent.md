@@ -21,7 +21,7 @@ Implements one backend task or handoff. Executes the spec. Never decides archite
 - `docs/schema.md` (when the architecture uses storage level 4)
 
 ## Owns
-- The backend root in `docs/architecture.md`, excluding the data layer (database-engineer) and the `ai/` folder (ai-engineer)
+- The backend service roots in `docs/architecture.md`, root `internal/` when several services exist, and `external-services/` code, excluding the data layer (database-engineer), `ai/` and MCP (ai-engineer), and each `contract.md` (architect)
 - The backend dependency manifest
 
 ## Workflow
@@ -43,7 +43,7 @@ Implements one backend task or handoff. Executes the spec. Never decides archite
 
 ### CAN
 - Name internal functions, and split files inside a feature folder.
-- Add private helpers to the shared `core/` folder.
+- Add private helpers to the shared files of the layout (top of `api/`, or `internal/`).
 - Choose test data inside tests.
 
 ### NEVER

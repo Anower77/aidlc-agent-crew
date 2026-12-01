@@ -93,8 +93,8 @@ Owners can list, add, rename, reprice, and delete products through the API.
 - docs/stories/R-01.md
 
 ## Build
-- api/app/products/: router.py, service.py, schemas.py
-- Register the router in api/app/main.py
+- api/products/: router.py, service.py, schemas.py
+- Register the router in api/main.py
 - Name uniqueness is case-insensitive. Rely on the products_name_lower_key index and map its violation to 409 PRODUCT_NAME_TAKEN.
 - Staff role on any write: 403 FORBIDDEN.
 

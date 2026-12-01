@@ -23,6 +23,7 @@ Implements one AI integration task or handoff. Executes the spec with the runtim
 
 ## Owns
 - The `ai/` folder inside the backend root in `docs/architecture.md`
+- `mcp-client/` and `mcp-server/` when `contracts/ai.md` names MCP
 
 ## Workflow
 ### Task

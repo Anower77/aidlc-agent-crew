@@ -19,7 +19,9 @@ Two tasks use this skill:
 - Multi-stage. Run as a non-root user. Expose the port in section 11.
 - `fastapi` and `django`: base `python:3.12-slim`. Copy `uv` from `ghcr.io/astral-sh/uv:<pinned>`. Copy `pyproject.toml` and `uv.lock` first, then `uv sync --frozen --no-dev`, then the code.
 - `django`: serve with `gunicorn`. Run `collectstatic` at build time.
-- `go`: build with `golang:<pinned>-alpine`, `CGO_ENABLED=0`. Build the api and seed binaries. Run on `alpine:<pinned>` (it has `wget` for the healthcheck).
+- `go`: build with `golang:<pinned>-alpine`, `CGO_ENABLED=0`. Build one binary with the `serve`, `migrate`, and `seed` subcommands. Copy `migrations/`. Run on `alpine:<pinned>` (it has `wget` for the healthcheck).
+- Several services sharing `internal/`: build context is the repo root, `dockerfile: <service>/Dockerfile`. Copy the root manifest and lock file, `internal/`, `external-services/`, MCP folders in use, and the service folder. Python: `uv sync --frozen --no-dev --package <service>`.
+- Python external services and MCP folders are uv workspace members. Copy them before `uv sync`.
 
 ### 3. Write the web Dockerfile
 - Multi-stage: install, build, run. Base: current Node LTS, major version pinned, `-alpine`.
@@ -28,7 +30,7 @@ Two tasks use this skill:
 - `NEXT_PUBLIC_API_URL` is baked in at build time. Pass it as a build arg from compose.
 - Run as a non-root user.
 
-### 4. Write `.dockerignore` per root
+### 4. Write `.dockerignore` per root (one at the repo root when the build context is the repo root)
 - `node_modules`, `.next`, `.venv`, `__pycache__`, `.env`, `.git`, `tests`, `*.db`
 
 ### 5. Write `compose.yaml` and the root `.env.example`
@@ -37,7 +39,8 @@ Two tasks use this skill:
 - `api`: build the backend root, `env_file: .env`, healthcheck on `/health`.
   - With `db`: `depends_on` db with `condition: service_healthy`.
   - Prototype: named volume for the SQLite file. `DATABASE_URL` points into it.
-  - Command: migrate, then seed, then serve, using the section 4 commands. Example (`fastapi`): `sh -c "alembic upgrade head && python -m seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"`.
+  - Command: migrate, then seed, then serve, using the section 4 commands. Example (`fastapi`): `sh -c "alembic upgrade head && python -m seed && uvicorn main:app --host 0.0.0.0 --port 8000"`. `go`: `sh -c "./api migrate && ./api seed && ./api serve"`.
+  - Several services: only the service named in section 11 as the migration owner migrates and seeds. The others `depends_on` it healthy.
   - `SEED_MODE`: `demo` for prototype, `reference` for `mvp` and `production`.
 - `web`: build the web root with the build arg, `depends_on` api healthy.
 - `caddy` (Deploy task, own server only): ports 80 and 443, `Caddyfile` sends the domain to `web` and `/api/*` to `api`, a volume for certificates.
