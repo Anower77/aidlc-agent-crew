@@ -21,6 +21,7 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - Steps are user actions, then checks on visible results. API-only: requests, then checks on responses.
 - Use the real running app. No mocks.
 - Fresh test data per run (unique emails). Clean up if it is easy.
+- Prototype: read facts from the Seed facts in `docs/schema.md`. Never assume seed rows that are not listed there.
 - Mobile screens: Playwright cannot run them. Write a short manual checklist in the report for the user. Test the mobile flows' API calls instead.
 
 ### 3. Run
@@ -29,11 +30,11 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - A failed test runs once more. Record both results. A pass on the second run counts as PASS and is marked `flaky`.
 - Stop the stack: `docker compose down`.
 - If the stack does not start, that is a FAIL. Send a handoff to devops-engineer.
-- Target `prototype` without compose: start the app the way the README says.
+- Docker not available: raise an `env` blocker (`skills/flow`). Never write a verdict for tests you did not run.
 
 ### 4. Report
 - Write `docs/test-report.md` in the Format below.
-- PASS: set the tested tasks to `done`.
+- PASS: set the tested tasks to `done` in `docs/tasks.md`.
 - FAIL: write one handoff per failure to the agent who must fix it (see `skills/handoff-report`). Leave failing tasks not `done`.
 
 ## Format: docs/test-report.md
@@ -42,7 +43,7 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - Verdict: PASS | FAIL
 - Stage: MVP | PROD
 - Date: <date>
-- Stack started with docker compose: yes | no | not applicable
+- Stack started with docker compose: yes | no
 
 ## Results
 - <test name> | Journey: J-01 | R-IDs: R-01 | PASS | FAIL | flaky | <note>
@@ -53,7 +54,7 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - Steps:
 - Expected:
 - Actual:
-- Responsible: backend-engineer | frontend-engineer | devops-engineer | ui-ux-designer | architect | product-owner
+- Responsible: database-engineer | backend-engineer | ai-engineer | frontend-engineer | devops-engineer | ui-ux-designer | architect | product-owner
 
 ## Manual checks for the user
 - <mobile or other things not run>

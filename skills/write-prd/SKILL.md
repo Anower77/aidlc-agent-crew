@@ -90,16 +90,12 @@ so that the product list matches what the shop sells.
 ```
 
 ## Fields
-| Field | Value | Meaning |
-|---|---|---|
-| Status | `DRAFT` | New or changed |
-| | `APPROVED` | The user approved it |
-| Stage | `MVP`, `PROD` | Release it belongs to |
-| Priority | `MUST`, `SHOULD` | Importance |
-| Source | `notes` | From the notes or the user |
-| | `proposed` | From product-owner, `PROD` only |
-| Extends | `-` or `R-NN` | Story this one adds to or replaces |
-| Platform | `android`, `ios`, `web`, `api-only` | One or more |
+- Status: `DRAFT` (new or changed) or `APPROVED` (the user approved it)
+- Stage: `MVP` or `PROD`, the release it belongs to
+- Priority: `MUST` or `SHOULD`
+- Source: `notes` (from the notes or the user) or `proposed` (from product-owner, `PROD` only)
+- Extends: `-` or `R-NN`, the story this one adds to or replaces
+- Platform: one or more of `android`, `ios`, `web`, `api-only`
 
 ## Rules
 
@@ -111,11 +107,9 @@ so that the product list matches what the shop sells.
 - For calculated results, state the formula, ties, missing input, and who sees them.
 - Use product language only. No endpoints, tables, frameworks, or screen names.
 
-| Wrong | Right |
-|---|---|
-| `POST /products` returns 201 | The product appears in the product list |
-| A row is saved in the products table | The product is still there after reopening the app |
-| The Dashboard screen shows a toast | The owner is told the product was saved |
+- Wrong: `POST /products` returns 201. Right: The product appears in the product list.
+- Wrong: A row is saved in the products table. Right: The product is still there after reopening the app.
+- Wrong: The Dashboard screen shows a toast. Right: The owner is told the product was saved.
 
 ### IDs and limits
 - IDs are `R-NN`, sequential across both stages. Never renumber or reuse.

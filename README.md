@@ -1,6 +1,6 @@
 # aidlc-agent-crew
 
-Eight working agents, an orchestrator, and sixteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
+Nine working agents, an orchestrator, and sixteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
 
 ## Quick Start Guide
 
@@ -46,12 +46,12 @@ Input: approve R-01, R-02
 ```
 
 ```text
-@backend-engineer
+@database-engineer
 Input: T-01
 ```
 
 ```text
-@frontend-engineer
+@backend-engineer
 Input: T-02
 ```
 
@@ -61,8 +61,13 @@ Input: T-03
 ```
 
 ```text
-@devops-engineer
+@frontend-engineer
 Input: T-04
+```
+
+```text
+@devops-engineer
+Input: T-05
 ```
 
 ```text
@@ -83,22 +88,25 @@ flowchart LR
   po[product-owner] --> approve[you approve]
   approve --> ux[ui-ux-designer]
   ux --> ad[architect: design]
-  ad --> be[backend-engineer]
+  ad --> db[database-engineer]
+  db --> be[backend-engineer]
+  db --> ai[ai-engineer]
   ad --> fe[frontend-engineer]
-  ad --> ai[ai-engineer]
   be --> do[devops-engineer]
-  fe --> do
   ai --> do
+  fe --> do
   do --> qa[qa-tester]
   qa --> as[architect: ship-check]
   as --> you[you deploy with docs/deploy.md]
 ```
 
 - Skip `ui-ux-designer` when the product has no UI.
+- Skip `database-engineer` when storage is below level 4 (no database).
 - Skip `backend-engineer` when no requirement needs an API.
 - Skip `ai-engineer` when no requirement needs AI or LLM features.
-- Skip `devops-engineer` for a `prototype`.
+- `devops-engineer` writes `compose.yaml` for every target, so `docker compose up` always starts the whole app. It writes `docs/deploy.md` for `mvp` and `production` only.
 - The next task is the lowest T-ID whose dependencies are finished.
+- Any agent that cannot finish returns its blockers in the RESULT block: a question for you, or a handoff to another agent. The orchestrator asks you every question.
 - On a QA `FAIL` or a ship `BLOCK`, run the agent named in the handoff, then QA again, then the ship check again.
 
 ## Layers
@@ -111,6 +119,7 @@ flowchart TD
     po["product-owner"]
     ux["ui-ux-designer"]
     arch["architect"]
+    db["database-engineer"]
     be["backend-engineer"]
     fe["frontend-engineer"]
     ai["ai-engineer"]
@@ -126,6 +135,7 @@ flowchart TD
     ai_contract["ai-contract"]
     task_breakdown["task-breakdown"]
     security_review["security-review"]
+    db_schema["db-schema"]
     backend_impl["backend-impl"]
     frontend_impl["frontend-impl"]
     ai_impl["ai-impl"]
@@ -135,6 +145,7 @@ flowchart TD
   orch --> po
   orch --> ux
   orch --> arch
+  orch --> db
   orch --> be
   orch --> fe
   orch --> ai
@@ -148,6 +159,7 @@ flowchart TD
   arch -.-> ai_contract
   arch -.-> task_breakdown
   arch -.-> security_review
+  db -.-> db_schema
   be -.-> backend_impl
   fe -.-> frontend_impl
   ai -.-> ai_impl
@@ -166,21 +178,24 @@ flowchart TD
 - Writes: `design/`
 ### architect (design)
 - Reads: approved PRD, `design/index.html`
-- Writes: `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`, `docs/tasks.md`, the project skeleton
+- Writes: `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`, `docs/tasks.md` (index), `docs/tasks/T-NN.md` (one spec per task), the project skeleton
+### database-engineer
+- Reads: its task spec, `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`
+- Writes: `docs/schema.md`, models, migrations, seed (demo data for prototypes, reference data for mvp and production)
 ### backend-engineer
-- Reads: your task, `docs/architecture.md`, `contracts/api.md`
-- Writes: the backend root (`api/`), excluding the `ai/` folder
+- Reads: its task spec, `docs/architecture.md`, `contracts/api.md`, `docs/schema.md`
+- Writes: the backend root (`api/`), excluding the data layer and the `ai/` folder
 ### ai-engineer
-- Reads: your task, `docs/architecture.md`, `contracts/ai.md`, `contracts/api.md`
+- Reads: its task spec, `docs/architecture.md`, `contracts/ai.md`, `contracts/api.md`, `docs/schema.md`
 - Writes: the `ai/` folder inside the backend root
 ### frontend-engineer
-- Reads: your task, `docs/architecture.md`, the screen HTML files under `design/`, `contracts/api.md`
+- Reads: its task spec, `docs/architecture.md`, the screen HTML files under `design/`, `contracts/api.md`
 - Writes: `web/` or `mobile/`
 ### devops-engineer
-- Reads: your task, `docs/architecture.md`, each root's `.env.example`
-- Writes: `compose.yaml`, `Dockerfile`s, root `.env.example`, `docs/deploy.md`
+- Reads: its task spec, `docs/architecture.md` section 11, each root's `.env.example`
+- Writes: `compose.yaml`, `Dockerfile`s, root `.env.example` (Compose task); `docs/deploy.md` (Deploy task)
 ### qa-tester
-- Reads: PRD, finished tasks, the running app (started with `docker compose`)
+- Reads: PRD, finished tasks, `docs/schema.md` seed facts, the running app (started with `docker compose`)
 - Writes: `tests/e2e/`, `docs/test-report.md`
 ### architect (ship-check)
 - Reads: `docs/test-report.md`
@@ -189,7 +204,7 @@ flowchart TD
 Any agent may also write `handoffs/H-NNN.md`.
 
 ## Is it enough for an MVP launch?
-- Covered: requirements, screens, stack, contract, backend, AI/LLM integration, frontend, Docker, end-to-end tests, security checklist, deploy steps.
+- Covered: requirements, screens, stack, contract, task specs, schema and seed data, backend, AI/LLM integration, frontend, Docker, end-to-end tests, security checklist, deploy steps.
 - Done by you: approving requirements, running the real deploy, DNS and domain, setting production secrets on the host, a restore test of your first backup.
 - Not covered: uptime monitoring, CI pipeline, analytics, legal pages. Add them as requirements when you need them.
 
@@ -197,8 +212,10 @@ Any agent may also write `handoffs/H-NNN.md`.
 ```
 docs/
   prd.md                  product brief and requirement index
-  prd/R-01.md             one file per requirement
-  tasks.md
+  stories/R-01.md         one file per requirement
+  tasks.md                task index and status
+  tasks/T-01.md           one technical spec per task
+  schema.md               tables, keys, indexes, seed facts
   architecture.md
   deploy.md
   test-report.md
@@ -229,11 +246,12 @@ prompt_log/               shared append-only daily logs
 - How one kind of file is written: its `skills/<name>/SKILL.md`, "Format"
 - Rules for everyone: `AGENTS.md`
 - Prompt log: `prompt_log/` (shared append-only daily logs; every agent records its input)
-- Adding an agent: copy an agent file, add it to `AGENTS.md`, the orchestrator's tools and Next step list, and `skills/handoff-report`.
+- Adding an agent: copy an agent file, add it to `AGENTS.md`, the orchestrator's tools, `skills/task-breakdown` owners, and `skills/handoff-report`.
 
 ## This repo
 ```
 AGENTS.md                          rules every agent reads
-agents/<role>.agent.md             one role: requires, owns, workflow, MUST, NEVER
+agents/<role>.agent.md             one role: inputs, requires, owns, workflow, MUST, CAN, NEVER, done when
 skills/<name>/SKILL.md             how that role does one kind of work
+templates/                         the structure every agent and skill file follows
 ```

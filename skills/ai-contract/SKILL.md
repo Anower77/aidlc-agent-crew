@@ -23,6 +23,7 @@ Output: `contracts/ai.md`. Used by the architect.
 
 ### 3. Write the header, memory, and backend interface
 - Use the Header format below.
+- Set `Runtime` from `skills/stack-defaults`, AI runtime. Name the R-IDs behind anything other than `direct`.
 - Define the conversation memory mode (stateless or sliding window).
 - Define the exact backend integration callable signature so backend-engineer can wire the endpoint without editing the AI folder.
 
@@ -36,12 +37,18 @@ Output: `contracts/ai.md`. Used by the architect.
 - Only when at least one R-ID uses `rag`.
 - Use the Retrieval format below.
 
-### 6. Query generation (optional later path)
+### 6. Write the workflow graph (runtime `langgraph` or `langgraph+langchain`)
+- Use the Workflow graph format below. One block per workflow.
+- Every node, edge condition, and interrupt names the R-ID that needs it.
+- `contracts/api.md` gets the matching endpoints: start a run, send a human decision, read a run's state.
+
+### 7. Query generation (optional later path)
 - Do not write this section unless the user explicitly asks for generated queries.
 - Query generation is not the default.
 - When the user asks, use the Query generation format below.
 
-### 7. Check it
+### 8. Check it
+- `Runtime` is set. A workflow graph exists if, and only if, the runtime uses `langgraph`.
 - Every AI-related R-ID is listed in the Capability map.
 - Each AI task is one tool.
 - Backend integration interface defines the exact file, function name, and signature.
@@ -60,6 +67,7 @@ Output: `contracts/ai.md`. Used by the architect.
 # AI Contract
 - Provider: <from architecture, e.g. OpenAI, Anthropic, Google>
 - Model: <from architecture, e.g. gpt-4o, claude-sonnet-4-20250514>
+- Runtime: <direct | langgraph | langgraph+langchain> - <R-IDs and reason, or "default">
 - Backend module: <ai folder path, e.g. api/app/ai/>
 - Chat endpoint: <the API endpoint that receives user messages, e.g. POST /v1/chat>
 - Auth: <same as API contract auth>
@@ -113,6 +121,32 @@ Output: `contracts/ai.md`. Used by the architect.
 - Grounding: <exact rule, e.g. answer strictly from retrieved context; state "I do not have enough information" if missing; cite document title>
 ```
 
+## Format: workflow graph
+Only for runtime `langgraph` or `langgraph+langchain`.
+```
+## Workflow: refund_request
+- R-IDs: R-07, R-08
+- Entrypoint: <file and callable, e.g. api/app/ai/graphs/refund.py start_refund(thread_id: str, message: str) -> dict>
+- State:
+  - order_id: string, optional
+  - reason: string, optional
+  - decision: approve | reject, optional
+  - status: collecting | reviewing | done
+- Nodes:
+  - collect: asks for missing order_id or reason (R-07)
+  - check_policy: calls tool get_order (R-07)
+  - human_review: interrupt; staff approve or reject (R-08)
+  - finish: writes the refund and replies (R-08)
+- Edges:
+  - start -> collect
+  - collect -> collect when order_id or reason is missing, else -> check_policy
+  - check_policy -> human_review
+  - human_review -> finish
+- Interrupts: human_review waits for POST /v1/refunds/{thread_id}/decision
+- Checkpointer: <postgres | sqlite>, thread_id = <what one thread is, e.g. one refund request>
+- Recursion limit: 25
+```
+
 ## Format: query generation
 Optional later path. Do not write this section unless the user explicitly asks for generated queries.
 ```
@@ -148,5 +182,6 @@ Optional later path. Do not write this section unless the user explicitly asks f
 - Send database rows to the model.
 - Write the query generation section unless the user explicitly asks for generated queries.
 - Add an external vector database when PostgreSQL (pgvector) or SQLite already exists.
+- Choose `langgraph` for a Q&A bot with no workflow signal.
 - Allow write queries in the query generation section.
 - Expose sensitive tables (users, sessions, tokens) to query generation.

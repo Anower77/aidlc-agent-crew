@@ -9,29 +9,32 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 
 ## Steps
 ### 1. Read
-- Set your task `in-progress`.
+- Read `docs/tasks/T-NN.md`. It names everything else you read.
 - Read `docs/architecture.md`: layout, commands, error format, logging.
-- Read only your task's endpoints in `contracts/api.md`.
+- Read only the endpoints the spec names in `contracts/api.md`.
+- Read only the tables the spec names in `docs/schema.md`.
 - If your endpoint calls AI, read the Backend integration interface in `contracts/ai.md`.
 
 ### 2. Plan the files
-- Task title has `Foundation`: build `core/config.py`, `core/logging.py`, `core/errors.py`, `core/security.py`, `db/session.py`, and `GET /health`.
-- Every task: one folder per feature with `router.py`, `service.py`, `schemas.py`, `models.py`.
+- Task title has `Foundation`: build `core/config.py`, `core/logging.py`, `core/errors.py`, `core/security.py`, and `GET /health`. Use the session from the data layer.
+- Every task: the files listed under Build in the spec. Default: one folder per feature with `router.py`, `service.py`, `schemas.py`.
+- Models, migrations, and seed belong to database-engineer. Import the models. Never write them.
 
 ### 3. Build in this order
-- Models, then one Alembic migration.
 - Schemas that mirror the contract exactly.
 - Service with the logic. For AI endpoints, invoke the callable specified in `contracts/ai.md`.
 - Router that only parses, validates, calls the service, and responds.
 
 ### 4. Test
 - Per endpoint: one success test, one validation-failure test, and one auth-failure test if the endpoint is protected.
-- Tests run on SQLite via the `DATABASE_URL` env var.
+- One test per Acceptance line of the spec.
+- Tests run on SQLite via the `DATABASE_URL` env var, with migrations applied. `go`: use the target's engine.
 
 ### 5. Check
 - Run the lint and test commands from `docs/architecture.md`.
 - Start the server and call `/health`.
 - Tick the Done checklist.
+- Never mark `built` with a failing command. Fix it, or raise a blocker (`skills/flow`).
 
 ## Endpoint rules
 - Path, method, fields, response shape, and status codes match the contract.
@@ -44,9 +47,12 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 
 ## When something is wrong
 - The frontend sends bad data: return the contract validation error. Send a handoff to frontend-engineer.
-- The contract is wrong or incomplete: send a handoff to architect. If it stops you, set the task `blocked`.
+- The contract or the task spec is wrong or incomplete: send a handoff to architect.
+- A table or column you need is missing or wrong in `docs/schema.md`: send a handoff to database-engineer.
+- If it stops you, set the task `blocked` (`skills/flow`, Blockers).
 
 ## Done checklist
+- Every Acceptance line of the spec passes.
 - Endpoints match the contract.
 - Validation and error format are correct.
 - Config and logger are used through `core/`.
@@ -56,7 +62,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 
 ## MUST
 - Keep handlers thin.
-- Run migrations in tests and in the server start.
+- Apply migrations in tests.
 
 ## NEVER
 - Change the contract or invent behavior.

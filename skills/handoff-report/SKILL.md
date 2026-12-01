@@ -15,7 +15,10 @@ description: The one format for asking another agent to act. Used by every agent
 - One problem per handoff.
 
 ### 3. Block your task if needed
-- Set it `blocked` and add `[H-NNN]` to its title.
+- Set it `blocked` in `docs/tasks.md` and add `[H-NNN]` after its title.
+
+### 4. Report it
+- List it under `Handoffs` in your RESULT block. If it stops you, name it in `Next` (`skills/flow`).
 
 ## Format
 ```
@@ -44,9 +47,9 @@ description: The one format for asking another agent to act. Used by every agent
 - Backend response or validation differs from the contract: backend-engineer
 - Frontend sends data that breaks the contract, or the UI differs from the design: frontend-engineer
 - AI tool or LLM integration differs from the AI contract, or query generation is wrong: ai-engineer
+- Table, column, key, index, migration, or seed data missing or wrong against `docs/schema.md` or the contract: database-engineer
 - Docker, compose, deploy, or env problem: devops-engineer
-- Contract wrong or incomplete, or architecture problem: architect
-- AI contract wrong or incomplete: architect
+- API contract, AI contract, task spec, or architecture wrong or incomplete: architect
 - Requirement unclear, missing, or contradictory: product-owner
 - Screen missing or wrong: ui-ux-designer
 
@@ -56,7 +59,7 @@ description: The one format for asking another agent to act. Used by every agent
 - Remove `[H-NNN]` from the blocked task title.
 
 ## MUST
-- Name the source of truth under Expected (`contracts/api.md`, `docs/stories/R-NN.md`, `design/...`).
+- Name the source of truth under Expected (`contracts/api.md`, `docs/schema.md`, `docs/tasks/T-NN.md`, `docs/stories/R-NN.md`, `design/...`).
 - Be concrete: endpoint, field, status code, file path, screen.
 
 ## NEVER

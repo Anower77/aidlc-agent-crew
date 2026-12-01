@@ -54,12 +54,18 @@ Run only after `docs/test-report.md` says PASS. Output: `docs/ship-report.md`.
 - (H) CORS is not a wildcard in the production config.
 - (H) The dependency audit shows no critical or high issues. Run `pnpm audit` and `uv run pip-audit` (or the stack's equivalent).
 
-### Containers (target `mvp` or `production`)
+### Data (storage level 4)
+- (H) Every table in `docs/schema.md` exists in the migrations, and the reverse.
+- (H) Target `mvp` or `production`: the production config does not use `SEED_MODE=demo`.
+- (M) API-exposed ids are UUIDv7, or `docs/schema.md` records why not.
+- (M) Every foreign key has an index.
+
+### Containers
 - (H) `compose.yaml` and the Dockerfiles hold no secrets.
 - (H) The db port is not published to the internet.
 - (M) Image tags are pinned. No `latest`. Containers run as non-root.
 - (H) `docs/test-report.md` shows the stack started with `docker compose up`.
-- (M) `docs/deploy.md` has run, deploy, backup and restore, update, and roll back steps.
+- (M) Target `mvp` or `production`: `docs/deploy.md` has run, deploy, backup and restore, update, and roll back steps.
 
 ### Readiness
 - (M) The README explains how to run locally and in production.

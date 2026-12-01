@@ -9,10 +9,10 @@ Examples use the default stack (Next.js for `web/`, Expo for `mobile/`). If `doc
 
 ## Steps
 ### 1. Read
-- Set your task `in-progress`.
+- Read `docs/tasks/T-NN.md`. It names everything else you read.
 - Read `docs/architecture.md`: layout, commands, auth storage.
-- Read the matching screen HTML file under `design/`. `design/index.html` lists them.
-- Read your task's endpoints in `contracts/api.md`, if the contract exists.
+- Read the screen files under `design/` that the spec names.
+- Read the endpoints the spec names in `contracts/api.md`, if the contract exists.
 
 ### 2. Plan the files
 - Task title has `Foundation`: build `lib/config.ts`, `lib/logger.ts`, `lib/api/` client, and `lib/auth/`.
@@ -39,8 +39,11 @@ Examples use the default stack (Next.js for `web/`, Expo for `mobile/`). If `doc
   - Do not adapt the frontend to it.
   - Send a handoff to backend-engineer with expected, actual, and steps.
   - If the contract itself looks wrong, send it to architect instead.
+- A screen is missing or contradicts the story: send a handoff to ui-ux-designer.
+- If it stops you, set the task `blocked` (`skills/flow`, Blockers).
 
 ## Done checklist
+- Every Acceptance line of the spec passes.
 - Screens match the design.
 - Only contract endpoints are called.
 - Loading, empty, and error states are handled.

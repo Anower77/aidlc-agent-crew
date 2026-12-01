@@ -13,15 +13,19 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Fill every section. Write `none` or `n/a` instead of leaving one empty.
 ### 2. Copy from stack-defaults
 - Section 3: the layout of each root you use, including a `Dockerfile` in every backend and web app root.
-- Section 4: the commands of each root you use.
+- Section 4: the commands of each root you use, including the seed command when storage is level 4.
+- Section 11: the services of the target from `skills/stack-defaults`, Containers.
 ### 3. Check the list
 - One stack choice per layer.
-- Data model lists entities only.
+- Data model lists entities, relations, and R-IDs only. Columns belong to `docs/schema.md`.
+- Section 11 names every service with its port, env vars, healthcheck, and start command.
 - Auth, error format, logging format, config rule are written.
 - How to run locally is written.
 ### 4. Build the skeleton (first design only)
 - Create folders, config stubs, `.env.example`, README stubs.
-- Backend: `app/core/config.py` and `app/core/logging.py` stubs that load and log correctly.
+- Create each root's dependency manifest with the stack's base packages from `skills/stack-defaults`, plus the database driver, ORM or query tool, migration tool, and UUIDv7 package when storage is level 4.
+- Backend: the config and logging stubs of the stack (`fastapi`: `app/core/config.py`, `app/core/logging.py`) that load and log correctly.
+- No Dockerfile or `compose.yaml`. devops-engineer writes them in the Compose task.
 - Later designs add only what new requirements need.
 
 ## Format
@@ -40,21 +44,24 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Mobile:
 - Database:
 - Auth:
-- AI provider: <name, or none>
+- AI provider: <name and model, or none>
+- AI runtime: <direct | langgraph | langgraph+langchain, or none> - <R-IDs if not direct>
 - Containers and hosting:
 
 ## 3. Repo layout
 - Backend root: <folder, or none>
 - Web root: <folder, or none>
 - Mobile root: <folder, or none>
-- Dockerfiles: <one per backend and web app root, or none>
+- Dockerfiles: <one per backend and web app root, written by devops-engineer, or none>
 <tree and layout rules>
 
 ## 4. Commands
 - <install, run, test, lint, build for each root>
 
 ## 5. Data model
-- <Entity>: <field: type, field: type> - <notes>
+- Storage level 4 only. Columns, keys, and indexes: `docs/schema.md` (database-engineer).
+- <Entity>: <one-line meaning> - R-IDs - relations (<Entity> has many <Entity>)
+- Owner of user data: <which entity holds user_id, or none>
 
 ## 6. Auth
 - Sign-in:
@@ -86,10 +93,16 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Required variables: listed in each root's `.env.example`.
 - Secrets are never committed.
 
-## 11. Run and deploy
+## 11. Runtime services
+- One `compose.yaml` at the repo root starts every service below. Every target.
+- <service>: <image or build root> - port <n> - env: <VARS> - health: <check> - start: <command>
+- db (mvp, production): postgres:18 - no published port - health: pg_isready
+- api: build api/ - port 8000 - env: DATABASE_URL, SECRET_KEY, CORS_ORIGINS, SEED_MODE - health: GET /health - start: migrate, seed, serve
+- web: build web/ - port 3000 - env: NEXT_PUBLIC_API_URL - health: GET /
+- Prototype SQLite: a named volume holds the database file.
 - Local: `docker compose up --build`
-- Host: <answer from the user>
-- Steps: `docs/deploy.md` (devops-engineer writes it)
+- Host: <answer from the user, or local only for prototype>
+- Steps: `docs/deploy.md` (devops-engineer, Deploy task)
 
 ## 12. Limits
 - What is faked, lost, or breaks. In the client's language.

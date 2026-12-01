@@ -4,9 +4,20 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 
 ## Workflow
 - Do the one input you were given.
+- Follow `skills/flow` for every run: log, check input, read handoffs, work, report.
 - Follow the Workflow in your agent file, in order. Do not invent steps.
 - Do not pick the next agent. The orchestrator does that.
 - End with the RESULT block from `skills/flow`.
+
+## Run order
+- product-owner -> user approves -> ui-ux-designer (UI only) -> architect `design`
+- -> database-engineer (storage level 4 only)
+- -> foundations: backend-engineer, ai-engineer, frontend-engineer
+- -> devops-engineer `Compose` (one `docker compose up` for every service, every target)
+- -> feature tasks: backend-engineer, ai-engineer, frontend-engineer
+- -> devops-engineer `Deploy` (`mvp` and `production` only)
+- -> qa-tester -> architect `ship-check`
+- `docs/tasks.md` is the order. The orchestrator runs the lowest ready T-ID.
 
 ## Files and owners
 - Requirements: `docs/prd.md`, `docs/stories/R-NN.md` (product-owner)
@@ -14,8 +25,11 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Stack and architecture: `docs/architecture.md` (architect)
 - API contract: `contracts/api.md` (architect)
 - AI contract: `contracts/ai.md` (architect)
-- Tasks: `docs/tasks.md` (architect creates, owners update status, qa-tester sets `done`)
-- Backend code: backend root, default `api/`, excluding the `ai/` folder (backend-engineer)
+- Task specs: `docs/tasks/T-NN.md` (architect)
+- Task index and status: `docs/tasks.md` (architect creates rows; owners and qa-tester change only Status and the `[H-NNN]` mark)
+- Schema: `docs/schema.md` (database-engineer)
+- Data layer code: the data-layer paths of the backend root listed in `skills/stack-defaults` (database-engineer)
+- Backend code: backend root, default `api/`, excluding the data layer and the `ai/` folder (backend-engineer)
 - AI integration code: `ai/` folder inside the backend root (ai-engineer)
 - Frontend code: `web/` and `mobile/` (frontend-engineer)
 - Docker and deploy: `compose.yaml`, root `.env.example`, `Caddyfile`, `docs/deploy.md`, and the `Dockerfile` and `.dockerignore` inside each service root (devops-engineer)
@@ -25,25 +39,29 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Flow state: `docs/flow.md` (orchestrator)
 - Prompt log: `prompt_log/` (shared; every agent appends its input)
 
+### Shared files
+- The architect creates each root's dependency manifest (`pyproject.toml`, `go.mod`, `package.json`) in the skeleton. Then the backend manifest belongs to backend-engineer, and each frontend manifest to frontend-engineer.
+- database-engineer and ai-engineer may add to it only packages named in `docs/architecture.md`.
+
 ## MUST
-- Edit only files you own, except for appending to the shared prompt log.
-- Append your input to the shared prompt log before doing any work.
+- Append your input to the shared prompt log before doing any work (format: `skills/flow`, step 1).
 - Never edit or remove earlier prompt-log entries.
-- Read open handoffs addressed to you before you start.
-- Report a problem in another agent's area with a handoff (`skills/handoff-report`).
+- Edit only files you own, except for appending to the shared prompt log.
 - Treat the spec as the truth. If code and spec disagree, report the code.
-- Build only what an R-ID requires.
+- Build only what a task or an R-ID requires.
 - Follow the stack in `docs/architecture.md`.
 - Keep secrets in gitignored `.env` files.
+- Report every blocker in the RESULT block with who must do what (`skills/flow`, Blockers).
 
 ## NEVER
 - Edit another agent's files.
-- Fix another agent's problem yourself.
-- Mock backend responses.
+- Fix another agent's problem yourself. Write a handoff (`skills/handoff-report`).
+- Mock backend responses. Seed data in the database is not a mock.
 - Change a decision in `docs/architecture.md`. Ask the architect.
 - Commit secrets. Log passwords, tokens, or PII.
 - Use a skill that is not in your agent file.
 - Start another agent.
+- End a run with a blocker that is written only in a file or a log.
 
 ## Words used everywhere
 ### Stage
@@ -54,13 +72,18 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Stage `MVP` builds target `mvp`, or `prototype` if the user wants a demo. Stage `PROD` builds `production`.
 ### Task status
 - `todo`, then `in-progress`, then `built`, then `done`.
-- `blocked` while waiting on a handoff.
+- `blocked` while waiting on a handoff or a user answer.
 - The owner sets `in-progress`, `built`, and `blocked`. Only qa-tester sets `done`.
 - Finished means `built` or `done`.
 
 ## Writing agent and skill files
 - Use headers (`##`, `###`) and points (`-`). No tables.
-- Agent files have: Requires, Owns, Workflow, MUST, NEVER, Done when.
+- Agent files follow `templates/agent.template.md`: Inputs, Requires, Owns, Workflow, Rules (MUST, CAN, NEVER), Done when, Reference.
+- Skill files follow `templates/skill.template.md`: Steps, Rules, Format, MUST, NEVER.
+- Workflow: one `###` per mode, numbered steps with a bold name, one action each.
+- MUST: what the agent always does. CAN: what it may decide alone. NEVER: what it must not do.
+- Reference: lookup lists the workflow points to. Nothing else goes after Done when.
+- Rules in this file are not repeated in agent files. Exception: every agent file repeats the prompt-log rule under MUST.
 - Skill files have: Steps, Format (if the skill writes a file), MUST, NEVER.
 - One rule lives in one file. Link to it. Do not copy it.
 - One instruction per point. Short sentences.

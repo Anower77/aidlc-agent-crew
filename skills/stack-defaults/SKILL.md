@@ -11,12 +11,20 @@ No backend stack is the default for all projects. Choose from the requirements.
 
 ## Choose the backend
 
-| | `django` | `fastapi` | `go` |
-|---|---|---|---|
-| Best for | Data-heavy business apps | AI and API-first services | High-traffic, concurrent, real-time apps |
-| Examples | School or clinic management, CRM, inventory, CMS | AI assistant, document processing, integration API | Ride-sharing, dispatch, chat, live bidding, device telemetry |
-| Strength | Built-in admin, auth, permissions, ORM, migrations | Python AI libraries, streaming, typed schemas, small codebase | Cheap concurrency, low latency, small deployable binary |
-| Cost | Heavier for a small API; weaker fit for many live connections | Admin, auth, and permissions are assembled by hand | More code per feature; no built-in admin or auth |
+### `django`
+- Best for: data-heavy business apps (school or clinic management, CRM, inventory, CMS)
+- Strength: built-in admin, auth, permissions, ORM, migrations
+- Cost: heavier for a small API; weaker fit for many live connections
+
+### `fastapi`
+- Best for: AI and API-first services (AI assistant, document processing, integration API)
+- Strength: Python AI libraries, streaming, typed schemas, small codebase
+- Cost: admin, auth, and permissions are assembled by hand
+
+### `go`
+- Best for: high-traffic, concurrent, real-time apps (ride-sharing, dispatch, chat, live bidding, telemetry)
+- Strength: cheap concurrency, low latency, small deployable binary
+- Cost: more code per feature; no built-in admin or auth
 
 ### Signals
 **`go`**
@@ -41,9 +49,10 @@ The numbers are starting thresholds, not benchmarks. Tune them from real project
 ### Rules, in order
 1. The user named a stack: use it. If a requirement conflicts with it, say so once and ask.
 2. Code already exists: keep its stack. Propose a switch only if it cannot meet a requirement.
-3. Any `go` signal backed by a requirement or user answer: recommend `go`.
-4. Otherwise, two or more `django` signals: recommend `django`. If Python AI work is also core, keep `django` and put the AI code in `api/ai/`.
-5. Otherwise: recommend `fastapi`.
+3. AI runtime is `langgraph` or `langgraph+langchain` (AI runtime below): the backend must be Python. Recommend `fastapi`, or `django` with two or more `django` signals. If a `go` signal also exists, ask: Python only, or `go` plus a separate Python AI service.
+4. Any `go` signal backed by a requirement or user answer: recommend `go`.
+5. Otherwise, two or more `django` signals: recommend `django`. If Python AI work is also core, keep `django` and put the AI code in `api/ai/`.
+6. Otherwise: recommend `fastapi`.
 
 - Judge load by what the requirements say the product must reach, not by its category or by hope. A ride-sharing demo for one campus may not need `go`; say so.
 - Changing backend language later is a rewrite. If a higher target is planned, weigh its load now.
@@ -83,7 +92,10 @@ api/
   config/                # settings.py (only place that reads env), urls.py, wsgi.py
   apps/
     core/                # logging, permissions, contract error format
-    <feature>/           # models.py, serializers.py, services.py, views.py, urls.py, admin.py, migrations/
+    <feature>/           # serializers.py, services.py, views.py, urls.py, admin.py
+      models.py          # data layer
+      migrations/        # data layer
+    seed/                # data layer: management/commands/seed.py
   ai/                    # only if AI features exist
   tests/
   manage.py
@@ -111,12 +123,14 @@ api/
       logging.py         # only place that creates a logger
       security.py        # hashing, tokens, auth dependency
       errors.py          # contract error format, exception handlers
-    db/
+    db/                  # data layer
       session.py         # engine and session
       base.py            # declarative base
-    <feature>/           # router.py, service.py, schemas.py, models.py
+      models/            # one file per entity
+    <feature>/           # router.py, service.py, schemas.py
     ai/                  # only if AI features exist
-  alembic/
+  alembic/               # data layer
+  seed/                  # data layer: __main__.py
   tests/
   pyproject.toml
   Dockerfile
@@ -128,15 +142,15 @@ api/
 - Go (latest stable), Echo v5 (`github.com/labstack/echo/v5`). Handlers take `*echo.Context`; do not copy v4 examples.
 - No built-in admin: staff screens are routes in `web/`.
 - Modules: commit `go.mod` and `go.sum`
-- Database: PostgreSQL, `pgx/v5` pool (`pgxpool`)
-- Queries: `sqlc` with `sql_package: "pgx/v5"`. Never edit generated code.
+- Database: PostgreSQL with `pgx/v5` pool (`pgxpool`). Prototype: SQLite with `modernc.org/sqlite`.
+- Queries: `sqlc`, engine matching the database (`sql_package: "pgx/v5"` for PostgreSQL). Never edit generated code.
 - Migrations: `golang-migrate`. `sqlc` reads the same `migrations/` folder.
 - Config: standard library, read in one package
 - Logging: `log/slog`
 - Validation: `go-playground/validator`
 - Auth: `alexedwards/argon2id`, JWT (`golang-jwt/jwt/v5`)
 - WebSocket (only if required): `coder/websocket`
-- Tests: `testing` and `httptest`; database tests use real PostgreSQL in Docker. Lint: `golangci-lint`, `gofmt`
+- Tests: `testing` and `httptest`; database tests use the target's engine (PostgreSQL in Docker for `mvp` and `production`). Lint: `golangci-lint`, `gofmt`
 - Every database and network call takes a `context` with a timeout.
 - No unbounded goroutines or channels. Shut down gracefully.
 
@@ -149,11 +163,13 @@ api/
     auth/                # hashing, tokens, middleware
     httpx/               # contract error format, error handler
     db/
-      queries/           # .sql files
-      gen/               # sqlc output
+      db.go              # data layer: pool and migrate runner
+      queries/           # .sql files (backend-engineer)
+      gen/               # sqlc output (backend-engineer)
     <feature>/           # handler.go, service.go, types.go
     ai/                  # only if AI features exist
-  migrations/            # NNNNNN_name.up.sql and .down.sql
+  cmd/seed/main.go       # data layer
+  migrations/            # data layer: NNNNNN_name.up.sql and .down.sql
   sqlc.yaml
   go.mod
   Dockerfile
@@ -205,19 +221,53 @@ mobile/
 ```
 
 ## Database
-- `mvp` and `production`: PostgreSQL in Docker with a named volume.
-- `prototype`: `django` and `fastapi` use SQLite; `go` uses PostgreSQL (`sqlc` queries are written for one engine). Browser storage when there is no backend.
+- `mvp` and `production`: PostgreSQL 18 in Docker with a named volume.
+- `prototype`: SQLite for every stack, file in a Docker named volume. Browser storage when there is no backend.
+- Moving a `go` prototype to `mvp` rewrites migrations and sqlc queries for PostgreSQL. Record it in the Upgrade path.
+- Schema, keys, migrations, and seed rules: `skills/db-schema`.
+- Data layer (owned by database-engineer): the paths marked `data layer` in the layouts above.
+- UUIDv7 package: Python 3.14+ uses the standard library, earlier Python uses `uuid-utils`; Go uses `github.com/google/uuid`.
 - `django` and `fastapi` models use portable column types, so API tests can run on SQLite. If a requirement needs a PostgreSQL feature, test on PostgreSQL.
 - PostGIS only when an R-ID needs location queries.
 - `pgvector` only when an R-ID needs vector embeddings or RAG retrieval. In SQLite (`prototype`), use `sqlite-vec` or in-memory cosine similarity.
 
 ## Containers
 - Docker and Docker Compose. `compose.yaml` at the repo root. Details: `skills/docker-deploy`.
-- Services: `db`, `api`, `web`.
-- Migrations run before `api` serves requests.
+- One `compose.yaml` for every target, prototype included.
+- Services: `db` (`mvp` and `production` only), `api`, `web`. Mobile is not containerized.
+- Migrations, then the seed, run before `api` serves requests.
 - Add `caddy` (HTTPS) only when the user hosts on their own server. A managed host gives HTTPS itself.
 
-## AI features (only when a requirement needs them)
+## AI runtime (only when a requirement needs AI)
+Pick the smallest runtime that meets the stories. Record it and its R-IDs in `docs/architecture.md` and `contracts/ai.md`.
+
+### `direct` (default)
+- The provider's official SDK and our own short tool-calling loop. Works in every stack.
+- Fits: Q&A bots that answer business questions from the database, a spreadsheet, or documents (`tool-call`, `rag`, `text-only`).
+- Fits: one user message in, one answer out, with at most 5 tool calls in between.
+- Chat history (stateless or a sliding window) does not need a framework.
+- Spreadsheets: import them into the database in the seed or an ingest command, then use `tool-call`. Read the file directly only when it changes between requests.
+- Documents: parse with a plain library (`pypdf`, `python-docx`, `openpyxl`). No LangChain.
+- Packages: Python `openai`, `anthropic`, or `google-genai`; Go `github.com/openai/openai-go` or `github.com/anthropics/anthropic-sdk-go`.
+
+### `langgraph`
+Use it only when an approved story needs one of these. Name the R-ID.
+- A workflow: several steps where later steps depend on earlier results, and the path branches or loops (triage, then collect missing info, then draft, then review, then send).
+- Workflow state that must survive between user messages or a server restart, beyond chat history (a case that moves through stages).
+- A human approves or edits mid-run, and the run resumes from that point.
+- A run that outlives one HTTP request, or must retry one step without redoing earlier steps.
+- Several specialised agents that hand work to each other.
+- Not signals: picking a tool, RAG, chat history, streaming, a bounded tool loop.
+- Python only. Packages: `langgraph`, plus `langgraph-checkpoint-postgres` (`mvp`, `production`) or `langgraph-checkpoint-sqlite` (`prototype`). The checkpointer uses the project database.
+- Nodes call the provider SDK directly.
+
+### `langgraph+langchain`
+- `langgraph`, plus LangChain components the workflow needs and would otherwise rebuild.
+- Fits: loaders for many document formats, text splitters, vector store retrievers, swapping providers behind one model interface, structured output parsing across providers.
+- Packages: `langchain-core`, `langchain-text-splitters`, `langchain-<provider>` (`langchain-openai`, `langchain-anthropic`), and `langchain-community` only for a named loader or store.
+- Never add LangChain only to call one model.
+
+## AI features (every runtime)
 - Call the AI provider from the backend only. Never from web or mobile.
 - All AI code lives in the stack's `ai` folder. Nothing else imports the provider SDK.
 - The key comes from env. Set a timeout and a retry limit.
@@ -234,6 +284,7 @@ mobile/
 - Lint: `uv run ruff check .` and `uv run ruff format --check .`
 - New migration: `uv run python manage.py makemigrations`
 - Apply migrations: `uv run python manage.py migrate`
+- Seed: `uv run python manage.py seed`
 
 ### `fastapi` (run in `api/`)
 - Install: `uv sync`
@@ -242,6 +293,7 @@ mobile/
 - Lint: `uv run ruff check .` and `uv run ruff format --check .`
 - New migration: `uv run alembic revision --autogenerate -m "<message>"`
 - Apply migrations: `uv run alembic upgrade head`
+- Seed: `uv run python -m seed`
 
 ### `go` (run in `api/`)
 - Install: `go mod download`
@@ -252,6 +304,7 @@ mobile/
 - Build: `go build ./...`
 - New migration: `migrate create -ext sql -dir migrations -seq <name>`
 - Apply migrations: `migrate -path migrations -database "$DATABASE_URL" up`
+- Seed: `go run ./cmd/seed`
 
 ### Web (run in `web/`)
 - Install: `pnpm install`
@@ -272,7 +325,8 @@ mobile/
 - End-to-end tests (run in `tests/e2e/`): `pnpm exec playwright test`
 
 ## Env variable names
-- api: `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS`
+- api: `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS`, `SEED_MODE` (`demo`, `reference`, or `off`)
+- api, admin-created accounts only: `ADMIN_EMAIL`, `ADMIN_PASSWORD`
 - api, `django` only: `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`
 - web: `NEXT_PUBLIC_API_URL`
 - mobile: `EXPO_PUBLIC_API_URL`

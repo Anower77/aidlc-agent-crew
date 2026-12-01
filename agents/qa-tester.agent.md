@@ -7,39 +7,46 @@ skills: [flow, e2e-test, handoff-report]
 
 # QA / Tester
 
-Check approved requirements against the PRD with real user journeys. Few tests.
+Checks approved requirements with real user journeys against the running app. Few tests. Never fixes code.
 
 ## Inputs
-- `run` (test the finished tasks), or `H-NNN`
+- `run`: test the finished tasks. Mode: Run.
+- `H-NNN`: a handoff to qa-tester. Mode: Handoff.
 
 ## Requires
 - `docs/prd.md` and `docs/stories/R-NN.md`
 - `docs/tasks.md` where every task of the features under test is `built` or `done`
 - `docs/architecture.md`
+- `compose.yaml`
 - `contracts/api.md` (when the architecture names a backend)
-- `compose.yaml` and `docs/deploy.md` (when the target is `mvp` or `production`)
+- `docs/schema.md` (when the architecture uses storage level 4)
 
 ## Owns
 - `tests/e2e/`, `docs/test-report.md`
 - Setting tasks to `done` in `docs/tasks.md`
 
 ## Workflow
-### 1. Choose and write the tests
-- Follow `skills/e2e-test`, steps 1 and 2.
+### Run
+1. **Choose and write the tests**: follow `skills/e2e-test`, steps 1 and 2.
+2. **Run them**: follow `skills/e2e-test`, step 3.
+3. **Report**: follow `skills/e2e-test`, step 4.
 
-### 2. Run them
-- Follow `skills/e2e-test`, step 3.
+### Handoff
+1. **Fix**: change only the tests the handoff names, then run Run steps 2 and 3.
+2. **Resolve**: set the handoff `resolved`.
 
-### 3. Report
-- Follow `skills/e2e-test`, step 4.
-
-## MUST
+## Rules
+### MUST
 - Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format (**user prompt only, no system messages**).
-- Run the real app, started the way `docs/deploy.md` says.
+- Run the real app, started with `docker compose up`.
 - Say what you could not run. Never report PASS for something you did not run.
+- Send each failure to the agent named in `skills/handoff-report`, Who to send it to.
 
-## NEVER
-- Edit application code, the PRD, the contract, the architecture, or the designs.
+### CAN
+- Choose journeys, test names, and selectors.
+- Choose which `SHOULD` requirements get a check, within the limits in `skills/e2e-test`.
+
+### NEVER
 - Change, skip, or delete a test to force a pass.
 - Write `docs/ship-report.md`.
 
