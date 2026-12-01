@@ -73,6 +73,8 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - `prototype`, `mvp`, or `production`. Says how solid the build is.
 - The architect confirms it with the user. Nobody else sets it.
 - Stage `MVP` builds target `mvp`, or `prototype` if the user wants a demo. Stage `PROD` builds `production`.
+- Target `prototype`: write no tests. No unit, API, or end-to-end test files, and no test tools in any manifest.
+- Target `prototype`: skip every test step and test command. Lint, types, build, and start checks still run.
 ### Task status
 - `todo`, then `in-progress`, then `built`, then `done`.
 - `blocked` while waiting on a handoff or a user answer.

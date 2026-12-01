@@ -227,7 +227,7 @@ flowchart TD
 - Writes: `compose.yaml`, `Dockerfile`s, root `.env.example` (Compose task); `docs/deploy.md` (Deploy task)
 ### qa-tester
 - Reads: PRD, finished tasks, `docs/schema.md` seed facts, the running app (started with `docker compose`)
-- Writes: `tests/e2e/`, `docs/test-report.md`
+- Writes: `tests/e2e/`, `docs/test-report.md` (prototype: report only, no test files)
 ### architect (ship-check)
 - Reads: `docs/test-report.md`
 - Writes: `docs/ship-report.md` (`SHIP` or `BLOCK`)

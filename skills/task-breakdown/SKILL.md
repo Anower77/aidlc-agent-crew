@@ -113,7 +113,7 @@ Owners can list, add, rename, reprice, and delete products through the API.
 - Read: the exact contract entries, tables, screens, and sections the owner needs. Nothing else.
 - Build: the files or folders to create or change, and every technical rule not already in a contract.
 - Out of scope: work a reader may assume belongs here, with the T-ID that owns it.
-- Acceptance: runnable checks. The last line is always the lint and test commands.
+- Acceptance: runnable checks. The last line is always the lint and test commands (`prototype`: lint only). `prototype`: ask for no test files.
 - devops-engineer specs: list the services, ports, env vars, and healthchecks from `docs/architecture.md` section 11 under Read.
 - database-engineer specs: list the entities and their R-IDs, the seed mode, and the contract fields each table must serve.
 
@@ -123,7 +123,7 @@ Owners can list, add, rename, reprice, and delete products through the API.
 - `in-progress`: set by the owner when starting, or when reopening to fix a handoff.
 - `blocked`: set by the owner. Add `[H-NNN]` after the title.
 - `built`: set by the owner when Acceptance passes.
-- `done`: set by qa-tester after the tests for its R-IDs pass.
+- `done`: set by qa-tester after the checks for its R-IDs pass.
 
 ## MUST
 - IDs are `T-` and two digits. Never renumber or reuse.

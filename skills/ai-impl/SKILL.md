@@ -31,6 +31,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Orchestrator function: export the exact callable specified under Backend integration interface in `contracts/ai.md`. Manages conversation memory, retrieves `{context}` (if RAG), calls the LLM with tools, runs the chosen tool, and returns the final response. The model does not receive database rows.
 
 ### 4. Test
+- Target `prototype`: skip this step (`AGENTS.md`, Target).
 - Per tool: one test with a mocked LLM response that returns a tool call, and one test that the tool executes correctly.
 - RAG retriever: one test that query returns relevant chunks, and one test that an empty or missing match returns empty context.
 - Query generator, only when `contracts/ai.md` has a Query generation section: one test with a valid query, one with a disallowed verb (`INSERT`, `DELETE`), and one with a table not in the schema.
@@ -100,7 +101,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Provider errors return the contract error format.
 - Config and logger are used through the config and logger files of the layout.
 - `.env.example` is updated with AI provider variables.
-- Lint and tests pass. The server starts.
+- Lint and tests pass (`prototype`: lint only). The server starts.
 - Task is `built`.
 
 ## MUST

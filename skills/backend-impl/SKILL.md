@@ -27,6 +27,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Router that only parses, validates, calls the service, and responds.
 
 ### 4. Test
+- Target `prototype`: skip this step (`AGENTS.md`, Target).
 - Per endpoint: one success test, one validation-failure test, and one auth-failure test if the endpoint is protected.
 - One test per Acceptance line of the spec.
 - Tests run on SQLite via the `DATABASE_URL` env var, with migrations applied. `go`: use the target's engine.
@@ -59,7 +60,7 @@ Examples use the default stack (FastAPI). If `docs/architecture.md` names anothe
 - Validation and error format are correct.
 - Config and logger are used through the config and logger files of the layout.
 - `.env.example` is updated.
-- Lint and tests pass. The server starts.
+- Lint and tests pass (`prototype`: lint only). The server starts.
 - Task is `built`.
 
 ## MUST

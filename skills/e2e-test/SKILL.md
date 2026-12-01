@@ -15,6 +15,7 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - Stage `PROD`: also check every acceptance criterion of the `PROD` requirements. No fixed cap.
 
 ### 2. Write the tests
+- Target `prototype`: write no test files (`AGENTS.md`, Target). Skip this step.
 - Folder: `tests/e2e/`. Tool: Playwright (`@playwright/test`), for web and for API tests (its `request` fixture). The architecture may name another tool.
 - Filename: `j01-<name>.spec.ts`, or `r05-<name>.spec.ts` for a requirement outside any journey.
 - Header comment in each file: `R-IDs: R-01, R-02` and `Journey: J-01` (or `-`).
@@ -26,7 +27,8 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 
 ### 3. Run
 - Start the stack: `docker compose up --build -d`. Wait until every service is healthy.
-- Run `pnpm exec playwright test` in `tests/e2e/`. Run all tests, including earlier ones.
+- `mvp` and `production`: run `pnpm exec playwright test` in `tests/e2e/`. Run all tests, including earlier ones.
+- `prototype`: run each check chosen in step 1 once by hand against the running stack (`curl` for pages and APIs). List what you could not check under Manual checks for the user.
 - A failed test runs once more. Record both results. A pass on the second run counts as PASS and is marked `flaky`.
 - Stop the stack: `docker compose down`.
 - If the stack does not start, that is a FAIL. Send a handoff to devops-engineer.
@@ -46,7 +48,7 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - Stack started with docker compose: yes | no
 
 ## Results
-- <test name> | Journey: J-01 | R-IDs: R-01 | PASS | FAIL | flaky | <note>
+- <test or check name> | Journey: J-01 | R-IDs: R-01 | PASS | FAIL | flaky | <note>
 
 ## Failures
 ### F-01 <title>
