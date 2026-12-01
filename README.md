@@ -6,17 +6,48 @@ Nine working agents, an orchestrator, and sixteen skills take an MVP from a one-
 
 ### Install
 
-This removes and reclones `aidlc-agent-crew`; save any local changes in that folder first. The setup then copies its agent and skill definitions into your user-level `~/.agents/` directory:
+You need `git` and `bash`: a macOS or Linux terminal, or Git Bash or WSL on Windows. Run this from any folder:
 
 ```bash
-rm -rf aidlc-agent-crew
-git clone https://github.com/sayeed1999/aidlc-agent-crew.git aidlc-agent-crew
-mkdir -p ~/.agents/agents ~/.agents/skills
-cp -R aidlc-agent-crew/agents/. ~/.agents/agents/
-cp -R aidlc-agent-crew/skills/. ~/.agents/skills/
+curl -fsSL https://raw.githubusercontent.com/sayeed1999/aidlc-agent-crew/main/install.sh | bash
 ```
 
-Then open the project you want to work on in VS Code. In Copilot Chat, select an installed agent by name and provide the input format shown below.
+To read the script before running it:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sayeed1999/aidlc-agent-crew/main/install.sh -o aidlc-install.sh
+less aidlc-install.sh
+bash aidlc-install.sh
+```
+
+The script installs for your user account:
+
+- `~/.agents/`: `agents/` and `skills/`, the shared location
+- `~/.claude/`: `agents/` and `skills/` for Claude Code
+- `~/.cursor/`: `agents/` and `skills/` for Cursor
+- `~/.copilot/`: `agents/` and `skills/` for VS Code Copilot
+- `~/.config/opencode/agents/`: agents converted to OpenCode's format
+
+OpenCode reads its skills from `~/.agents/skills/` and `~/.claude/skills/`. The converted OpenCode agents do not keep the tool limits in the original agent files.
+
+It replaces files and folders in these locations that have the same name as one in this kit.
+
+On Windows, WSL has its own home folder. Run the command in the same environment as your tool: Git Bash for apps on Windows, WSL for tools inside WSL.
+
+### Update
+
+Run the install command again. It also removes agents and skills that an earlier run of the script installed and the kit no longer has.
+
+### Start
+
+Open the project you want to work on, then start your tool:
+
+- **VS Code:** in Copilot Chat, select an installed agent by name.
+- **Claude Code:** run `claude --agent orchestrator`.
+- **Cursor:** in Agent chat, call an agent with `/name`, for example `/orchestrator`.
+- **OpenCode:** run `opencode --agent orchestrator`.
+
+Then provide the input format shown below. The examples use the `@name` form. In Cursor, type `/name` instead.
 
 ### Invoke the agents one by one
 
