@@ -10,9 +10,17 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - Take the key journeys (J-xx) from `docs/prd.md`. Test only `APPROVED`, non-deprecated requirements.
 - One happy-path test per journey.
 - One happy-path check for each `MUST` or `SHOULD` requirement that no journey covers.
-- At most 1 or 2 negative cases per critical journey (wrong password, invalid input).
-- Stage `MVP`: about 15 tests at most.
-- Stage `PROD`: also check every acceptance criterion of the `PROD` requirements. No fixed cap.
+- Targets `prototype` and `mvp`: at most 1 negative or edge case per journey. 0 is fine. Prefer 0 unless the journey is critical (login, payment).
+- Targets `prototype` and `mvp`: about 15 checks at most.
+- Target `production`: at most 1 or 2 negative cases per critical journey. Also check every acceptance criterion of the `PROD` requirements. No fixed cap.
+- Write the plan before any test or check. See step 1b.
+
+### 1b. Write the test plan
+- Run this step for every target, before step 2 and before any manual check.
+- File: `docs/test-plan/TP-NN.md`. One per run. `NN` is the next free number, starting at `001`.
+- Never edit an earlier plan. A later run writes a new one.
+- Cover every task in scope for this run.
+- Step 2 and step 3 run only what the plan lists.
 
 ### 2. Write the tests
 - Target `prototype`: write no test files (`AGENTS.md`, Target). Skip this step.
@@ -39,9 +47,23 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - PASS: set the tested tasks to `done` in `docs/tasks.md`.
 - FAIL: write one handoff per failure to the agent who must fix it (see `skills/handoff-report`). Leave failing tasks not `done`.
 
+## Format: docs/test-plan/TP-NN.md
+```
+# Test Plan TP-NNN
+- Target: prototype | mvp | production
+- Stage: MVP | PROD
+- Date: <date>
+- Tasks in scope: T-01, T-02
+
+## Checks
+- C-01 | Journey: J-01 | R-IDs: R-01 | Happy path | <one line: user action and expected result>
+- C-02 | Journey: J-01 | R-IDs: R-01 | Edge | <one line> | Why: <reason>, or `none`
+```
+
 ## Format: docs/test-report.md
 ```
 # Test Report
+- Test plan: TP-NNN
 - Verdict: PASS | FAIL
 - Stage: MVP | PROD
 - Date: <date>
@@ -63,6 +85,7 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 ```
 
 ## MUST
+- Write `docs/test-plan/TP-NN.md` before any test or check.
 - Record when the stack did not start with compose.
 - Note it in the report when you update a test because its requirement changed.
 
@@ -70,4 +93,5 @@ description: How to pick end-to-end journeys, write minimal Playwright tests, ru
 - Edit a test to force a pass.
 - Delete or skip a failing test.
 - Fix application code.
+- Add a test or check that is not in the plan.
 - Write edge-case matrices, load tests, or visual tests.

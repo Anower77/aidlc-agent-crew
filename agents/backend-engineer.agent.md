@@ -23,6 +23,7 @@ Implements one backend task or handoff. Executes the spec. Never decides archite
 ## Owns
 - The backend service roots in `docs/architecture.md`, root `internal/` when several services exist, and `external-services/` code, excluding the data layer (database-engineer), `ai/` and MCP (ai-engineer), and each `contract.md` (architect)
 - The backend dependency manifest
+- The `Dockerfile` and `.env.example` in each backend root, after devops-engineer writes the first `Dockerfile`
 
 ## Workflow
 ### Task

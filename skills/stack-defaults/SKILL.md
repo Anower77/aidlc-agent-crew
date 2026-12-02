@@ -81,7 +81,7 @@ Skip only when there is no backend, or the stack is already confirmed in `docs/a
 ## Repo layout
 ### One service (default)
 - The backend lives flat in `api/`: wiring, config, logger, and database files at the top of `api/`. Features, migrations, external services, and MCP are folders.
-- Never put backend files at the repo root. The root holds `web/`, `mobile/`, `compose.yaml`, `docs/`, `contracts/`, and `tests/`.
+- Never put backend files at the repo root. The root holds `web/`, `mobile/`, `docker-compose.yml`, `docs/`, `contracts/`, and `tests/`.
 - The config file holds one struct (Python: one settings class) per infra dependency (database, redis) and per external service.
 - Layouts: the `api/` trees of each stack below.
 
@@ -294,7 +294,7 @@ web/
 - Styling: NativeWind (Tailwind utility classes)
 - Only when the PRD platform lists `android` or `ios`.
 - Token stored in `expo-secure-store`.
-- Not part of `compose.yaml`. It calls the API URL from env.
+- Not part of `docker-compose.yml`. It calls the API URL from env.
 - Android build: Expo EAS, internal distribution (APK).
 - If Metro cannot resolve packages under pnpm, add `node-linker=hoisted` to `mobile/.npmrc`.
 
@@ -320,8 +320,8 @@ mobile/
 - `pgvector` only when an R-ID needs vector embeddings or RAG retrieval. In SQLite (`prototype`), use `sqlite-vec` or in-memory cosine similarity.
 
 ## Containers
-- Docker and Docker Compose. `compose.yaml` at the repo root. Details: `skills/docker-deploy`.
-- One `compose.yaml` for every target, prototype included.
+- Docker and Docker Compose. `docker-compose.yml` at the repo root. Details: `skills/docker-deploy`.
+- One `docker-compose.yml` for every target, prototype included.
 - Services: `db` (`mvp` and `production` only), `api`, `web`. Mobile is not containerized.
 - Migrations, then the seed, run before `api` serves requests.
 - Add `caddy` (HTTPS) only when the user hosts on their own server. A managed host gives HTTPS itself.

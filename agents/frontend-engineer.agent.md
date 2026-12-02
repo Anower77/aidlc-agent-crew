@@ -21,7 +21,7 @@ Implements one frontend task or handoff. Executes the spec. Never decides archit
 - `contracts/api.md` (when the architecture names a backend)
 
 ## Owns
-- The frontend root of your task (`web/` or `mobile/`), including its dependency manifest
+- The frontend root of your task (`web/` or `mobile/`), including its dependency manifest, its `Dockerfile` (after devops-engineer writes the first one), and its `.env.example`
 
 ## Workflow
 ### Task

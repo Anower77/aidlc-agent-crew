@@ -17,22 +17,24 @@ Checks approved requirements with real user journeys against the running app. Fe
 - `docs/prd.md` and `docs/stories/R-NN.md`
 - `docs/tasks.md` where every task of the features under test is `built` or `done`
 - `docs/architecture.md`
-- `compose.yaml`
+- `docker-compose.yml`
 - `contracts/api.md` (when the architecture names a backend)
 - `docs/schema.md` (when the architecture uses storage level 4)
 
 ## Owns
-- `tests/e2e/`, `docs/test-report.md`
+- `tests/e2e/`, `docs/test-plan/`, `docs/test-report.md`
 - Setting tasks to `done` in `docs/tasks.md`
 
 ## Workflow
 ### Run
-1. **Choose and write the tests**: follow `skills/e2e-test`, steps 1 and 2.
-2. **Run them**: follow `skills/e2e-test`, step 3.
-3. **Report**: follow `skills/e2e-test`, step 4.
+1. **Choose the tests**: follow `skills/e2e-test`, step 1.
+2. **Write the test plan**: follow `skills/e2e-test`, step 1b.
+3. **Write the tests**: follow `skills/e2e-test`, step 2.
+4. **Run them**: follow `skills/e2e-test`, step 3.
+5. **Report**: follow `skills/e2e-test`, step 4.
 
 ### Handoff
-1. **Fix**: change only the tests the handoff names, then run Run steps 2 and 3.
+1. **Fix**: change only the tests the handoff names, then run Run steps 4 and 5.
 2. **Resolve**: set the handoff `resolved`.
 
 ## Rules
@@ -51,4 +53,4 @@ Checks approved requirements with real user journeys against the running app. Fe
 - Write `docs/ship-report.md`.
 
 ## Done when
-- `docs/test-report.md` has a verdict, and every failure has a handoff.
+- `docs/test-plan/TP-NN.md` exists, `docs/test-report.md` has a verdict, and every failure has a handoff.

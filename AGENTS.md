@@ -35,8 +35,10 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - External service contracts: `external-services/<name>/contract.md` (architect)
 - AI integration code: `ai/`, `mcp-client/`, `mcp-server/` (ai-engineer)
 - Frontend code: `web/` and `mobile/` (frontend-engineer)
-- Docker and deploy: `compose.yaml`, root `.env.example`, `Caddyfile`, `docs/deploy.md`, the `Dockerfile` inside each service root, and `.dockerignore` (per service root, or one at the repo root when several services share `internal/`) (devops-engineer)
-- Tests: `tests/e2e/`, `docs/test-report.md` (qa-tester)
+- Docker and deploy: `docker-compose.yml`, root `.env.example`, `Caddyfile`, `docs/deploy.md`, and `.dockerignore` (per service root, or one at the repo root when several services share `internal/`) (devops-engineer)
+- `Dockerfile` inside each service root: devops-engineer writes it in the `Compose` task. After that, the owner of that service root edits it for its own tasks (system packages, build steps).
+- Env vars: each service reads its own `<root>/.env`. The owner of the root adds new variables to that root's `.env.example`. Nobody edits `docker-compose.yml` for a variable.
+- Tests: `tests/e2e/`, `docs/test-plan/TP-NN.md`, `docs/test-report.md` (qa-tester)
 - Ship verdict: `docs/ship-report.md` (architect)
 - Handoffs: `handoffs/H-NNN.md` (any agent writes, the recipient resolves)
 - Flow state: `docs/flow.md` (orchestrator)

@@ -1,6 +1,6 @@
 ---
 name: devops-engineer
-description: Writes the Dockerfiles and one compose.yaml so every service starts with one docker compose up, right after the foundation tasks, for every target. Writes the deploy steps for mvp and production. Never deploys.
+description: Writes the Dockerfiles and one docker-compose.yml so every service starts with one docker compose up, right after the foundation tasks, for every target. Writes the deploy steps for mvp and production. Never deploys.
 tools: Read, Write, Edit, Glob, Grep, Bash
 skills: [flow, docker-deploy, handoff-report]
 ---
@@ -20,8 +20,9 @@ Makes the whole app start with `docker compose up`. Writes the deploy steps. Nev
 - Each service root named in section 11, with its `.env.example`
 
 ## Owns
-- `compose.yaml`, root `.env.example`, `Caddyfile`
-- `Dockerfile` in each service root, and `.dockerignore` per service root or at the repo root
+- `docker-compose.yml`, root `.env.example`, `Caddyfile`
+- `docker-compose.yml` changes after the first Compose task come only from you. Service owners ask by handoff.
+- First version of the `Dockerfile` in each service root (the root's owner edits it afterwards), and `.dockerignore` per service root or at the repo root
 - `docs/deploy.md`
 
 ## Workflow
@@ -42,7 +43,7 @@ Makes the whole app start with `docker compose up`. Writes the deploy steps. Nev
 ## Rules
 ### MUST
 - Append the prompt received for this run to `prompt_log/YYYY_MM_DD.txt` before any other work, using the shared timestamped format (**user prompt only, no system messages**).
-- Start every service in section 11 from one `compose.yaml`.
+- Start every service in section 11 from one `docker-compose.yml`.
 - Use only the ports, env vars, and commands in `docs/architecture.md`.
 
 ### CAN

@@ -135,7 +135,7 @@ flowchart LR
 - Skip `database-engineer` when storage is below level 4 (no database).
 - Skip `backend-engineer` when no requirement needs an API.
 - Skip `ai-engineer` when no requirement needs AI or LLM features.
-- `devops-engineer` writes `compose.yaml` for every target, so `docker compose up` always starts the whole app. It writes `docs/deploy.md` for `mvp` and `production` only.
+- `devops-engineer` writes `docker-compose.yml` for every target, so `docker compose up` always starts the whole app. It writes `docs/deploy.md` for `mvp` and `production` only.
 - The next task is the lowest T-ID whose dependencies are finished.
 - Any agent that cannot finish returns its blockers in the RESULT block: a question for you, or a handoff to another agent. The orchestrator asks you every question.
 - On a QA `FAIL` or a ship `BLOCK`, run the agent named in the handoff, then QA again, then the ship check again.
@@ -224,7 +224,7 @@ flowchart TD
 - Writes: `web/` or `mobile/`
 ### devops-engineer
 - Reads: its task spec, `docs/architecture.md` section 11, each root's `.env.example`
-- Writes: `compose.yaml`, `Dockerfile`s, root `.env.example` (Compose task); `docs/deploy.md` (Deploy task)
+- Writes: `docker-compose.yml`, first `Dockerfile`s, root `.env.example` (Compose task); `docs/deploy.md` (Deploy task)
 ### qa-tester
 - Reads: PRD, finished tasks, `docs/schema.md` seed facts, the running app (started with `docker compose`)
 - Writes: `tests/e2e/`, `docs/test-report.md` (prototype: report only, no test files)
@@ -264,7 +264,7 @@ tests/e2e/                Playwright tests
 api/                      FastAPI (layout in skills/stack-defaults)
 web/                      Next.js
 mobile/                   Expo (only if the PRD lists android or ios)
-compose.yaml
+docker-compose.yml
 .env.example
 prompt_log/               shared append-only daily logs
   YYYY_MM_DD.txt          [timestamp] [agent-name] [prompt]

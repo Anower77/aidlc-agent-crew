@@ -61,7 +61,7 @@ Run only after `docs/test-report.md` says PASS. Output: `docs/ship-report.md`.
 - (M) Every foreign key has an index.
 
 ### Containers
-- (H) `compose.yaml` and the Dockerfiles hold no secrets.
+- (H) `docker-compose.yml` and the Dockerfiles hold no secrets.
 - (H) The db port is not published to the internet.
 - (M) Image tags are pinned. No `latest`. Containers run as non-root.
 - (H) `docs/test-report.md` shows the stack started with `docker compose up`.

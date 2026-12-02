@@ -26,7 +26,7 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Create each root's dependency manifest with the stack's base packages from `skills/stack-defaults`, plus the database driver, ORM or query tool, migration tool, and UUIDv7 package when storage is level 4.
 - Backend: the config and logging stubs of the stack (`fastapi`: `api/config.py`, `api/logger.py`; `go`: `api/config.go`, `api/logger.go`; several services: `internal/config/`, `internal/logging/`) that load and log correctly.
 - External services: `external-services/<name>/contract.md` per third-party API, and an empty folder for the code.
-- No Dockerfile or `compose.yaml`. devops-engineer writes them in the Compose task.
+- No Dockerfile or `docker-compose.yml`. devops-engineer writes them in the Compose task.
 - Root `README.md`: write it per Format, README. Update it on later designs when a core flow changes.
 - Later designs add only what new requirements need.
 
@@ -100,7 +100,7 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Secrets are never committed.
 
 ## 11. Runtime services
-- One `compose.yaml` at the repo root starts every service below. Every target.
+- One `docker-compose.yml` at the repo root starts every service below. Every target.
 - <service>: <image or build root> - port <n> - env: <VARS> - health: <check> - start: <command>
 - db (mvp, production): postgres:18 - no published port - health: pg_isready
 - api: build api/ - port 8000 - env: DATABASE_URL, SECRET_KEY, CORS_ORIGINS, SEED_MODE - health: GET /health - start: migrate, seed, serve

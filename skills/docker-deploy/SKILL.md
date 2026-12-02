@@ -1,12 +1,12 @@
 ---
 name: docker-deploy
-description: How to write Dockerfiles and one compose.yaml that starts every service with one command (Compose task, every target), and the deploy steps (Deploy task, mvp and production). Used by devops-engineer only.
+description: How to write Dockerfiles and one docker-compose.yml that starts every service with one command (Compose task, every target), and the deploy steps (Deploy task, mvp and production). Used by devops-engineer only.
 ---
 
 # docker-deploy
 
 Two tasks use this skill:
-- `Compose` (every target, right after the foundation tasks): Dockerfiles, `.dockerignore`, `compose.yaml`, root `.env.example`. Steps 1 to 6.
+- `Compose` (every target, right after the foundation tasks): Dockerfiles, `.dockerignore`, `docker-compose.yml`, root `.env.example`. Steps 1 to 6.
 - `Deploy` (`mvp` and `production`, last): `Caddyfile` when needed, `docs/deploy.md`, full verification. Steps 1, 5, 7, and 6.
 - `Update Compose`: steps 1 to 6 for the changed services only.
 
@@ -33,10 +33,11 @@ Two tasks use this skill:
 ### 4. Write `.dockerignore` per root (one at the repo root when the build context is the repo root)
 - `node_modules`, `.next`, `.venv`, `__pycache__`, `.env`, `.git`, `tests`, `*.db`
 
-### 5. Write `compose.yaml` and the root `.env.example`
+### 5. Write `docker-compose.yml` and the root `.env.example`
 - One file starts every service in section 11.
 - `db` (`mvp` and `production`): `postgres:18`, named volume, `pg_isready` healthcheck, no published port.
-- `api`: build the backend root, `env_file: .env`, healthcheck on `/health`.
+- Every service: `env_file: <service-root>/.env`, so engineers add variables to their root's `.env.example` and never edit compose. Compose `environment:` only for values that wire services together (for example `DATABASE_URL` host).
+- `api`: build the backend root, healthcheck on `/health`.
   - With `db`: `depends_on` db with `condition: service_healthy`.
   - Prototype: named volume for the SQLite file. `DATABASE_URL` points into it.
   - Command: migrate, then seed, then serve, using the section 4 commands. Example (`fastapi`): `sh -c "alembic upgrade head && python -m seed && uvicorn main:app --host 0.0.0.0 --port 8000"`. `go`: `sh -c "./api migrate && ./api seed && ./api serve"`.
@@ -65,6 +66,10 @@ Two tasks use this skill:
 ## Healthcheck notes
 - `python:slim` has no `curl`. Use `python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"`.
 - Alpine has `wget`. Use `wget -qO- http://localhost:<port>/<path>`.
+
+## Later changes
+- After the Compose task, the service owner edits its own `Dockerfile` and `.env.example`.
+- A new service, port, volume, or wiring change in `docker-compose.yml`: the owner writes a handoff to devops-engineer (`Update Compose`).
 
 ## MUST
 - Use only the ports, env vars, and commands in `docs/architecture.md`.
