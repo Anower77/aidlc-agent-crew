@@ -22,11 +22,12 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Auth, error format, logging format, config rule are written.
 - How to run locally is written.
 ### 4. Build the skeleton (first design only)
-- Create folders, config stubs, `.env.example`, README stubs.
+- Create folders, config stubs, `.env.example`.
 - Create each root's dependency manifest with the stack's base packages from `skills/stack-defaults`, plus the database driver, ORM or query tool, migration tool, and UUIDv7 package when storage is level 4.
 - Backend: the config and logging stubs of the stack (`fastapi`: `api/config.py`, `api/logger.py`; `go`: `api/config.go`, `api/logger.go`; several services: `internal/config/`, `internal/logging/`) that load and log correctly.
 - External services: `external-services/<name>/contract.md` per third-party API, and an empty folder for the code.
 - No Dockerfile or `docker-compose.yml`. devops-engineer writes them in the Compose task.
+- `AGENTS.md` in every backend service root, `web/`, `mobile/`, each `external-services/<name>/`, `mcp-client/`, and `mcp-server/` in use: write it per Format, Project AGENTS.md.
 - Root `README.md`: write it per Format, README. Update it on later designs when a core flow changes.
 - Later designs add only what new requirements need.
 
@@ -126,11 +127,26 @@ Engineers read only `docs/architecture.md`, so copy into it everything they need
 - Notes: 3 to 6 short points a human needs: why the stack was chosen, where data lives, auth in one line, known limits (from section 12).
 - Names in diagrams match `docs/architecture.md` and `contracts/api.md`. Keep each diagram under 15 nodes or messages.
 
+## Project AGENTS.md
+- Audience: any agent or human who works inside that one root. Under 60 lines. Plain language.
+- Sections:
+  - Purpose: what this root does, in 1 to 2 lines.
+  - Stack: language, framework, package manager (names only).
+  - Structure: the folder tree from `docs/architecture.md`, section 3, with one line per folder. Mark data-layer paths and generated code as not hand-edited.
+  - Run: install, run, test, lint, build, seed, and migrate commands, run from this root. Skip test commands for target `prototype`.
+  - Config: where env is read, and the path of `.env.example`.
+  - Conventions: the rules that must stay here, such as the one place that reads env, the one place that logs, the error format, and where data access lives.
+  - Contracts: the files to read first (`contracts/api.md`, `contracts/ai.md`, `docs/schema.md`) and the task spec path.
+- Link to `docs/architecture.md` and the root `AGENTS.md`. Do not copy their rules.
+- Several services: one `AGENTS.md` per service root. Add shared code rules to the `internal/` one.
+- The owner of the root (`AGENTS.md`, Files and owners) may update Structure, Run, Config, and Conventions when a task changes them. Nobody else edits it. A change to Purpose or Stack goes to the architect by handoff.
+
 ## MUST
 - Name which requirement forces any extra service (cache, queue, worker).
 - Default to one backend service and one database.
 - Prefer boring, well-known tools.
 - Keep the root `README.md` flow diagrams in step with the design.
+- Keep each project `AGENTS.md` in step with section 3 and 4 of `docs/architecture.md`.
 
 ## NEVER
 - Add infrastructure "for later".

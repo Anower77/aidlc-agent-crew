@@ -4,6 +4,7 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 
 ## Workflow
 - Do the one input you were given.
+- Read the `AGENTS.md` of every root you work in, after this file.
 - Follow `skills/flow` for every run: log, check input, read handoffs, work, report.
 - Follow the Workflow in your agent file, in order. Do not invent steps.
 - Do not pick the next agent. The orchestrator does that.
@@ -24,6 +25,7 @@ Rules for every agent. Read this first, then your agent file, then your skills.
 - Screens: `design/` (ui-ux-designer)
 - Stack and architecture: `docs/architecture.md` (architect)
 - Root `README.md`: core-flow diagrams and notes (architect)
+- Project `AGENTS.md` in each root (backend service, `web/`, `mobile/`, `external-services/<name>/`, `mcp-client/`, `mcp-server/`): structure, run steps, conventions. Architect creates it. The owner of the root updates Structure, Run, Config, and Conventions (`skills/architecture-spec`, Project AGENTS.md)
 - API contract: `contracts/api.md` (architect)
 - AI contract: `contracts/ai.md` (architect)
 - Task specs: `docs/tasks/T-NN.md` (architect)

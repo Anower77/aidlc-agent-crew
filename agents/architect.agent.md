@@ -23,7 +23,8 @@ Decides HOW, once, as small as possible. Owns the stack, the contracts, the task
 - `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`, `docs/ship-report.md`
 - `external-services/<name>/contract.md`
 - `docs/tasks/T-NN.md`, and the rows of `docs/tasks.md` (create, assign, set `todo`)
-- The skeleton: folders, config stubs, dependency manifests, `.env.example` per root, README stubs
+- The skeleton: folders, config stubs, dependency manifests, `.env.example` per root
+- `AGENTS.md` in each project root (every backend service, `web/`, `mobile/`, `external-services/<name>/`, `mcp-client/`, `mcp-server/`): the short guide for agents and humans (`skills/architecture-spec`, Project AGENTS.md)
 - Root `README.md`: core-flow flowcharts, sequence diagrams, and short notes (`skills/architecture-spec`, README)
 
 ## Workflow
@@ -55,11 +56,13 @@ Decides HOW, once, as small as possible. Owns the stack, the contracts, the task
    - `contracts/api.md`: follow `skills/api-contract`. Only if an API exists.
    - `contracts/ai.md`: follow `skills/ai-contract`. Only if a story needs AI.
    - `external-services/<name>/contract.md`: one per third-party API an R-ID needs, per `skills/stack-defaults`, External services.
+   - Each project root's `AGENTS.md`: follow `skills/architecture-spec`, Project AGENTS.md.
    - The skeleton and root `README.md` (core-flow flowcharts, sequence diagrams, short notes): follow `skills/architecture-spec`, step 4 and README.
    - Tasks: follow `skills/task-breakdown`. `production` with a load target: add a load test task.
 7. **Check**:
    - Every approved story is in a task.
    - Every task spec has Read, Build, and Acceptance, and no open question.
+   - Every project root has an `AGENTS.md` whose Run commands match section 4.
    - Section 11 names every service the Compose task builds.
 
 ### Ship check

@@ -185,7 +185,7 @@ api/
   pyproject.toml
   Dockerfile
   .env.example
-  README.md
+  AGENTS.md              # architect writes it (architecture-spec, Project AGENTS.md)
 ```
 
 ## Backend: `fastapi` (`api/`)
@@ -219,7 +219,7 @@ api/
   uv.lock
   Dockerfile
   .env.example
-  README.md
+  AGENTS.md              # architect writes it (architecture-spec, Project AGENTS.md)
 ```
 - `pyproject.toml`: `[tool.uv] package = false`; `[tool.uv.workspace] members` lists each `external-services/*`, `mcp-client`, `mcp-server` in use; pytest `pythonpath = ["."]`.
 - Top-level modules import by plain name (`from config import settings`). Run every command from `api/`.
@@ -261,7 +261,7 @@ api/
   go.mod
   Dockerfile
   .env.example
-  README.md
+  AGENTS.md              # architect writes it (architecture-spec, Project AGENTS.md)
 ```
 - Package `main` cannot be imported. Feature packages get what they need through constructors (`*slog.Logger`, the pool, `*gen.Queries`, their own options struct). They never read env.
 
@@ -287,6 +287,7 @@ web/
   package.json
   Dockerfile
   .env.example
+  AGENTS.md              # architect writes it (architecture-spec, Project AGENTS.md)
 ```
 
 ## Mobile (`mobile/`)
@@ -306,6 +307,7 @@ mobile/
     lib/                 # same sub-folders as web/src/lib
   package.json
   .env.example
+  AGENTS.md              # architect writes it (architecture-spec, Project AGENTS.md)
 ```
 
 ## Database
