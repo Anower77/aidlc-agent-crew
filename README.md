@@ -2,145 +2,6 @@
 
 Nine working agents, an orchestrator, and sixteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
 
-## Quick Start Guide
-
-### Install
-
-You need `git` and `bash`: a macOS or Linux terminal, or Git Bash or WSL on Windows. Run this from any folder:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/sayeed1999/aidlc-agent-crew/main/install.sh | bash
-```
-
-To read the script before running it:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/sayeed1999/aidlc-agent-crew/main/install.sh -o aidlc-install.sh
-less aidlc-install.sh
-bash aidlc-install.sh
-```
-
-The script installs for your user account:
-
-- `~/.agents/`: `agents/` and `skills/`, the shared location
-- `~/.claude/`: `agents/` and `skills/` for Claude Code
-- `~/.cursor/`: `agents/` and `skills/` for Cursor
-- `~/.copilot/`: `agents/` and `skills/` for VS Code Copilot
-- `~/.config/opencode/agents/`: agents converted to OpenCode's format
-
-OpenCode reads its skills from `~/.agents/skills/` and `~/.claude/skills/`. The converted OpenCode agents do not keep the tool limits in the original agent files.
-
-It replaces files and folders in these locations that have the same name as one in this kit.
-
-On Windows, WSL has its own home folder. Run the command in the same environment as your tool: Git Bash for apps on Windows, WSL for tools inside WSL.
-
-### Update
-
-Run the install command again. It also removes agents and skills that an earlier run of the script installed and the kit no longer has.
-
-### Start
-
-Open the project you want to work on, then start your tool:
-
-- **VS Code:** in Copilot Chat, select an installed agent by name.
-- **Claude Code:** run `claude --agent orchestrator`.
-- **Cursor:** in Agent chat, call an agent with `/name`, for example `/orchestrator`.
-- **OpenCode:** run `opencode --agent orchestrator`.
-
-Then provide the input format shown below. The examples use the `@name` form. In Cursor, type `/name` instead.
-
-### Invoke the agents one by one
-
-Start with the orchestrator to run the workflow:
-
-```text
-@orchestrator <requirements_here>
-```
-
-Stage defaults to `MVP`, so include a Stage only when you want to run a `PROD` workflow. You can also run individual agents in this order:
-
-```text
-@product-owner  <requirements_here>
-```
-
-```text
-@product-owner
-Input: approve R-01, R-02
-```
-
-```text
-@ui-ux-designer proceed
-```
-
-```text
-@architect proceed
-```
-
-```text
-@database-engineer
-Input: T-01
-```
-
-```text
-@backend-engineer
-Input: T-02
-```
-
-```text
-@ai-engineer
-Input: T-03
-```
-
-```text
-@frontend-engineer
-Input: T-04
-```
-
-```text
-@devops-engineer
-Input: T-05
-```
-
-```text
-@qa-tester
-Input: run
-```
-
-```text
-@architect
-Input: ship-check
-```
-
-You approve requirements and run the real deploy. The agents handle the work one step at a time. Shared rules: `AGENTS.md`.
-
-## Run order
-```mermaid
-flowchart LR
-  po[product-owner] --> approve[you approve]
-  approve --> ux[ui-ux-designer]
-  ux --> ad[architect: design]
-  ad --> db[database-engineer]
-  db --> be[backend-engineer]
-  db --> ai[ai-engineer]
-  ad --> fe[frontend-engineer]
-  be --> do[devops-engineer]
-  ai --> do
-  fe --> do
-  do --> qa[qa-tester]
-  qa --> as[architect: ship-check]
-  as --> you[you deploy with docs/deploy.md]
-```
-
-- Skip `ui-ux-designer` when the product has no UI.
-- Skip `database-engineer` when storage is below level 4 (no database).
-- Skip `backend-engineer` when no requirement needs an API.
-- Skip `ai-engineer` when no requirement needs AI or LLM features.
-- `devops-engineer` writes `docker-compose.yml` for every target, so `docker compose up` always starts the whole app. It writes `docs/deploy.md` for `mvp` and `production` only.
-- The next task is the lowest T-ID whose dependencies are finished.
-- Any agent that cannot finish returns its blockers in the RESULT block: a question for you, or a handoff to another agent. The orchestrator asks you every question.
-- On a QA `FAIL` or a ship `BLOCK`, run the agent named in the handoff, then QA again, then the ship check again.
-
-## Layers
 ```mermaid
 flowchart TD
   subgraph L1["Layer 1: orchestrator"]
@@ -199,6 +60,70 @@ flowchart TD
 ```
 - `flow` and `handoff-report` belong to every working agent, so they are not drawn.
 - The architect runs twice: `design` after the PRD, and `ship-check` after QA passes.
+
+## Quick Start Guide
+
+### Install or update
+Needs `git` and `bash` (macOS/Linux terminal, or Git Bash/WSL on Windows). Run from any folder, and again to update:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sayeed1999/aidlc-agent-crew/main/install.sh | bash
+```
+
+Installs the agents and skills for **Claude Code, Cursor, VS Code Copilot, OpenCode**, and other compatible agents.
+
+### Start
+Open your project, then call the first agent with your client meeting notes:
+- **Claude Code:** open a `claude` terminal and run `@"product-owner (agent)" <path_to_meeting_notes>`
+- **Cursor:** in Agent chat, run `/product-owner <path_to_meeting_notes>`
+- **VS Code Copilot:** in Copilot Chat, run `@product-owner.agent.md <path_to_meeting_notes>`, or pick the agent from the agents dropdown
+- **OpenCode:** open an `opencode` terminal and run `@product-owner <path_to_meeting_notes>`
+
+### Run
+Run the agents one by one, in this order. Stage defaults to `MVP`; add a Stage only for a `PROD` run.
+
+```text
+@product-owner <requirements_here>
+@product-owner Input: approve R-01, R-02
+@ui-ux-designer proceed
+@architect proceed
+@database-engineer Input: T-01
+@backend-engineer Input: T-02
+@ai-engineer Input: T-03
+@frontend-engineer Input: T-04
+@devops-engineer Input: T-05
+@qa-tester Input: run
+@architect Input: ship-check
+```
+
+Use the call form from Start for your tool. You approve requirements and run the real deploy. Shared rules: `AGENTS.md`.
+
+## Run order
+```mermaid
+flowchart LR
+  po[product-owner] --> approve[you approve]
+  approve --> ux[ui-ux-designer]
+  ux --> ad[architect: design]
+  ad --> db[database-engineer]
+  db --> be[backend-engineer]
+  db --> ai[ai-engineer]
+  ad --> fe[frontend-engineer]
+  be --> do[devops-engineer]
+  ai --> do
+  fe --> do
+  do --> qa[qa-tester]
+  qa --> as[architect: ship-check]
+  as --> you[you deploy with docs/deploy.md]
+```
+
+- Skip `ui-ux-designer` when the product has no UI.
+- Skip `database-engineer` when storage is below level 4 (no database).
+- Skip `backend-engineer` when no requirement needs an API.
+- Skip `ai-engineer` when no requirement needs AI or LLM features.
+- `devops-engineer` writes `docker-compose.yml` for every target, so `docker compose up` always starts the whole app. It writes `docs/deploy.md` for `mvp` and `production` only.
+- The next task is the lowest T-ID whose dependencies are finished.
+- Any agent that cannot finish returns its blockers in the RESULT block: a question for you, or a handoff to another agent. The orchestrator asks you every question.
+- On a QA `FAIL` or a ship `BLOCK`, run the agent named in the handoff, then QA again, then the ship check again.
 
 ## What each agent reads and writes
 ### product-owner
